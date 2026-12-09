@@ -14,6 +14,6 @@ await rm('dist', {recursive: true, force: true});
 await cp('public', 'dist', {recursive: true});
 await build({
   entryPoints: ['src/main.jsx'], bundle: true, minify: true, target: ['es2022'],
-  loader: {'.png': 'dataurl', '.webp': 'dataurl'}, outfile: 'dist/app.js',
+  loader: {'.png': 'dataurl', '.webp': 'dataurl', '.svg': 'dataurl'}, outfile: 'dist/app.js',
 });
 await writeFile('dist/version.json', JSON.stringify({commit: revision}, null, 2) + '\n');

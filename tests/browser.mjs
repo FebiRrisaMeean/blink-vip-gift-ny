@@ -95,9 +95,11 @@ try {
     await heading('выбери гексы');
     await page.getByText(/выбери стартовый гекс/).waitFor();
     await screenshot('17-hex-grid-initial');
-    await exactBtn('Ячейка 12').click({position: {x: 42, y: 46}});
+    await page.locator('.hex-cell[data-center]').click();
     await page.getByRole('status').getByText(/ещё минимум 2 гекса/).waitFor();
     await screenshot('18-hex-grid');
+    await page.getByRole('button', {name: /^Снять отметку/}).click();
+    await page.getByRole('status').getByText(/выбери стартовый гекс/).waitFor();
     await exactBtn('Закрыть Гексы').click();
     await exactBtn('Новогодняя ситуативка').click();
     await page.getByRole('heading', {name: /новый факт о тебе/}).waitFor();
@@ -149,7 +151,7 @@ try {
     await toggle();
     await demo.getByLabel('Список друзей').selectOption('empty');
     await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
-    await page.getByText('нет друзей', {exact:true}).waitFor();
+    await page.getByText('ни души!', {exact:true}).waitFor();
     await screenshot('22-picker-empty');
     await toggle();
     await demo.getByLabel('Список друзей').selectOption('loading');
@@ -159,12 +161,12 @@ try {
     await toggle();
     await demo.getByLabel('Список друзей').selectOption('error');
     await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
-    await page.getByText('Не получилось загрузить друзей').waitFor();
+    await page.getByText('не получилось загрузить список друзей').waitFor();
     await screenshot('28-picker-error');
     await exactBtn('Повторить').click();
     const input = page.getByRole('searchbox', {name: 'поиск', exact: true});
     await input.fill('несуществующее имя');
-    await page.getByText('Никого не нашли. Проверь имя или ник').waitFor();
+    await page.getByText('не нашли ни одного друга').waitFor();
     await screenshot('23-picker-no-results');
     await exactBtn('Очистить поиск').click();
     await page.locator('.friends-list').hover();
@@ -214,7 +216,7 @@ try {
     assert.equal(await exactBtn('Активировать').count(), 0);
     await screenshot('25-gift-reopened');
     await exactBtn('Закрыть WebView').click();
-    await exactBtn('Закрыть диалог').click();
+    await exactBtn('Назад к чатам').click();
     await heading('чаты');
     assert.equal(await page.getByLabel(/Непрочитанных сообщений/).count(), 0);
     await toggle();

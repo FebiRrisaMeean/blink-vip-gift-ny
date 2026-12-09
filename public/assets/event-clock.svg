@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="glyph_time_16" clip-path="url(#clip0_0_845)">
+<g id="icon_error_16" clip-path="url(#clip1_0_845)">
+<circle id="Ellipse 37" cx="8" cy="8" r="7.15" stroke-width="1.7" stroke="#DFC8F3" style="stroke:#DFC8F3;stroke:color(display-p3 0.8745 0.7843 0.9529);stroke-opacity:1;"/>
+<path id="Vector 95" d="M8 4.5V8L10.5 9.5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="#DFC8F3" style="stroke:#DFC8F3;stroke:color(display-p3 0.8745 0.7843 0.9529);stroke-opacity:1;"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_845">
+<rect width="16" height="16" fill="white" style="fill:white;fill-opacity:1;"/>
+</clipPath>
+<clipPath id="clip1_0_845">
+<rect width="16" height="16" fill="white" style="fill:white;fill-opacity:1;"/>
+</clipPath>
+</defs>
+</svg>

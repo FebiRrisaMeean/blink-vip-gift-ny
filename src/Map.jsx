@@ -1,6 +1,9 @@
 import React, {useRef, useState} from 'react';
 import BaseMap from './BaseMap.tsx';
 import giftIcon from '../public/assets/ny-gift-icon.png';
+import hexTile from '../public/assets/hex-tile.svg';
+import hexPlus from '../public/assets/hex-plus.svg';
+import eventIcon from '../public/assets/map-event.webp';
 import {HomeIndicator, StatusBar, TabBar} from './Native.jsx';
 
 export default function Map({launch, chat, openHex, openEvent, salesClosed, unread, offset, setOffset, platform}) {
@@ -64,16 +67,13 @@ export default function Map({launch, chat, openHex, openEvent, salesClosed, unre
           <img src={giftIcon} width="44" height="44" alt="" />
         </button>}
         <button className="map-hex" type="button" onClick={openHex} aria-label="Гексы">
-          <img src="./assets/hex-tile.svg" width="44" height="49" alt="" />
-          <img className="hex-entry-plus" src="./assets/hex-plus.svg" width="16" height="16" alt="" />
+          <img className="hex-entry-tile" src={hexTile} width="44" height="49" alt="" />
+          <img className="hex-entry-plus" src={hexPlus} width="16" height="16" alt="" />
         </button>
         <button className="map-event" type="button" onClick={openEvent} aria-label="Новогодняя ситуативка">
-          <span className="map-event-art" aria-hidden>
-            <img src="./assets/ny-event-prize.webp" width="68" height="68" alt="" />
-            <span>✦</span><span>✦</span><span>✦</span><span>✦</span>
-          </span>
+          <img className="map-event-art" src={eventIcon} width="95" height="111" alt="" />
         </button>
-        <TabBar current="map" unread={unread} onChats={chat} />
+        <TabBar current="map" platform={platform} unread={unread} onChats={chat} />
         {platform === 'android' && <><StatusBar platform={platform} /><HomeIndicator /></>}
       </div>
     </div>
