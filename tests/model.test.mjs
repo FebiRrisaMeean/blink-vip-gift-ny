@@ -10,8 +10,8 @@ function trial(scenario = 'rub', days = 90) {
       state = apply(state, {type, id: 'sample', ...details}, time);
       return this;
     },
-    tick() {
-      time += 1200;
+    tick(ms = 1200) {
+      time += ms;
       state = apply(state, {type: 'advance', id: 'sample'}, time);
       return this;
     },
@@ -65,10 +65,32 @@ test('refund wins before activation and returns coins only once', () => {
   const demo = trial('coins');
   demo.event('pay').tick().tick().event('refund').event('activate');
   assert.equal(demo.order.status, 'refunding');
+  assert.equal(demo.state.balance, 175);
+  demo.tick();
+  assert.equal(demo.order.status, 'refunding');
   demo.tick().event('activate').event('refund').tick();
   assert.equal(demo.order.status, 'refunded');
   assert.equal(demo.state.balance, 240);
   assert.equal(demo.order.benefit, undefined);
+});
+
+test('closing sales blocks unpaid orders regardless of payment method', () => {
+  for (const scenario of ['rub', 'coins', 'failure', 'low']) {
+    const demo = trial(scenario);
+    demo.event('close-sales').event('pay').tick();
+    assert.equal(demo.order.status, 'unpaid');
+    assert.equal(demo.order.attempts, 0);
+    assert.equal(demo.order.charges, 0);
+    assert.equal(demo.state.balance, scenario === 'low' ? 10 : 240);
+  }
+});
+
+test('payment started while sales were open can settle after closing', () => {
+  const demo = trial('coins');
+  demo.event('pay').event('close-sales').tick().tick();
+  assert.equal(demo.order.status, 'sent');
+  assert.equal(demo.order.charges, 1);
+  assert.equal(demo.state.balance, 175);
 });
 
 test('activation wins, persists and can apply after sales close', () => {

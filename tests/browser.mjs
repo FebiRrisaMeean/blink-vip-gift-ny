@@ -205,6 +205,10 @@ try {
     await demo.getByRole('button', {name: 'Возврат через поддержку'}).click();
     await demo.getByRole('button', {name: 'Подтвердить возврат'}).click();
     await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
+    await stale.getByText('Возврат ещё выполняется', {exact: true}).waitFor();
+    await page.getByRole('link', {name:'Открыть подарок'}).waitFor();
+    assert.equal(await stale.getByRole('button', {name:'Активировать', exact: true}).count(), 0);
+    await screenshot('15-refund-pending-chat');
     await heading('Подарок недоступен');
     assert.equal(await page.getByRole('link', {name:'Открыть подарок'}).count(), 0);
     await stale.getByRole('heading', {name: 'Подарок недоступен', exact: true}).waitFor();
@@ -224,6 +228,34 @@ try {
     await pick(/Тим Вьюгин/, /1 месяц/);
     await checkout();
     await screenshot('14-coins-checkout');
+    for (const scenario of ['coins', 'rub']) {
+      if (scenario === 'rub') {
+        await chooseScenario(scenario);
+        await pick(/Тим Вьюгин/, /1 месяц/);
+        await checkout();
+      }
+      const unpaidCheckout = page.url();
+      const secondCheckout = await context.newPage();
+      await secondCheckout.goto(unpaidCheckout);
+      await secondCheckout.getByRole('button', {name: /^(Подтвердить оплату|Оплатить)/}).waitFor();
+      await toggle();
+      await demo.getByRole('button', {name: 'Завершить продажи'}).click();
+      await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
+      await heading('Продажи завершены');
+      await secondCheckout.getByRole('heading', {name:'Продажи завершены', exact:true}).waitFor();
+      assert.equal(await secondCheckout.getByRole('button', {name: /^(Подтвердить оплату|Оплатить)/}).count(), 0);
+      await secondCheckout.close();
+      await page.reload();
+      await heading('Продажи завершены');
+      await screenshot('16-closed-checkout-' + scenario);
+      await toggle();
+      await demo.getByText('Списаний', {exact:true}).waitFor();
+      assert.equal(await demo.getByText('Списаний', {exact:true}).locator('..').locator('dd').innerText(), '0');
+      await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
+      await exactBtn('На карту').click();
+      await page.getByLabel(/Карта, перетащите/).waitFor();
+      assert.equal(await exactBtn('Подарить Blink VIP').count(), 0);
+    }
     assert.deepEqual(errors, [], 'Browser errors');
     console.log(`${viewport.width}×${viewport.height} · map, terms, search, four terms, rubles, coins, retries, reload, activation, renewal, closed sales, refund and stale link`);
     await context.close();

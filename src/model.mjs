@@ -106,7 +106,7 @@ export function apply(state, event, now = Date.now()) {
       });
     }
     case 'pay':
-      if (order?.status !== 'unpaid') return state;
+      if (state.salesClosed || order?.status !== 'unpaid') return state;
       if (order.method === 'coins' && state.balance < order.amount) {
         return withOrder(state, {...order, error: 'low'});
       }
@@ -119,7 +119,7 @@ export function apply(state, event, now = Date.now()) {
       return withOrder(state, {...order, status: 'activating', nextAt: now + (order.existingVip?.charge ? 1100 : 700)});
     case 'refund':
       if (order?.status !== 'sent') return state;
-      return withOrder(state, {...order, status: 'refunding', nextAt: now + 800});
+      return withOrder(state, {...order, status: 'refunding', nextAt: now + 2200});
     case 'advance': {
       if (!order?.nextAt || now < order.nextAt) return state;
       switch (order.status) {

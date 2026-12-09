@@ -9,7 +9,7 @@ const tabs = [
   ['ты', null],
 ];
 
-export default function Map({order, launch, chat}) {
+export default function Map({order, launch, chat, salesClosed}) {
   const host = useRef(null);
   const [scale, setScale] = useState(1);
   const [offset, setOffset] = useState({x: 0, y: 0});
@@ -67,9 +67,9 @@ export default function Map({order, launch, chat}) {
           onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end} onKeyDown={key}>
           <BaseMap />
         </div>
-        <button className="map-entry" type="button" onClick={launch} aria-label="Подарить Blink VIP">
+        {!salesClosed && <button className="map-entry" type="button" onClick={launch} aria-label="Подарить Blink VIP">
           <img src="./assets/ny-gift.png" alt="" />
-        </button>
+        </button>}
         <nav className="tab-bar" aria-label="Основные разделы">
           {tabs.map(([label, icon], index) => {
             const active = index === 0;

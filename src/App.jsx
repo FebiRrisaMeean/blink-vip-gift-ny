@@ -136,10 +136,16 @@ function PlanPicker({friend, draft, method, select, checkout, closed}) {
   </Panel>;
 }
 
-function Checkout({order, balance, pay}) {
+function Checkout({order, balance, pay, closed}) {
   const method = order.method;
   const amount = price(order.amount, method);
   const friend = findFriend(order.friendId);
+  if (closed) {
+    return <Panel title="Продажи завершены" subtitle="Этот подарок уже нельзя оплатить" back={() => go('map')}
+      action={<Button onClick={() => go('map')}>На карту</Button>}>
+      <Summary friend={friend} days={order.days} />
+    </Panel>;
+  }
   if (method === 'coins') {
     return <Panel title="Оплата Блинкоинами" back={() => go('plan')}
       action={<>
@@ -192,13 +198,12 @@ function DonorStatus({order}) {
 }
 
 function Chat({order}) {
-  const accessible = ['sent', 'activating', 'activated'].includes(order.status);
   return <Panel variant="chat" back={() => go('map')} heading={<><span className="chat-icon" aria-hidden>✦</span><b>Blink</b></>}>
     <div className="chat-history">
       <time dateTime="2026-12-20">20 декабря</time>
       <article className="message">
         <span className="message-author">Blink</span>
-        {accessible ? <>
+        {order.status !== 'refunded' ? <>
           <h1>Тебе подарили Blink VIP</h1><p>Подарок действует {order.days} дней после активации</p>
           <a className="message-button" href={goLink('gift', order.id)}>Открыть подарок</a>
         </> : <h1>Подарок недоступен</h1>}
@@ -372,7 +377,8 @@ export default function App() {
       break;
     case 'order':
       content = order && (order.status === 'unpaid'
-        ? <Checkout order={order} balance={state.balance} pay={() => update({type: 'pay', id: order.id})} />
+        ? <Checkout order={order} balance={state.balance} closed={state.salesClosed}
+          pay={() => update({type: 'pay', id: order.id})} />
         : <DonorStatus order={order} />);
       break;
     case 'chat':
@@ -382,7 +388,7 @@ export default function App() {
       content = <Recipient order={order} activate={() => update({type: 'activate', id: order.id})} />;
       break;
     default:
-      content = <Map order={active} launch={() => go('landing')} chat={() => go('chat', active.id)} />;
+      content = <Map order={active} salesClosed={state.salesClosed} launch={() => go('landing')} chat={() => go('chat', active.id)} />;
   }
 
   return <div className={'layout' + (hideControls ? ' product-only' : '')}>
