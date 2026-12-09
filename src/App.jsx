@@ -148,7 +148,7 @@ function Checkout({order, balance, pay, closed, error}) {
       <div className="cloud-total" data-review-label="Разовый платёж"><span>Разовый платёж</span><b>{amount}</b></div>
       <p>Демо-оплата. Подтверждение не спишет деньги</p>
     </div>
-    {error && <p className="error" role="alert"><b>Оплата не прошла</b><br />Попробуй оплатить этот же заказ ещё раз</p>}
+    {error && <p className="error" role="alert" data-review-label="Оплата не прошла"><b>Оплата не прошла</b><br />Попробуй оплатить этот же заказ ещё раз</p>}
   </Panel>;
 }
 
