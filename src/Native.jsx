@@ -178,7 +178,7 @@ export function FriendPicker({platform, theme, status, ready, close, choose, vip
 
   function section(label, people, top = false) {
     return <section className={top ? 'picker-group picker-group--top' : 'picker-group'}>
-      <h2><strong>{label}</strong>{(!top || platform === 'ios') && <span>{people.length}</span>}</h2>
+      <h2><strong>{label}</strong>{!top && <span>{people.length}</span>}</h2>
       {people.map(friend => <button className="picker-row" key={friend.id} type="button" data-review-label={friend.name} onClick={() => choose(friend.id)}>
         <FriendAvatar friend={friend} /><span className="picker-row-copy"><FriendName friend={friend} vip={vipIds.includes(friend.id)} />
           <small className={isOnline(friend.id) ? 'is-online' : ''}>{friendPresence(friend.id)}</small>

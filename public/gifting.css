@@ -67,7 +67,8 @@
 
 .gift-webview .landing-panel.screen-main {padding-top:0;padding-bottom:14px}
 .landing .gift-artwork {
-  height:clamp(142px,27cqh,230px);margin:-7px 0 7px;overflow:visible;isolation:isolate;
+  height:clamp(155px,calc(27cqh + 15px),248px);padding-top:16px;
+  margin:0 0 7px;overflow:visible;isolation:isolate;
 }
 .gift-artwork .art-aura {
   inset:0 -12px;background:radial-gradient(ellipse,#ee83c65c 5%,#9d73e84d 35%,transparent 70%);
@@ -75,7 +76,7 @@
 .gift-theme--vip .gift-artwork .art-aura {
   background:radial-gradient(ellipse,#c2daffa3 3%,#827ff466 35%,transparent 72%);
 }
-.artwork .gift-box {position:relative;z-index:2;width:clamp(138px,27.5cqh,238px);aspect-ratio:1;filter:drop-shadow(0 11px 18px #100b3166)}
+.artwork .gift-box {position:relative;z-index:2;width:clamp(132px,25cqh,220px);aspect-ratio:1;filter:drop-shadow(0 11px 18px #100b3166)}
 .artwork-small .gift-box {width:65%;max-width:215px}
 .artwork[data-box] .gift-box .gift-box-image,.artwork .gift-box .gift-box-image {
   width:100%;max-width:none;height:100%;display:block;transform:none;animation:none;filter:none;
@@ -103,13 +104,13 @@
 }
 @keyframes lid-open {
   0%,100% {transform:none}
-  45% {transform:translate(-3%,-12%) rotate(-7deg)}
-  67% {transform:translate(-2%,-6%) rotate(-3deg)}
+  45% {transform:translate(-3%,-8%) rotate(-5deg)}
+  67% {transform:translate(-2%,-4%) rotate(-2deg)}
 }
 @keyframes lid-light {0%,100% {opacity:0} 42% {opacity:.95} 68% {opacity:.26}}
 @keyframes box-open {
   0% {opacity:0;transform:translateY(15px) scale(.78) rotate(-12deg)}
-  57% {opacity:1;transform:translateY(-8px) scale(1.06) rotate(4deg)}
+  57% {opacity:1;transform:translateY(8px) scale(1.06) rotate(4deg)}
   100% {opacity:1;transform:translateY(0) scale(1) rotate(-5deg)}
 }
 @keyframes box-float {
@@ -311,8 +312,8 @@
 
 @container (max-height:690px) {
   .gift-webview .screen-header {height:41px}
-  .landing .gift-artwork {height:clamp(123px,23cqh,159px);margin-bottom:5px}
-  .artwork .gift-box {width:clamp(127px,23.5cqh,165px)}
+  .landing .gift-artwork {height:clamp(140px,25.3cqh,175px);padding-top:10px;margin-bottom:4px}
+  .landing .gift-box {width:clamp(122px,22.3cqh,156px)}
   .gift-webview .landing-note {margin-top:9px;padding-block:8px}
   .gift-webview .landing .landing-intro {margin-top:8px}
   .benefits {margin-top:9px}
