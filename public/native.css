@@ -264,7 +264,7 @@ button.chat-list-row:hover,button.chat-list-row:focus-visible {background:#24242
 
 .landing .artwork {height:min(280px,33dvh);margin-bottom:8px}
 .landing-note {margin-top:17px}
-.artwork[data-box] img {width:79%;transform:rotate(-8deg)}
+.artwork[data-box] img {width:min(76%,258px);max-width:100%;transform:rotate(-8deg)}
 .artwork[data-box="fuchsia"] img {animation:gift-hover 4.4s ease-in-out infinite}
 .artwork[data-box="crystal"] img {animation:gift-crystal 5.1s ease-in-out infinite}
 .artwork[data-box="lime"] img {animation:gift-lime 3.8s ease-in-out infinite}
@@ -286,6 +286,7 @@ button.chat-list-row:hover,button.chat-list-row:focus-visible {background:#24242
   .webview-page .screen-header {height:48px}
   .webview-page .screen-main.landing-panel {padding-top:8px}
   .landing .artwork {height:222px}
+  .landing .artwork[data-box] img {width:min(74%,204px)}
   .landing > p,.landing-note {margin-top:14px}
   .native-search {padding-inline:10px}
 }
@@ -294,7 +295,7 @@ button.chat-list-row:hover,button.chat-list-row:focus-visible {background:#24242
   .webview {--home-height:22px}
   .webview-page .screen-header {height:46px}
   .landing .artwork {height:clamp(155px,29dvh,228px)}
-  .landing .artwork img {max-width:210px}
+  .landing .artwork[data-box] img {width:min(72%,max(130px,calc(29dvh - 23px)),214px)}
   .landing > p {margin-top:12px}
   .landing-note {margin-top:14px}
 }
