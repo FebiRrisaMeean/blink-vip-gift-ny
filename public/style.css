@@ -44,7 +44,6 @@ img {display:block;max-width:100%}
     #160f20;
 }
 .phone:has(.cloud) {background:#f3f6fb;color:#182237;color-scheme:light}
-.phone:has(.chat) {background:#181320}
 .screen-header {
   flex:none;position:relative;display:flex;align-items:center;justify-content:center;height:70px;padding:12px 20px 5px;
 }
@@ -59,7 +58,6 @@ img {display:block;max-width:100%}
 }
 .back:hover, .back:active {background:#ffffff21}
 .cloud .back {color:#26324c;background:#e5eaf2;border-color:#d3dbea}
-.header-title {display:flex;align-items:center;gap:8px}
 .screen-main {
   flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
   padding:14px 20px 24px;
@@ -124,27 +122,8 @@ h1 {font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:29px;lette
   border-radius:28px;color:#ebc6e7;font-size:44px;margin:76px auto 24px;
 }
 
-.friend-heading {padding:15px 20px 10px;flex:none}
-.search {
-  display:flex;align-items:center;gap:12px;background:#27212b;border:1px solid #ffffff25;border-radius:15px;
-  height:48px;margin:17px auto 2px;padding:0 12px;
-}
-.search:focus-within {border-color:#ffe1a3}
-.search-icon {width:15px;height:15px;border-radius:50%;border:2px solid #d2c8d7;position:relative;flex:none}
-.search-icon::after {content:"";position:absolute;width:6px;height:2px;right:-5px;bottom:-2px;transform:rotate(45deg);background:#d2c8d7;border-radius:2px}
-.search input {color:#fff;background:none;border:0;outline:none;min-width:0;width:100%;height:44px;padding:0;font-size:16px}
-.search input::placeholder {color:#c4b9c9;opacity:1}
-.search input::-webkit-search-cancel-button {appearance:none}
-.clear {flex:none;width:32px;min-height:36px;color:#e0d2e2;font-size:22px}
-.friends-list {padding-top:0}
-.friend-row {
-  display:grid;grid-template-columns:46px minmax(0,1fr) 20px;align-items:center;gap:12px;width:100%;padding:11px 3px;
-  min-height:66px;border-block-end:1px solid var(--line);text-align:left;
-}
-.friend-row:hover {background:#ffffff0b}
-.friend-row strong, .friend-row small, .summary strong, .summary div span {display:block;overflow-wrap:anywhere;line-height:1.32}
-.friend-row small, .summary div span {font-size:13px;color:var(--muted);margin-top:3px}
-.row-end {font-size:24px;color:#c2b3c6}
+.search-icon {width:15px;height:15px;border-radius:50%;border:2px solid #b5b1b7;position:relative;flex:none}
+.search-icon::after {content:"";position:absolute;width:6px;height:2px;right:-5px;bottom:-2px;transform:rotate(45deg);background:#b5b1b7;border-radius:2px}
 .avatar, .synthetic-pin, .map-me {display:grid;place-items:center;color:#31172a;font-weight:850}
 .avatar {width:46px;height:46px;border-radius:16px;flex:none;font-size:15px}
 .tone-pink,.synthetic-pin--pink {background:linear-gradient(145deg,#ffe1f9,#fa81bc)}
@@ -190,19 +169,7 @@ h1 {font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:29px;lette
 .rules-list section {border-bottom:1px solid var(--line);padding:0 0 17px}
 .rules-list h2 {font-size:17px;margin-bottom:6px;line-height:1.35}
 .rules-list p {font-size:15px;color:#e2d6e5;line-height:1.56}
-.chat.screen-header {border-bottom:1px solid var(--line)}
-.chat-icon {display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#251725;background:#deee83;font-size:21px}
-.chat.screen-main {
-  background:radial-gradient(ellipse at 80% 30%,#35203e,transparent 65%),
-    radial-gradient(circle at 15px 16px,#caa0dc18 1px,transparent 1.5px) 0 0/30px 30px;
-}
-.chat-history {display:grid;justify-items:start;gap:14px}
-.chat-history time {justify-self:center;background:#ffffff13;border-radius:100px;color:#e1d5e8;font-size:12px;padding:5px 10px}
-.message {width:min(290px,100%);padding:14px;border:1px solid #e2bff927;border-radius:19px 19px 19px 5px;background:#32213c}
-.message-author {font-weight:800;color:#f4c6fb;font-size:13px}
-.message h1 {font-size:20px;line-height:1.16;margin-top:8px;letter-spacing:-.043em}
-.message p {color:#e2d6e5;font-size:14px;line-height:1.4;margin-top:7px}
-.message-button {display:grid;place-items:center;text-align:center;margin-top:14px;min-height:46px;padding:7px 11px;background:#f3d7fb;color:#33233d;font-weight:780;border-radius:13px}
+.message-button {display:grid;place-items:center;text-align:center;padding:7px 11px;font-weight:750}
 
 .map-host {display:grid;place-items:center;width:100%;height:100%;background:#ebeadf}
 .map-stage {position:relative;overflow:hidden}
@@ -234,6 +201,8 @@ h1 {font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:29px;lette
 .demo-head h2 {font-size:16px;line-height:1.2}
 .demo-close,.demo-toggle,.demo-scrim {display:none}
 .demo-select {display:grid;gap:6px;color:#e5d8e7;font-size:13px}
+.demo-select + .demo-select {margin-top:10px}
+.demo-check {display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13px}
 .demo-select select {width:100%;min-height:39px;border:1px solid #ffffff31;border-radius:9px;background:#35283a;color:white;padding:5px;font-size:13px}
 .demo-actions {display:grid;gap:7px;margin-top:12px}
 .demo-actions button {padding:8px 11px;min-height:37px;text-align:left;background:#ffffff0d;border:1px solid #ffffff1a;border-radius:9px;font-size:13px}
@@ -261,7 +230,7 @@ h1 {font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:29px;lette
   .demo-scrim {display:block;position:fixed;inset:0;z-index:2;background:#09040bb0}
 }
 @media(max-width:375px) {
-  .screen-main,.friend-heading {padding-inline:16px}
+  .screen-main {padding-inline:16px}
   .screen-footer {padding-inline:16px}
   .screen-heading {margin-bottom:19px}
   .landing .artwork {height:235px}

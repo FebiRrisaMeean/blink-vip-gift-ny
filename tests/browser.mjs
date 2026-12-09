@@ -36,12 +36,12 @@ try {
 
     async function chooseScenario(scenario) {
       await toggle();
-      await demo.getByRole('combobox').selectOption(scenario);
+      await demo.getByLabel('Условия заказа').selectOption(scenario);
       await exactBtn('Подарить Blink VIP').waitFor();
     }
 
     async function screenshot(name) {
-      const overflow = await page.evaluate(() => [...document.querySelectorAll('.phone, .screen-main, .phone h1')]
+      const overflow = await page.evaluate(() => [...document.querySelectorAll('.phone, .screen-main, .phone h1:not(.sr-only)')]
         .filter(element => element.scrollWidth > element.clientWidth + 1)
         .map(element => [element.className || element.tagName, element.clientWidth, element.scrollWidth]));
       assert.deepEqual(overflow, [], 'Unexpected horizontal overflow on ' + name);
@@ -58,7 +58,7 @@ try {
       await exactBtn('Подарить Blink VIP').click();
       await page.getByRole('heading', {name: /подари Blink VIP/}).waitFor();
       await exactBtn('Выбрать друга').click();
-      await page.getByRole('button', {name}).click();
+      await page.getByRole('button', {name}).first().click();
       await page.getByRole('radio', {name: term}).check();
     }
 
@@ -91,6 +91,30 @@ try {
     await page.keyboard.press('Home');
     assert.equal(await map.evaluate(node => node.style.getPropertyValue('--map-x')), '0px');
     await screenshot('01-map');
+    await exactBtn('Гексы').click();
+    await heading('выбери гексы');
+    await page.getByText(/выбери стартовый гекс/).waitFor();
+    await screenshot('17-hex-grid-initial');
+    await exactBtn('Ячейка 12').click({position: {x: 42, y: 46}});
+    await page.getByRole('status').getByText(/ещё минимум 2 гекса/).waitFor();
+    await screenshot('18-hex-grid');
+    await exactBtn('Закрыть Гексы').click();
+    await exactBtn('Новогодняя ситуативка').click();
+    await page.getByRole('heading', {name: /новый факт о тебе/}).waitFor();
+    await screenshot('19-event-welcome');
+    await exactBtn('пропустить').click();
+    await heading('задания');
+    await screenshot('20-event-main');
+    await exactBtn('Закрыть WebView').click();
+    await exactBtn('Новогодняя ситуативка').click();
+    await heading('задания');
+    await exactBtn('Закрыть WebView').click();
+    await exactBtn('чаты').click();
+    await heading('чаты');
+    await exactBtn('карта').click();
+    await exactBtn('Подарить Blink VIP').click();
+    await exactBtn('Закрыть WebView').click();
+    await exactBtn('Подарить Blink VIP').waitFor();
     await page.goto(baseUrl);
     await exactBtn('Подарить Blink VIP').click();
     await page.getByRole('heading', {name: /подари Blink VIP/}).waitFor();
@@ -98,8 +122,17 @@ try {
     const landingViewport = await page.locator('.screen-main').boundingBox();
     assert(info.y + info.height <= landingViewport.y + landingViewport.height, 'Gift details fit the opening viewport');
     await screenshot('02-landing');
+    for (const [giftStyle, animation] of [['crystal', 'gift-crystal'], ['lime', 'gift-lime'], ['fuchsia', 'gift-hover']]) {
+      await toggle();
+      await demo.getByLabel('Вариант коробки').selectOption(giftStyle);
+      const gift = page.locator(`.artwork[data-box="${giftStyle}"] img`);
+      await gift.waitFor();
+      assert.equal(await gift.evaluate(node => getComputedStyle(node).animationName), animation);
+      await screenshot('box-' + giftStyle);
+    }
     await page.getByRole('link', {name: 'Условия дарения'}).click();
     await heading('Условия дарения');
+    const closeBounds = await exactBtn('Закрыть WebView').boundingBox();
     const rules = page.locator('.screen-main');
     await rules.hover();
     await page.mouse.wheel(0, 980);
@@ -108,11 +141,31 @@ try {
       return box.scrollTop + box.clientHeight >= box.scrollHeight - 2;
     });
     await heading('Оплата и возврат');
+    assert.deepEqual(await exactBtn('Закрыть WebView').boundingBox(), closeBounds);
     await exactBtn('Назад').click();
     await exactBtn('Выбрать друга').click();
-    const input = page.getByRole('searchbox');
+    await heading('кому подаришь?');
+    await screenshot('21-picker');
+    await toggle();
+    await demo.getByLabel('Список друзей').selectOption('empty');
+    await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
+    await page.getByText('нет друзей', {exact:true}).waitFor();
+    await screenshot('22-picker-empty');
+    await toggle();
+    await demo.getByLabel('Список друзей').selectOption('loading');
+    await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
+    await page.getByRole('status', {name:'Список друзей загружается'}).waitFor();
+    await screenshot('27-picker-loading');
+    await toggle();
+    await demo.getByLabel('Список друзей').selectOption('error');
+    await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
+    await page.getByText('Не получилось загрузить друзей').waitFor();
+    await screenshot('28-picker-error');
+    await exactBtn('Повторить').click();
+    const input = page.getByRole('searchbox', {name: 'поиск', exact: true});
     await input.fill('несуществующее имя');
     await page.getByText('Никого не нашли. Проверь имя или ник').waitFor();
+    await screenshot('23-picker-no-results');
     await exactBtn('Очистить поиск').click();
     await page.locator('.friends-list').hover();
     await page.mouse.wheel(0, 850);
@@ -134,7 +187,13 @@ try {
     await heading('Оплачено, отправляем');
     await heading('Подарок отправлен');
     await screenshot('06-sent');
-    await chat();
+    await exactBtn('Готово').click();
+    await page.getByRole('button', {name: /чаты, есть непрочитанные/}).click();
+    await heading('чаты');
+    await page.getByLabel('Непрочитанных сообщений: 1').waitFor();
+    await screenshot('24-chats-unread');
+    await page.getByRole('button', {name: /твой blink/}).click();
+    await heading('Тебе подарили Blink VIP');
     await screenshot('07-chat');
     await page.getByRole('link', {name:'Открыть подарок'}).click();
     await exactBtn('Активировать').waitFor();
@@ -147,9 +206,17 @@ try {
     await exactBtn('Активировать').click();
     await heading('VIP активирован');
     await page.getByText('Выключено', {exact: true}).waitFor();
-    await page.goto(giftLink);
+    await exactBtn('Закрыть WebView').click();
+    await heading('Тебе подарили Blink VIP');
+    await page.getByRole('link', {name:'Открыть подарок'}).click();
+    assert.equal(page.url(), giftLink);
     await heading('VIP активирован');
     assert.equal(await exactBtn('Активировать').count(), 0);
+    await screenshot('25-gift-reopened');
+    await exactBtn('Закрыть WebView').click();
+    await exactBtn('Закрыть диалог').click();
+    await heading('чаты');
+    assert.equal(await page.getByLabel(/Непрочитанных сообщений/).count(), 0);
     await toggle();
     await demo.getByRole('button', {name:'Заказ дарителя'}).click();
     await heading('Подарок активирован');
@@ -261,8 +328,20 @@ try {
       await page.getByLabel(/Карта, перетащите/).waitFor();
       assert.equal(await exactBtn('Подарить Blink VIP').count(), 0);
     }
+    await page.goto(baseUrl + '?view=product&platform=android#/landing');
+    await page.locator('.webview--android').waitFor();
+    const androidBounds = await exactBtn('Закрыть WebView').boundingBox();
+    await screenshot('26-android-webview');
+    await page.getByRole('link', {name: 'Условия дарения'}).click();
+    await heading('Условия дарения');
+    await page.locator('.screen-main').hover();
+    await page.mouse.wheel(0, 1000);
+    await page.waitForFunction(() => document.querySelector('.screen-main').scrollTop > 0);
+    assert.deepEqual(await exactBtn('Закрыть WebView').boundingBox(), androidBounds);
+    await exactBtn('Закрыть WebView').click();
+    await exactBtn('Гексы').waitFor();
     assert.deepEqual(errors, [], 'Browser errors');
-    console.log(`${viewport.width}×${viewport.height} · map, terms, search, four terms, rubles, coins, retries, reload, activation, renewal, closed sales, refund and stale link`);
+    console.log(`${viewport.width}×${viewport.height} · map entries, chat tab and unread, friend picker, fixed iOS and Android close, three animated boxes, terms, four terms, rubles, coins, retries, reload, activation, renewal, closed sales, refund and stale link`);
     await context.close();
   }
 } finally {

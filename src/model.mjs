@@ -18,6 +18,12 @@ export const friends = [
   {id: 'rus', name: 'Руслан Искров', username: 'ruslan.spark', initials: 'РИ', tone: 'pink'},
 ];
 
+const presence = {
+  sonya: 'в сети', misha: '36 мин назад', lera: '2 часа назад', tim: '1 день назад',
+};
+export const friendPresence = id => presence[id] ?? 'был недавно';
+export const delivered = order => Boolean(order && !['unpaid', 'pending', 'sending'].includes(order.status));
+
 export const scenarios = {
   rub: {label: 'Рубли · новый VIP', method: 'rub'},
   renewal: {label: 'Рубли · продление VIP', method: 'rub', recurring: true},
@@ -55,7 +61,7 @@ function addDays(date, days) {
 export function initialState() {
   return {
     scenario: 'rub', draft: {...EMPTY_DRAFT}, balance: 240,
-    salesClosed: false, activeId: null, orders: {},
+    salesClosed: false, activeId: null, orders: {}, readMessages: {},
   };
 }
 
@@ -83,6 +89,13 @@ export function apply(state, event, now = Date.now()) {
         ...state, scenario: event.scenario, balance: scenarios[event.scenario].low ? 10 : 240,
         draft: {...EMPTY_DRAFT}, activeId: null, salesClosed: false,
       };
+    case 'read-messages': {
+      const unread = Object.values(state.orders).filter(candidate => delivered(candidate) && candidate.friendId === event.friendId && !state.readMessages?.[candidate.id]);
+      if (!unread.length) return state;
+      const readMessages = {...state.readMessages};
+      for (const message of unread) readMessages[message.id] = true;
+      return {...state, readMessages};
+    }
     case 'select-friend':
       return findFriend(event.friendId) ? {...state, draft: {...state.draft, friendId: event.friendId}} : state;
     case 'select-plan':

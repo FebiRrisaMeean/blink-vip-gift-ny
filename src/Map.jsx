@@ -1,19 +1,11 @@
 import React, {useRef, useState} from 'react';
 import BaseMap from './BaseMap.tsx';
 import giftIcon from '../public/assets/ny-gift-icon.png';
+import {HomeIndicator, StatusBar, TabBar} from './Native.jsx';
 
-const tabs = [
-  ['карта', '2b6a7.svg'],
-  ['друзья', '5f2ba.svg'],
-  ['чаты', 'abe54.svg'],
-  ['маркет', 'c0ac6.svg'],
-  ['ты', null],
-];
-
-export default function Map({order, launch, chat, salesClosed}) {
+export default function Map({launch, chat, openHex, openEvent, salesClosed, unread, offset, setOffset, platform}) {
   const host = useRef(null);
   const [scale, setScale] = useState(1);
-  const [offset, setOffset] = useState({x: 0, y: 0});
   const gesture = useRef(null);
 
   React.useLayoutEffect(() => {
@@ -62,7 +54,7 @@ export default function Map({order, launch, chat, salesClosed}) {
 
   return <div className="map-host" ref={host}>
     <div className="map-stage" style={{width: 390 * scale, height: 844 * scale}}>
-      <div className="map-screen" style={{transform: `scale(${scale})`}}>
+      <div className={'map-screen map-screen--' + platform} style={{transform: `scale(${scale})`}}>
         <div className="interactive-map" tabIndex={0} aria-label="Карта, перетащите для перемещения"
           style={{'--map-x': offset.x + 'px', '--map-y': offset.y + 'px'}}
           onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end} onKeyDown={key}>
@@ -71,18 +63,18 @@ export default function Map({order, launch, chat, salesClosed}) {
         {!salesClosed && <button className="map-entry" type="button" onClick={launch} aria-label="Подарить Blink VIP">
           <img src={giftIcon} width="44" height="44" alt="" />
         </button>}
-        <nav className="tab-bar" aria-label="Основные разделы">
-          {tabs.map(([label, icon], index) => {
-            const active = index === 0;
-            const content = <><span className={'tab-icon ' + (active ? 'pin-icon' : '')}>
-              {icon ? <img src={'./assets/' + icon} alt="" /> : <span className="map-me" aria-hidden>Т</span>}
-            </span><span>{label}</span></>;
-            if (index === 2 && order && !['unpaid', 'pending', 'sending'].includes(order.status)) {
-              return <button className="tab-item" type="button" key={label} onClick={chat}>{content}</button>;
-            }
-            return <span className={'tab-item' + (active ? ' selected' : '')} key={label} aria-current={active ? 'page' : undefined}>{content}</span>;
-          })}
-        </nav>
+        <button className="map-hex" type="button" onClick={openHex} aria-label="Гексы">
+          <img src="./assets/hex-tile.svg" width="44" height="49" alt="" />
+          <img className="hex-entry-plus" src="./assets/hex-plus.svg" width="16" height="16" alt="" />
+        </button>
+        <button className="map-event" type="button" onClick={openEvent} aria-label="Новогодняя ситуативка">
+          <span className="map-event-art" aria-hidden>
+            <img src="./assets/ny-event-prize.webp" width="68" height="68" alt="" />
+            <span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+          </span>
+        </button>
+        <TabBar current="map" unread={unread} onChats={chat} />
+        {platform === 'android' && <><StatusBar platform={platform} /><HomeIndicator /></>}
       </div>
     </div>
   </div>;
