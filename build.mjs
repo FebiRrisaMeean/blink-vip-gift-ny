@@ -1,0 +1,16 @@
+import {cp, rm, writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {build} from 'esbuild';
+
+let revision = process.env.GITHUB_SHA;
+if (!revision) {
+  try {
+    revision = execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}).trim();
+  } catch {
+    revision = 'local';
+  }
+}
+await rm('dist', {recursive: true, force: true});
+await cp('public', 'dist', {recursive: true});
+await build({entryPoints: ['src/main.jsx'], bundle: true, minify: true, target: ['es2022'], outfile: 'dist/app.js'});
+await writeFile('dist/version.json', JSON.stringify({commit: revision}, null, 2) + '\n');

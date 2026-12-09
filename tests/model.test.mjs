@@ -1,0 +1,91 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {apply, dateText, initialState, plans, price} from '../src/model.mjs';
+
+function trial(scenario = 'rub', days = 90) {
+  let state = initialState();
+  let time = 1000;
+  return {
+    event(type, details = {}) {
+      state = apply(state, {type, id: 'sample', ...details}, time);
+      return this;
+    },
+    tick() {
+      time += 1200;
+      state = apply(state, {type: 'advance', id: 'sample'}, time);
+      return this;
+    },
+    get state() {return state;},
+    get order() {return state.orders.sample;},
+    setup() {
+      return this.event('scenario', {scenario}).event('select-friend', {friendId: 'sonya'})
+        .event('select-plan', {days}).event('create');
+    },
+  }.setup();
+}
+
+test('four paid terms and localized prices', () => {
+  assert.deepEqual(plans.map(plan => [plan.days, plan.rub, plan.coins]), [
+    [30, 199, 25], [90, 499, 65], [180, 899, 110], [360, 1499, 200],
+  ]);
+  assert.equal(price(1, 'coins'), '1 Блинкоин');
+  assert.equal(price(12, 'coins'), '12 Блинкоинов');
+  assert.equal(dateText('2027-04-12'), '12 апреля 2027');
+});
+
+test('failed payment retries one order and charges once', () => {
+  const demo = trial('failure');
+  demo.event('pay').event('pay');
+  assert.equal(demo.order.status, 'pending');
+  demo.tick();
+  assert.equal(demo.order.error, 'payment');
+  assert.equal(demo.order.charges, 0);
+  demo.event('create', {id: 'other'}).event('pay').event('pay').tick();
+  assert.deepEqual(Object.keys(demo.state.orders), ['sample']);
+  assert.equal(demo.order.status, 'sending');
+  demo.tick().event('pay').tick();
+  assert.equal(demo.order.status, 'sent');
+  assert.equal(demo.order.attempts, 2);
+  assert.equal(demo.order.charges, 1);
+});
+
+test('insufficient balance and same-order coin payment', () => {
+  const demo = trial('low', 180);
+  demo.event('pay');
+  assert.equal(demo.order.status, 'unpaid');
+  assert.equal(demo.order.error, 'low');
+  assert.equal(demo.state.balance, 10);
+  demo.event('top-up').event('pay').tick().tick().event('pay');
+  assert.equal(demo.order.charges, 1);
+  assert.equal(demo.state.balance, 140);
+  assert.equal(demo.order.status, 'sent');
+});
+
+test('refund wins before activation and returns coins only once', () => {
+  const demo = trial('coins');
+  demo.event('pay').tick().tick().event('refund').event('activate');
+  assert.equal(demo.order.status, 'refunding');
+  demo.tick().event('activate').event('refund').tick();
+  assert.equal(demo.order.status, 'refunded');
+  assert.equal(demo.state.balance, 240);
+  assert.equal(demo.order.benefit, undefined);
+});
+
+test('activation wins, persists and can apply after sales close', () => {
+  const demo = trial();
+  demo.event('pay').tick().tick().event('close-sales').event('create', {id: 'blocked'}).event('activate').event('refund');
+  assert.equal(demo.order.status, 'activating');
+  demo.tick().event('activate').tick().event('refund');
+  assert.deepEqual(Object.keys(demo.state.orders), ['sample']);
+  assert.equal(demo.order.status, 'activated');
+  assert.deepEqual(demo.order.benefit, {end: '2027-03-20', charge: null, period: null, rubles: null});
+});
+
+test('new billing date appears only after confirmation, 30-day cycle and price remain', () => {
+  const demo = trial('renewal');
+  demo.event('pay').tick().tick().event('activate');
+  assert.equal(demo.order.benefit, undefined);
+  assert.deepEqual(demo.order.existingVip, {end: '2027-01-12', charge: '2027-01-12', period: 30, rubles: 199});
+  demo.tick();
+  assert.deepEqual(demo.order.benefit, {end: '2027-04-12', charge: '2027-04-12', period: 30, rubles: 199});
+});

@@ -1,0 +1,156 @@
+export const plans = [
+  {days: 30, label: '1 месяц', rub: 199, coins: 25},
+  {days: 90, label: '3 месяца', rub: 499, coins: 65},
+  {days: 180, label: '6 месяцев', rub: 899, coins: 110},
+  {days: 360, label: '12 месяцев', rub: 1499, coins: 200},
+];
+
+export const friends = [
+  {id: 'sonya', name: 'Соня Лис', username: 'sonya.lis', initials: 'СЛ', tone: 'pink'},
+  {id: 'misha', name: 'Миша Север', username: 'misha.sever', initials: 'МС', tone: 'lime'},
+  {id: 'lera', name: 'Лера Мирная', username: 'lera.mira', initials: 'ЛМ', tone: 'lavender'},
+  {id: 'tim', name: 'Тим Вьюгин', username: 'tim.snow', initials: 'ТВ', tone: 'peach'},
+  {id: 'dasha', name: 'Даша Малиновская-Ветрова', username: 'dasha.malina', initials: 'ДМ', tone: 'lavender'},
+  {id: 'sasha', name: 'Саша Плюс', username: 'sasha.plus', initials: 'СП', tone: 'pink'},
+  {id: 'nik', name: 'Ник Орлов', username: 'nik.orlov', initials: 'НО', tone: 'peach'},
+  {id: 'alina', name: 'Алина Мятная', username: 'alina.mint', initials: 'АМ', tone: 'lime'},
+  {id: 'mar', name: 'Маруся Светлова', username: 'marusya.light', initials: 'МС', tone: 'lavender'},
+  {id: 'rus', name: 'Руслан Искров', username: 'ruslan.spark', initials: 'РИ', tone: 'pink'},
+];
+
+export const scenarios = {
+  rub: {label: 'Рубли · новый VIP', method: 'rub'},
+  renewal: {label: 'Рубли · продление VIP', method: 'rub', recurring: true},
+  coins: {label: 'Блинкоины', method: 'coins'},
+  low: {label: 'Блинкоины · мало на балансе', method: 'coins', low: true},
+  failure: {label: 'Рубли · первый платёж не прошёл', method: 'rub', failFirst: true},
+};
+
+export const EMPTY_DRAFT = {friendId: '', days: 30};
+export const DEMO_TODAY = '2026-12-20';
+export const EXISTING_VIP = {end: '2027-01-12', charge: '2027-01-12', period: 30, rubles: 199};
+const dayInMs = 86400000;
+const formatNumber = new Intl.NumberFormat('ru-RU', {useGrouping: 'always'});
+const formatDate = new Intl.DateTimeFormat('ru-RU', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
+
+export const findFriend = id => friends.find(friend => friend.id === id);
+export const findPlan = days => plans.find(plan => plan.days === days);
+
+export function price(amount, method) {
+  if (method === 'rub') return formatNumber.format(amount) + ' ₽';
+  const last = amount % 10;
+  const unit = amount % 100 >= 11 && amount % 100 <= 14 ? 'Блинкоинов'
+    : last === 1 ? 'Блинкоин' : last >= 2 && last <= 4 ? 'Блинкоина' : 'Блинкоинов';
+  return formatNumber.format(amount) + ' ' + unit;
+}
+
+export function dateText(date) {
+  return formatDate.format(new Date(date)).replace(/ г\.$/, '');
+}
+
+function addDays(date, days) {
+  return new Date(Date.parse(date) + days * dayInMs).toISOString().slice(0, 10);
+}
+
+export function initialState() {
+  return {
+    scenario: 'rub', draft: {...EMPTY_DRAFT}, balance: 240,
+    salesClosed: false, activeId: null, orders: {},
+  };
+}
+
+function withOrder(state, order) {
+  return {...state, orders: {...state.orders, [order.id]: order}};
+}
+
+function activatedVip(state, friendId) {
+  return Object.values(state.orders).reduce((latest, order) => {
+    if (order.status !== 'activated' || order.friendId !== friendId) return latest;
+    return !latest || order.benefit.end > latest.end ? order.benefit : latest;
+  }, null);
+}
+
+export function apply(state, event, now = Date.now()) {
+  const order = Object.hasOwn(state.orders, event.id) ? state.orders[event.id] : null;
+  const settings = scenarios[state.scenario];
+
+  switch (event.type) {
+    case 'reset':
+      return initialState();
+    case 'scenario':
+      if (!Object.hasOwn(scenarios, event.scenario)) return state;
+      return {
+        ...state, scenario: event.scenario, balance: scenarios[event.scenario].low ? 10 : 240,
+        draft: {...EMPTY_DRAFT}, activeId: null, salesClosed: false,
+      };
+    case 'select-friend':
+      return findFriend(event.friendId) ? {...state, draft: {...state.draft, friendId: event.friendId}} : state;
+    case 'select-plan':
+      return findPlan(event.days) ? {...state, draft: {...state.draft, days: event.days}} : state;
+    case 'close-sales':
+      return {...state, salesClosed: true};
+    case 'top-up':
+      return {...state, balance: state.balance + 240};
+    case 'create': {
+      if (state.salesClosed || !findFriend(state.draft.friendId) || !event.id || order) return state;
+      const {friendId, days} = state.draft;
+      const current = state.orders[state.activeId];
+      if (current?.status === 'unpaid' && current.friendId === friendId && current.days === days) return state;
+      const plan = findPlan(days);
+      if (!plan) return state;
+      const existingVip = activatedVip(state, friendId) ?? (settings.recurring ? EXISTING_VIP : null);
+      return withOrder({...state, activeId: event.id}, {
+        id: event.id, friendId, days, method: settings.method, amount: plan[settings.method],
+        failFirst: Boolean(settings.failFirst), existingVip, status: 'unpaid',
+        attempts: 0, charges: 0, error: null, nextAt: null,
+      });
+    }
+    case 'pay':
+      if (order?.status !== 'unpaid') return state;
+      if (order.method === 'coins' && state.balance < order.amount) {
+        return withOrder(state, {...order, error: 'low'});
+      }
+      return withOrder(state, {
+        ...order, attempts: order.attempts + 1, status: 'pending',
+        error: null, nextAt: now + 900,
+      });
+    case 'activate':
+      if (order?.status !== 'sent') return state;
+      return withOrder(state, {...order, status: 'activating', nextAt: now + (order.existingVip?.charge ? 1100 : 700)});
+    case 'refund':
+      if (order?.status !== 'sent') return state;
+      return withOrder(state, {...order, status: 'refunding', nextAt: now + 800});
+    case 'advance': {
+      if (!order?.nextAt || now < order.nextAt) return state;
+      switch (order.status) {
+        case 'pending':
+          if (order.failFirst && order.attempts === 1) {
+            return withOrder(state, {...order, status: 'unpaid', error: 'payment', nextAt: null});
+          }
+          if (order.method === 'coins' && state.balance < order.amount) {
+            return withOrder(state, {...order, status: 'unpaid', error: 'low', nextAt: null});
+          }
+          return withOrder({...state, balance: state.balance - (order.method === 'coins' ? order.amount : 0)}, {
+            ...order, status: 'sending', charges: 1, nextAt: now + 900,
+          });
+        case 'sending':
+          return withOrder(state, {...order, status: 'sent', nextAt: null});
+        case 'activating': {
+          const vip = activatedVip(state, order.friendId) ?? order.existingVip;
+          const end = addDays(vip?.end ?? DEMO_TODAY, order.days);
+          const charge = vip?.charge ? addDays(vip.charge, order.days) : null;
+          const benefit = {end, charge, period: vip?.period ?? null, rubles: vip?.rubles ?? null};
+          return withOrder(state, {...order, status: 'activated', benefit, nextAt: null});
+        }
+        case 'refunding':
+          return withOrder({...state, balance: state.balance + (order.method === 'coins' ? order.amount : 0)}, {
+            ...order, status: 'refunded', nextAt: null,
+          });
+        default:
+          return state;
+      }
+    }
+    default:
+      return state;
+  }
+}
