@@ -6,13 +6,19 @@ import hexPlus from '../public/assets/hex-plus.svg';
 import eventIcon from '../public/assets/map-event.webp';
 import {HomeIndicator, StatusBar, TabBar} from './Native.jsx';
 
-export default function Map({launch, chat, openHex, openEvent, salesClosed, unread, offset, setOffset, platform}) {
+export default function Map({launch, chat, salesClosed, unread, offset, setOffset, platform, vipIds}) {
   const host = useRef(null);
-  const [scale, setScale] = useState(1);
+  const [{scale, frameHeight}, setFrame] = useState({scale: 1, frameHeight: 844});
   const gesture = useRef(null);
 
   React.useLayoutEffect(() => {
-    const update = () => setScale(Math.min(host.current.clientWidth / 390, host.current.clientHeight / 844));
+    const update = () => {
+      const width = host.current.clientWidth;
+      const height = host.current.clientHeight;
+      if (width === 0 || height === 0) return;
+      const nextScale = width / 390;
+      setFrame({scale: nextScale, frameHeight: height / nextScale});
+    };
     const observer = new ResizeObserver(update);
     observer.observe(host.current);
     update();
@@ -56,21 +62,23 @@ export default function Map({launch, chat, openHex, openEvent, salesClosed, unre
   }
 
   return <div className="map-host" ref={host}>
-    <div className="map-stage" style={{width: 390 * scale, height: 844 * scale}}>
-      <div className={'map-screen map-screen--' + platform} style={{transform: `scale(${scale})`}}>
+    <div className="map-stage">
+      <div className={'map-screen map-screen--' + platform} style={{
+        transform: `scale(${scale})`, height: frameHeight, '--map-bottom-offset': frameHeight - 844 + 'px',
+      }}>
         <div className="interactive-map" tabIndex={0} aria-label="Карта, перетащите для перемещения"
           style={{'--map-x': offset.x + 'px', '--map-y': offset.y + 'px'}}
           onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end} onKeyDown={key}>
-          <BaseMap />
+          <BaseMap vipIds={vipIds} />
         </div>
         {!salesClosed && <button className="map-entry" type="button" onClick={launch} aria-label="Подарить Blink VIP">
           <img src={giftIcon} width="44" height="44" alt="" />
         </button>}
-        <button className="map-hex" type="button" onClick={openHex} aria-label="Гексы">
+        <button className="map-hex" type="button" aria-disabled="true" aria-label="Гексы">
           <img className="hex-entry-tile" src={hexTile} width="44" height="49" alt="" />
           <img className="hex-entry-plus" src={hexPlus} width="16" height="16" alt="" />
         </button>
-        <button className="map-event" type="button" onClick={openEvent} aria-label="Новогодняя ситуативка">
+        <button className="map-event" type="button" aria-disabled="true" aria-label="Новогодняя ситуативка">
           <img className="map-event-art" src={eventIcon} width="95" height="111" alt="" />
         </button>
         <TabBar current="map" platform={platform} unread={unread} onChats={chat} />

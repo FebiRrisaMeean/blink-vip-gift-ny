@@ -192,7 +192,6 @@ h1 {font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:29px;lette
 }
 .map-entry::before {content:"";position:absolute;inset:4px;border:1.5px solid #fff0a6;border-radius:50%}
 .map-entry img {width:44px;transform:rotate(-16deg);filter:drop-shadow(0 2px 2px #62262280)}
-.map-entry:hover img {transform:rotate(-10deg) scale(1.05)}
 
 .demo-area {
   display:flex;flex-direction:column;gap:8px;min-width:0;max-height:100%;

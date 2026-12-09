@@ -47,19 +47,19 @@
 .webview-page .screen-main {scrollbar-width:none}
 .webview-page .screen-footer {padding-bottom:12px}
 .webview-page .screen-footer.landing-panel {padding-top:10px}
-.webview-close {
+.webview-control {
   position:absolute;z-index:7;right:10px;top:calc(var(--status-height) + 10px);width:44px;height:44px;
   display:grid;place-items:center;color:#fff;
 }
-.webview-close::before {content:"";position:absolute;width:32px;height:32px;border-radius:8px;background:#00000040}
-.webview--android .webview-close {top:calc(var(--status-height) + 5px)}
-.webview--android .webview-close::before {background:#00000026}
-.webview:has(.cloud) .webview-close::before {background:#0b183b75}
+.webview-control::before {content:"";position:absolute;width:32px;height:32px;border-radius:8px;background:#00000040}
+.webview--android .webview-control {top:calc(var(--status-height) + 5px)}
+.webview--android .webview-control::before {background:#00000026}
+.webview:has(.cloud) .webview-control::before {background:#0b183b75}
 .native-glyph {
   display:block;flex:none;width:var(--glyph-size);height:var(--glyph-size);
   background:currentColor;mask:var(--glyph) center/contain no-repeat;
 }
-.webview-close .native-glyph {position:relative}
+.webview-control .native-glyph {position:relative}
 .native-square {
   display:grid;place-items:center;min-width:46px;width:46px;height:46px;border:2px solid #242424;
   border-radius:12px;background:#141414;color:#b3b3b3;
@@ -387,40 +387,19 @@ button.chat-list-row:hover,button.chat-list-row:focus-visible {background:#24242
   .event-main {overflow:auto}
 }
 
-.landing .artwork {height:min(280px,33dvh);margin-bottom:8px}
-.landing-note {margin-top:17px}
-.artwork[data-box] img {width:min(76%,258px);max-width:100%;transform:rotate(-8deg)}
-.artwork[data-box="fuchsia"] img {animation:gift-hover 4.4s ease-in-out infinite}
-.artwork[data-box="crystal"] img {animation:gift-crystal 5.1s ease-in-out infinite}
-.artwork[data-box="lime"] img {animation:gift-lime 3.8s ease-in-out infinite}
 .artwork[data-box] .spark {animation:gift-twinkle 3.4s ease-in-out var(--spark-delay) infinite}
-.artwork[data-box="crystal"] .art-aura {background:radial-gradient(ellipse,#bdedfb88,#8a6afb6b 33%,transparent 73%)}
 .artwork[data-box="crystal"] .spark {color:#defaff;text-shadow:0 0 9px #8a9bf9}
-.artwork[data-box="lime"] .art-aura {background:radial-gradient(ellipse,#f2ef6480,#4bba6355 37%,transparent 75%)}
 .artwork[data-box="lime"] .spark {color:#f7ffa2;text-shadow:0 0 9px #9cfa28}
-.artwork[data-box="crystal"] .orbit {border-color:#bcb6ef73}
-.artwork[data-box="lime"] .orbit {border-color:#d9e77560}
-@keyframes gift-hover {0%,100% {transform:translateY(3px) rotate(-8deg)} 50% {transform:translateY(-8px) rotate(-2deg)}}
-@keyframes gift-crystal {0%,100% {transform:translateY(2px) rotate(-4deg);filter:drop-shadow(0 12px 12px #aca4f052)} 50% {transform:translateY(-6px) rotate(5deg);filter:drop-shadow(0 9px 20px #b9e8fd9c)}}
-@keyframes gift-lime {0%,72%,100% {transform:translateY(4px) scale(.99,1.01) rotate(-5deg)} 32% {transform:translateY(-10px) scale(1.025,.98) rotate(3deg)} 55% {transform:translateY(1px) rotate(-8deg)}}
 @keyframes gift-twinkle {0%,100% {opacity:.66;scale:.78} 50% {opacity:1;scale:1.16}}
 @media(prefers-reduced-motion:reduce) {
   .artwork[data-box] img,.artwork[data-box] .spark {animation:none}
 }
 @media(max-width:375px) {
   .webview-page .screen-header {height:48px}
-  .webview-page .screen-main.landing-panel {padding-top:8px}
-  .landing .artwork {height:222px}
-  .landing .artwork[data-box] img {width:min(74%,204px)}
-  .landing > p,.landing-note {margin-top:14px}
   .native-search {padding-inline:10px}
 }
 @media(max-height:740px) {
   .webview .native-home {padding-bottom:5px}
   .webview {--home-height:22px}
   .webview-page .screen-header {height:46px}
-  .landing .artwork {height:clamp(155px,29dvh,228px)}
-  .landing .artwork[data-box] img {width:min(72%,max(130px,calc(29dvh - 23px)),214px)}
-  .landing > p {margin-top:12px}
-  .landing-note {margin-top:14px}
 }

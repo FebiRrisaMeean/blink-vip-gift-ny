@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {apply, dateText, initialState, plans, price} from '../src/model.mjs';
 
-function trial(scenario = 'rub', days = 90) {
+function trial(scenario = 'rub', days = 90, friendId = 'sonya') {
   let state = initialState();
   let time = 1000;
   return {
@@ -18,7 +18,7 @@ function trial(scenario = 'rub', days = 90) {
     get state() {return state;},
     get order() {return state.orders.sample;},
     setup() {
-      return this.event('scenario', {scenario}).event('select-friend', {friendId: 'sonya'})
+      return this.event('scenario', {scenario}).event('select-friend', {friendId})
         .event('select-plan', {days}).event('create');
     },
   }.setup();
@@ -110,4 +110,14 @@ test('new billing date appears only after confirmation, 30-day cycle and price r
   assert.deepEqual(demo.order.existingVip, {end: '2027-01-12', charge: '2027-01-12', period: 30, rubles: 199});
   demo.tick();
   assert.deepEqual(demo.order.benefit, {end: '2027-04-12', charge: '2027-04-12', period: 30, rubles: 199});
+});
+
+test('choosing a friend with active VIP preserves their renewal setting in either currency', () => {
+  const renewing = trial('rub', 90, 'misha');
+  renewing.event('pay').tick().tick().event('activate').tick();
+  assert.deepEqual(renewing.order.benefit, {end:'2027-04-12', charge:'2027-04-12', period:30, rubles:199});
+
+  const prepaid = trial('coins', 30, 'lera');
+  prepaid.event('pay').tick().tick().event('activate').tick();
+  assert.deepEqual(prepaid.order.benefit, {end:'2027-02-23', charge:null, period:null, rubles:null});
 });

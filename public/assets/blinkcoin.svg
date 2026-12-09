@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs><linearGradient id="gold" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffef93"/><stop offset="1" stop-color="#e97f18"/></linearGradient></defs>
+  <circle cx="12" cy="12" r="10.5" fill="url(#gold)" stroke="#ffe9a1"/>
+  <circle cx="12" cy="12" r="8" fill="#d38016" stroke="#ffe078"/>
+  <path d="m12 6.1 1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6Z" fill="#ffe981"/>
+</svg>

@@ -37,7 +37,7 @@ try {
       const entry = button('Подарить Blink VIP');
       const closeWebView = button('Закрыть WebView');
       const backToChats = button('Назад к чатам');
-      const systemChat = page.getByRole('button', {name: /твой blink/});
+      const systemChat = page.getByRole('button', {name: /^блинк/});
       const scenarios = page.getByRole('complementary', {name: 'Сценарии демо'});
       const scenarioToggle = button('Сценарии демо');
       const narrow = viewport.width < 736;
@@ -186,7 +186,7 @@ try {
       assert.equal(await backToChats.getAttribute('data-review-target'), '');
       await screenshot('03-chat-highlight');
       await page.keyboard.press('Enter');
-      await modal.getByText('Чат «твой blink» / Назад к чатам').waitFor();
+      await modal.getByText('Чат «блинк» / Назад к чатам').waitFor();
       assert.equal(hash(), '#/chat');
       assert(await textarea.evaluate(node => node === document.activeElement));
       await page.keyboard.press('Escape');

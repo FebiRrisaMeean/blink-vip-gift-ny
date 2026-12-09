@@ -1,4 +1,6 @@
 import React from 'react';
+import {Avatar, VipStar} from './Native.jsx';
+import {findFriend} from './model.mjs';
 import mapPreview from './assets/map-preview.webp';
 const assetPathPrefix = "./assets";
 const imgLogo = `${assetPathPrefix}/f548a.svg`;
@@ -131,7 +133,7 @@ type PinTrailProps = {
 
 function PinTrail({ className, size = "S" }: PinTrailProps) {
   return (
-    <div className={className || "b618 b1 b621"} data-node-id="104231:70578">
+    <div className={(className || "b618 b1 b621") + " map-motion-trail"} data-node-id="104231:70578">
       <div className="b4 b31 b6 b32 b52" data-node-id="104231:15768" style={{ containerType: "size" }}>
         <div className="b276 b56 b543 b544 b545">
           <div className="b1 b8" data-name="Trail">
@@ -249,7 +251,14 @@ function Button({ className }: { className?: string }) {
   );
 }
 
-export default function Component({artwork}: {artwork?: string}) {
+function PinAvatar({id, vip}: {id: string; vip: boolean}) {
+  return <>
+    <Avatar friend={findFriend(id)} className="map-pin-avatar" />
+    {vip && <VipStar className="map-pin-vip" />}
+  </>;
+}
+
+export default function Component({artwork, vipIds = []}: {artwork?: string; vipIds?: string[]}) {
   return (
     <div className="b42 b69 b1 b547 b8" data-node-id="111805:64774" data-name="карта">
       <div className="b47 b4 b42 b286 b39 b69 b49 b82" data-node-id="111805:64775" data-name="MapView - BlinkMaps">
@@ -353,7 +362,7 @@ export default function Component({artwork}: {artwork?: string}) {
       <div className="b15 b47 b4 b603 b604 b67 b605" data-node-id="112414:18664" data-name="_Pin_base" data-review-label="Пин С">
         <div className="b4 b42 b39 b604 b606 b67 b41" data-node-id="I112414:18664;107289:2064" data-name="back" />
         <div className="b15 b47 b4 b45 b440 b141 b49" data-node-id="I112414:18664;104041:17701" data-name="_Pin_avatar">
-            <span aria-hidden className="synthetic-map-avatar synthetic-pin synthetic-pin--pink">С</span>
+          <PinAvatar id="sonya" vip={vipIds.includes('sonya')} />
         </div>
       </div>
       <div className="b4 b616 b494 b617" data-node-id="112414:18665" data-name="Pin" data-review-label="Пин М">
@@ -361,7 +370,7 @@ export default function Component({artwork}: {artwork?: string}) {
         <div className="b4 b6 b199" data-node-id="I112414:18665;104231:70654;104142:70443" data-name="_Pin_base">
           <div className="b4 b42 b39 b199 b606 b494 b41" data-node-id="I112414:18665;104231:70654;104142:70443;107289:2050" data-name="back" />
           <div className="b15 b47 b4 b45 b256 b114 b49" data-node-id="I112414:18665;104231:70654;104142:70443;104041:17695" data-name="_Pin_avatar">
-            <span aria-hidden className="synthetic-map-avatar synthetic-pin synthetic-pin--peach">М</span>
+            <PinAvatar id="misha" vip={vipIds.includes('misha')} />
           </div>
         </div>
         <PinLeftIcon className="b4 b630 b48 b586" />
@@ -370,7 +379,7 @@ export default function Component({artwork}: {artwork?: string}) {
         <div className="b4 b6 b634" data-node-id="I112414:18666;104375:26058;104375:16127" data-name="_Pin_base">
           <div className="b4 b42 b39 b634 b606 b632 b41" data-node-id="I112414:18666;104375:26058;104375:16127;107289:2041" data-name="back" />
           <div className="b15 b47 b4 b45 b635 b138 b49" data-node-id="I112414:18666;104375:26058;104375:16127;104041:17697" data-name="_Pin_avatar">
-            <span aria-hidden className="synthetic-map-avatar synthetic-pin synthetic-pin--lime">Л</span>
+            <PinAvatar id="lera" vip={vipIds.includes('lera')} />
           </div>
         </div>
         <div className="b4 b644 b40 b645" data-node-id="I112414:18666;104375:26058;104375:16182" data-name="_pin/left_icon">

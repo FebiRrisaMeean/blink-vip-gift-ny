@@ -1,8 +1,8 @@
 export const plans = [
   {days: 30, label: '1 месяц', rub: 199, coins: 25},
-  {days: 90, label: '3 месяца', rub: 499, coins: 65},
-  {days: 180, label: '6 месяцев', rub: 899, coins: 110},
-  {days: 360, label: '12 месяцев', rub: 1499, coins: 200},
+  {days: 90, label: '3 месяца', rub: 499, coins: 65, discount: 15},
+  {days: 180, label: '6 месяцев', rub: 899, coins: 110, discount: 25},
+  {days: 360, label: '12 месяцев', rub: 1499, coins: 200, discount: 35},
 ];
 
 export const friends = [
@@ -19,9 +19,10 @@ export const friends = [
 ];
 
 const presence = {
-  sonya: 'в сети', misha: '36 мин назад', lera: '2 часа назад', tim: '1 день назад',
+  sonya: 'онлайн', misha: 'онлайн', lera: '2 часа назад', tim: '1 день назад', alina: 'онлайн',
 };
 export const friendPresence = id => presence[id] ?? 'был недавно';
+export const isOnline = id => presence[id] === 'онлайн';
 export const delivered = order => Boolean(order && !['unpaid', 'pending', 'sending'].includes(order.status));
 
 export const scenarios = {
@@ -35,6 +36,10 @@ export const scenarios = {
 export const EMPTY_DRAFT = {friendId: '', days: 30};
 export const DEMO_TODAY = '2026-12-20';
 export const EXISTING_VIP = {end: '2027-01-12', charge: '2027-01-12', period: 30, rubles: 199};
+const friendVip = {
+  misha: EXISTING_VIP,
+  lera: {end: '2027-01-24', charge: null, period: null, rubles: null},
+};
 const dayInMs = 86400000;
 const formatNumber = new Intl.NumberFormat('ru-RU', {useGrouping: 'always'});
 const formatDate = new Intl.DateTimeFormat('ru-RU', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
@@ -76,6 +81,10 @@ function activatedVip(state, friendId) {
   }, null);
 }
 
+export function currentVip(state, friendId) {
+  return activatedVip(state, friendId) ?? (Object.hasOwn(friendVip, friendId) ? friendVip[friendId] : null);
+}
+
 export function apply(state, event, now = Date.now()) {
   const order = Object.hasOwn(state.orders, event.id) ? state.orders[event.id] : null;
   const settings = scenarios[state.scenario];
@@ -111,7 +120,7 @@ export function apply(state, event, now = Date.now()) {
       if (current?.status === 'unpaid' && current.friendId === friendId && current.days === days) return state;
       const plan = findPlan(days);
       if (!plan) return state;
-      const existingVip = activatedVip(state, friendId) ?? (settings.recurring ? EXISTING_VIP : null);
+      const existingVip = currentVip(state, friendId) ?? (settings.recurring ? EXISTING_VIP : null);
       return withOrder({...state, activeId: event.id}, {
         id: event.id, friendId, days, method: settings.method, amount: plan[settings.method],
         failFirst: Boolean(settings.failFirst), existingVip, status: 'unpaid',
