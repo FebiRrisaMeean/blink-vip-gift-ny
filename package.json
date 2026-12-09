@@ -7,7 +7,8 @@
     "test": "node --test tests/model.test.mjs",
     "build:pages": "node build.mjs",
     "preview:pages": "node preview.mjs",
-    "test:browser": "node tests/browser.mjs"
+    "test:browser": "node tests/browser.mjs",
+    "test:annotations": "node tests/annotations.browser.mjs"
   },
   "dependencies": {"react": "19.2.0", "react-dom": "19.2.0"},
   "devDependencies": {"esbuild": "0.25.12", "playwright": "1.61.1"}

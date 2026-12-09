@@ -350,13 +350,13 @@ export default function Component({artwork}: {artwork?: string}) {
         </div>
         <TabBar className="b206 b207 b208 b209 b107 b30 b31 b150 b32 b210 b211 b212 b1 b70 b2" />
       </div>
-      <div className="b15 b47 b4 b603 b604 b67 b605" data-node-id="112414:18664" data-name="_Pin_base">
+      <div className="b15 b47 b4 b603 b604 b67 b605" data-node-id="112414:18664" data-name="_Pin_base" data-review-label="Пин С">
         <div className="b4 b42 b39 b604 b606 b67 b41" data-node-id="I112414:18664;107289:2064" data-name="back" />
         <div className="b15 b47 b4 b45 b440 b141 b49" data-node-id="I112414:18664;104041:17701" data-name="_Pin_avatar">
             <span aria-hidden className="synthetic-map-avatar synthetic-pin synthetic-pin--pink">С</span>
         </div>
       </div>
-      <div className="b4 b616 b494 b617" data-node-id="112414:18665" data-name="Pin">
+      <div className="b4 b616 b494 b617" data-node-id="112414:18665" data-name="Pin" data-review-label="Пин М">
         <PinTrail className="b4 b618 b619 b620 b621" />
         <div className="b4 b6 b199" data-node-id="I112414:18665;104231:70654;104142:70443" data-name="_Pin_base">
           <div className="b4 b42 b39 b199 b606 b494 b41" data-node-id="I112414:18665;104231:70654;104142:70443;107289:2050" data-name="back" />
@@ -366,7 +366,7 @@ export default function Component({artwork}: {artwork?: string}) {
         </div>
         <PinLeftIcon className="b4 b630 b48 b586" />
       </div>
-      <div className="b4 b631 b632 b633" data-node-id="112414:18666" data-name="Pin">
+      <div className="b4 b631 b632 b633" data-node-id="112414:18666" data-name="Pin" data-review-label="Пин Л">
         <div className="b4 b6 b634" data-node-id="I112414:18666;104375:26058;104375:16127" data-name="_Pin_base">
           <div className="b4 b42 b39 b634 b606 b632 b41" data-node-id="I112414:18666;104375:26058;104375:16127;107289:2041" data-name="back" />
           <div className="b15 b47 b4 b45 b635 b138 b49" data-node-id="I112414:18666;104375:26058;104375:16127;104041:17697" data-name="_Pin_avatar">

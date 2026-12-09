@@ -1,0 +1,162 @@
+.review {
+  --review-surface: #122021;
+  --review-border: #395856;
+  --review-ink: #f1faf8;
+  --review-muted: #b9cfca;
+  --review-accent: #9debd6;
+  color: var(--review-ink);
+  font: 14px/1.4 Inter, system-ui, sans-serif;
+}
+.review :focus-visible {
+  outline: 2px solid var(--review-accent);
+  outline-offset: 2px;
+}
+.review-toggle, .review-list-toggle {
+  position: absolute;
+  z-index: 60;
+  bottom: 2px;
+  min-height: 30px;
+  padding: 0 8px;
+  border: 1px solid #587976;
+  border-radius: 8px;
+  background: var(--review-surface);
+  color: var(--review-ink);
+  font: 650 11px/1 Inter, system-ui, sans-serif;
+  white-space: nowrap;
+}
+.review-toggle {right: 8px}
+.review-list-toggle {left: 8px}
+.review--map :is(.review-toggle, .review-list-toggle) {
+  top: 32px;
+  bottom: auto;
+  min-height: 26px;
+}
+.review-list-toggle span {
+  display: inline-block;
+  max-width: 28px;
+  overflow: hidden;
+  color: var(--review-accent);
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+  font-variant-numeric: tabular-nums;
+}
+.review-toggle[aria-pressed="true"] {
+  border-color: var(--review-accent);
+  background: var(--review-accent);
+  color: #10221f;
+}
+.phone [data-review-target] {
+  outline: 2px solid #a9ffe7;
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 3px #155749;
+  cursor: crosshair;
+}
+.review-dialog {
+  position: fixed;
+  inset: auto 0 max(10px, env(safe-area-inset-bottom)) 0;
+  width: min(430px, calc(100% - 20px));
+  max-height: calc(100dvh - 20px);
+  margin: 0 auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--review-border);
+  border-radius: 16px;
+  background: var(--review-surface);
+  color: var(--review-ink);
+  box-shadow: 0 12px 36px #0008;
+  color-scheme: dark;
+}
+.review-dialog::backdrop {background: #08151780}
+.review-heading, .review-footer {
+  position: sticky;
+  z-index: 1;
+  padding: 12px 14px;
+  background: var(--review-surface);
+}
+.review-heading {
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+  border-bottom: 1px solid var(--review-border);
+}
+.review-heading h2 {font-size: 18px}
+.review-heading p {
+  margin-top: 3px;
+  color: var(--review-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.review-close {
+  flex: 0 0 36px;
+  width: 36px;
+  min-height: 36px;
+  border: 1px solid var(--review-border);
+  border-radius: 8px;
+  font-size: 23px;
+  line-height: 1;
+}
+.review-form, .review-footer {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+}
+.review-form textarea, .review-footer textarea {
+  width: 100%;
+  min-width: 0;
+  max-height: 30dvh;
+  padding: 9px;
+  border: 1px solid #587976;
+  border-radius: 8px;
+  background: #091616;
+  color: var(--review-ink);
+  font: 400 16px/1.4 Inter, system-ui, sans-serif;
+  resize: vertical;
+}
+.review-footer textarea {font-size: 13px}
+.review-primary, .review-copy {
+  min-height: 42px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-weight: 650;
+}
+.review-primary {background: var(--review-accent);color: #10221f}
+.review-copy {border: 1px solid #587976}
+.review-empty {padding: 14px;color: var(--review-muted)}
+.review-rows {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 14px;
+  list-style: none;
+}
+.review-rows li {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--review-border);
+  border-radius: 9px;
+  background: #192b2b;
+}
+.review-meta, .review-state, .review-text {overflow-wrap: anywhere}
+.review-meta {font-weight: 650}
+.review-state {color: var(--review-muted);font-size: 12px}
+.review-text {margin-top: 6px;white-space: pre-wrap}
+.review-row-actions {display: flex;flex-wrap: wrap;gap: 6px 12px;margin-top: 4px}
+.review-row-actions button {min-height: 36px;color: var(--review-accent)}
+.review-footer {bottom: 0;border-top: 1px solid var(--review-border)}
+.review-feedback {color: var(--review-muted);font-size: 13px}
+.review-feedback:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (min-width: 736px) {
+  .review-dialog {inset-block-end: max(20px, calc((100dvh - 844px) / 2 + 10px))}
+}
+@media (max-height: 480px) {
+  .review-footer {position: static}
+}

@@ -83,7 +83,7 @@ export function TabBar({current, platform, unread, onMap, onChats}) {
       </span><span>{label}</span></>;
       return actions[key] ? <button className={classes} type="button" key={key} onClick={actions[key]}
         aria-current={active ? 'page' : undefined} aria-label={badge ? 'чаты, есть непрочитанные' : label}>{content}</button>
-        : <span className={classes} key={key}>{content}</span>;
+        : <span className={classes} key={key} data-review-label={label}>{content}</span>;
     })}
   </nav>;
 }
@@ -152,7 +152,7 @@ export function FriendPicker({platform, status, ready, close, choose}) {
   function section(label, people, top = false) {
     return <section className={top ? 'picker-group picker-group--top' : 'picker-group'}>
       <h2><strong>{label}</strong> <span>{people.length}</span></h2>
-      {people.map(friend => <button className="picker-row" key={friend.id} type="button" onClick={() => choose(friend.id)}>
+      {people.map(friend => <button className="picker-row" key={friend.id} type="button" data-review-label={friend.name} onClick={() => choose(friend.id)}>
         <Avatar friend={friend} /><span className="picker-row-copy"><strong>{friend.name}</strong>
           <small className={friendPresence(friend.id) === 'в сети' ? 'is-online' : ''}>{friendPresence(friend.id)}</small>
         </span>
@@ -215,7 +215,7 @@ export function ChatList({platform, latest, unread, onMap, openChat}) {
     </div>}
     <main className="native-chat-list" aria-label="Список чатов">
       {blinkMatches && <button className={`chat-list-row chat-list-row--blink${unread > 0 ? ' chat-list-row--unread' : ''}`}
-        type="button" onClick={openChat}>
+        type="button" data-review-label="твой blink" onClick={openChat}>
         <BlinkAvatar /><span className="chat-row-copy"><strong>твой blink <img className="chat-verified" src="./assets/blink-service-badge.svg" alt="Проверенный чат" /></strong>
           <small className="chat-row-preview"><span>{preview}</span>
             {latest && <time dateTime="09:30"> · 09:30</time>}
@@ -226,7 +226,7 @@ export function ChatList({platform, latest, unread, onMap, openChat}) {
       </button>}
       {rows.map(([id, detail, time]) => {
         const friend = friends.find(candidate => candidate.id === id);
-        return <div className="chat-list-row" key={id}><Avatar friend={friend} />
+        return <div className="chat-list-row" key={id} data-review-label={friend.name}><Avatar friend={friend} />
           <span className="chat-row-copy"><strong>{friend.name}</strong><small>{detail} · {time}</small></span>
         </div>;
       })}

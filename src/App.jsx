@@ -1,5 +1,6 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import Map from './Map.jsx';
+import Annotations from './Annotations.jsx';
 import {Avatar, ChatList, FriendPicker, SystemChat, WebView, giftStyles} from './Native.jsx';
 import {Hexes, NewYear} from './MapDestinations.jsx';
 import {apply, dateText, delivered, findFriend, findPlan, initialState, plans, price, scenarios} from './model.mjs';
@@ -32,7 +33,7 @@ const stars = [
 ];
 
 function Artwork({small = false, variant}) {
-  return <div className={'artwork' + (small ? ' artwork-small' : '')} data-box={variant} aria-hidden>
+  return <div className={'artwork' + (small ? ' artwork-small' : '')} data-box={variant} data-review-label="Подарочная коробка" aria-hidden>
     <div className="art-aura" />
     <div className="orbit orbit-one" /><div className="orbit orbit-two" />
     {stars.map(([left, top, size]) => <span key={left} className="spark"
@@ -41,8 +42,8 @@ function Artwork({small = false, variant}) {
   </div>;
 }
 
-function Button({children, onClick, kind = '', disabled = false}) {
-  return <button type="button" className={'button ' + kind} onClick={onClick} disabled={disabled}>{children}</button>;
+function Button({children, onClick, kind = '', disabled = false, reviewLabel}) {
+  return <button type="button" className={'button ' + kind} onClick={onClick} disabled={disabled} data-review-label={reviewLabel}>{children}</button>;
 }
 
 function Panel({children, title, subtitle, back, action, variant = ''}) {
@@ -84,7 +85,7 @@ function Landing({closed, onChoose, giftStyle}) {
 }
 
 function Summary({friend, days}) {
-  return <div className="summary">
+  return <div className="summary" data-review-label="Сведения о получателе">
     <Avatar friend={friend} />
     <div><strong>{friend.name}</strong><span>Blink VIP · {days} дней</span></div>
   </div>;
@@ -93,15 +94,15 @@ function Summary({friend, days}) {
 function PlanPicker({friend, draft, method, select, checkout, closed}) {
   return <Panel title="Выбери срок VIP" subtitle="Друг активирует подарок, когда захочет" back={() => go('friends')}
     action={<>
-      <Button onClick={checkout} disabled={closed} kind="price-button">К оплате <span>{price(findPlan(draft.days)[method], method)}</span></Button>
+      <Button onClick={checkout} disabled={closed} kind="price-button" reviewLabel="К оплате">К оплате <span>{price(findPlan(draft.days)[method], method)}</span></Button>
       <a href="#/rules/plan" className="subtle-link">Условия дарения</a>
     </>}>
-    <div className="summary plan-recipient"><Avatar friend={friend} /><div><strong>{friend.name}</strong><span>Получатель</span></div>
+    <div className="summary plan-recipient" data-review-label="Получатель"><Avatar friend={friend} /><div><strong>{friend.name}</strong><span>Получатель</span></div>
       <button type="button" className="inline" onClick={() => go('friends')}>Изменить</button>
     </div>
     <fieldset className="plans">
       <legend className="sr-only">Срок подписки</legend>
-      {plans.map(plan => <label className="plan-row" key={plan.days}>
+      {plans.map(plan => <label className="plan-row" key={plan.days} data-review-label={plan.label}>
         <input type="radio" name="term" checked={plan.days === draft.days} onChange={() => select(plan.days)} />
         <span><strong>{plan.label}</strong><small>{plan.days} дней</small></span>
         <b>{price(plan[method], method)}</b>
@@ -123,26 +124,26 @@ function Checkout({order, balance, pay, closed}) {
   if (method === 'coins') {
     return <Panel title="Оплата Блинкоинами" back={() => go('plan')}
       action={<>
-        <Button onClick={pay} kind="price-button">Оплатить <span>{amount}</span></Button>
+        <Button onClick={pay} kind="price-button" reviewLabel="Оплатить">Оплатить <span>{amount}</span></Button>
         <a href={goLink('rules', order.id)} className="subtle-link">Условия дарения</a>
       </>}>
       <Summary friend={friend} days={order.days} />
-      <dl className="payment-details">
+      <dl className="payment-details" data-review-label="Детали оплаты">
         <div><dt>Баланс</dt><dd>{price(balance, 'coins')}</dd></div>
         <div><dt>К списанию</dt><dd>{amount}</dd></div>
       </dl>
-      {order.error === 'low' && order.amount > balance && <p className="error" role="alert"><b>Недостаточно Блинкоинов</b><br />Для оплаты не хватает ещё {price(order.amount - balance, 'coins')}</p>}
+      {order.error === 'low' && order.amount > balance && <p className="error" role="alert" data-review-label="Недостаточно Блинкоинов"><b>Недостаточно Блинкоинов</b><br />Для оплаты не хватает ещё {price(order.amount - balance, 'coins')}</p>}
     </Panel>;
   }
   return <Panel title="Оплата подарка" back={() => go('plan')} variant="cloud"
     action={<>
-      <Button onClick={pay} kind="price-button">{order.error ? 'Повторить оплату' : 'Подтвердить оплату'} <span>{amount}</span></Button>
+      <Button onClick={pay} kind="price-button" reviewLabel={order.error ? 'Повторить оплату' : 'Подтвердить оплату'}>{order.error ? 'Повторить оплату' : 'Подтвердить оплату'} <span>{amount}</span></Button>
       <a href={goLink('rules', order.id)} className="subtle-link">Условия дарения</a>
     </>}>
     <div className="cloud-card">
       <div className="cloud-brand"><span aria-hidden>◒</span> CloudPayments</div>
       <Summary friend={friend} days={order.days} />
-      <div className="cloud-total"><span>Разовый платёж</span><b>{amount}</b></div>
+      <div className="cloud-total" data-review-label="Разовый платёж"><span>Разовый платёж</span><b>{amount}</b></div>
       <p>Демо-оплата. Подтверждение не спишет деньги</p>
     </div>
     {order.error && <p className="error" role="alert"><b>Оплата не прошла</b><br />Попробуй оплатить этот же заказ ещё раз</p>}
@@ -192,7 +193,7 @@ function Recipient({order, activate, onBack}) {
     <div className="outcome" aria-live="polite"><Artwork small />
       <h1>{title}</h1>
       <p>{activated ? `Добавлено ${order.days} дней` : `${friend.name} · ${order.days} дней`}</p>
-      {activated ? <dl className="payment-details recipient-details">
+      {activated ? <dl className="payment-details recipient-details" data-review-label="Детали VIP">
         <div><dt>VIP до</dt><dd>{dateText(effect.end)}</dd></div>
         {effect.charge ? <>
           <div><dt>Следующее списание</dt><dd>{dateText(effect.charge)}</dd></div>
@@ -288,6 +289,7 @@ export default function App() {
   const [state, setState] = useState(readState);
   const [route, setRoute] = useState(readRoute);
   const [controlsOpen, setControlsOpen] = useState(false);
+  const phone = useRef(null);
   const storage = useRef(null);
   const prefsKey = 'blink-vip-gift-ny-view';
   const [viewPrefs, setViewPrefs] = useState(() => {
@@ -368,6 +370,18 @@ export default function App() {
   }
 
   const landing = () => <Landing closed={state.salesClosed} giftStyle={giftStyle} onChoose={() => go('friends')} />;
+  const reviewStates = {
+    map: state.salesClosed ? 'Продажи завершены' : 'Продажи открыты',
+    landing: {fuchsia: 'Коробка Fuchsia', crystal: 'Коробка Crystal', lime: 'Коробка Lime'}[giftStyle],
+    friends: {ready: 'Список друзей', empty: 'Пустой список', loading: 'Загрузка', error: 'Ошибка загрузки'}[friendList],
+    plan: 'Выбор срока',
+    order: state.salesClosed && order?.status === 'unpaid' ? 'Продажи завершены' : statusCopy[order?.status]?.[0] ?? 'Ожидает оплаты',
+    chats: unread ? 'Есть непрочитанные сообщения' : 'Без непрочитанных сообщений',
+    chat: dialog.length ? 'Подарок в диалоге' : 'Сервисный диалог',
+    gift: {sent: 'Ожидает активации', activating: 'Активируется', activated: 'Активирован', refunding: 'Возврат выполняется', refunded: 'Возвращён'}[order?.status] ?? 'Подарок недоступен',
+    event: orderId === 'main' ? 'Задания' : 'Вступление',
+  };
+  const reviewState = [platform === 'ios' ? 'iOS' : 'Android', reviewStates[screen]].filter(Boolean).join(' · ');
 
   let content;
   switch (screen) {
@@ -421,7 +435,10 @@ export default function App() {
   }
 
   return <div className={'layout' + (hideControls ? ' product-only' : '')}>
-    <div className="phone" key={screen + orderId}>{content}</div>
+    <div className="phone" ref={phone}>
+      <Annotations phone={phone} screen={screen} stateLabel={reviewState} />
+      <React.Fragment key={screen + orderId}>{content}</React.Fragment>
+    </div>
     {!hideControls && <>
       <button type="button" className="demo-toggle" aria-expanded={controlsOpen} onClick={() => setControlsOpen(value => !value)}>Сценарии демо <span>{controlsOpen ? '⌄' : '⌃'}</span></button>
       {controlsOpen && <button className="demo-scrim" type="button" aria-label="Закрыть сценарии" onClick={() => setControlsOpen(false)} />}
