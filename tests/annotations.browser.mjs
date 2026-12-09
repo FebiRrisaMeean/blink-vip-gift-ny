@@ -182,6 +182,9 @@ try {
       await feedback('Отправляем замечания…');
       await receipt({id: first.id, status: 'error', code: 'unknown_outcome'});
       await feedback('Исход отправки неизвестен. Замечания сохранены. Можно повторить');
+      await receipt({id: first.id, status: 'error', code: 'packet_too_large'});
+      await feedback('Пакет больше 32 768 байт. Все замечания сохранены. Их можно скопировать');
+      assert(await button('Скопировать замечания').isVisible());
       await receipt({id: 'wrong-package-id', status: 'delivered', messageId: 'test-wrong-id'});
       await receipt({id: first.id, status: 'delivered', messageId: '  '});
       assert.deepEqual(await payload(), first);
@@ -190,6 +193,7 @@ try {
       await firstRow.getByRole('button', {name: 'Изменить'}).click();
       const edgeText = 'Правка после отправки\n' + 'длинноеслово'.repeat(20);
       await save(edgeText);
+      assert(await firstRow.getByRole('button', {name: 'Изменить'}).evaluate(node => node === document.activeElement));
       await modal.getByRole('listitem').last().getByRole('button', {name: 'Удалить'}).click();
       let renewed = await payload();
       assert.notEqual(renewed.id, first.id);

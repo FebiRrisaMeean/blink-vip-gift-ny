@@ -1,6 +1,6 @@
-import React, {useCallback, useEffect, useRef, useState} from 'react';
+import React, {useCallback, useContext, useEffect, useRef, useState} from 'react';
 import Map from './Map.jsx';
-import Annotations from './Annotations.jsx';
+import Annotations, {AnnotationMode} from './Annotations.jsx';
 import {Avatar, ChatList, FriendPicker, SystemChat, WebView, giftStyles} from './Native.jsx';
 import {Hexes, NewYear} from './MapDestinations.jsx';
 import {apply, dateText, delivered, findFriend, findPlan, initialState, plans, price, scenarios} from './model.mjs';
@@ -43,7 +43,9 @@ function Artwork({small = false, variant}) {
 }
 
 function Button({children, onClick, kind = '', disabled = false, reviewLabel}) {
-  return <button type="button" className={'button ' + kind} onClick={onClick} disabled={disabled} data-review-label={reviewLabel}>{children}</button>;
+  const reviewDisabled = useContext(AnnotationMode) && disabled;
+  return <button type="button" className={'button ' + kind} onClick={disabled ? undefined : onClick}
+    disabled={disabled && !reviewDisabled} aria-disabled={reviewDisabled || undefined} data-review-label={reviewLabel}>{children}</button>;
 }
 
 function Panel({children, title, subtitle, back, action, variant = ''}) {
@@ -111,7 +113,7 @@ function PlanPicker({friend, draft, method, select, checkout, closed}) {
   </Panel>;
 }
 
-function Checkout({order, balance, pay, closed}) {
+function Checkout({order, balance, pay, closed, error}) {
   const method = order.method;
   const amount = price(order.amount, method);
   const friend = findFriend(order.friendId);
@@ -132,12 +134,12 @@ function Checkout({order, balance, pay, closed}) {
         <div><dt>Баланс</dt><dd>{price(balance, 'coins')}</dd></div>
         <div><dt>К списанию</dt><dd>{amount}</dd></div>
       </dl>
-      {order.error === 'low' && order.amount > balance && <p className="error" role="alert" data-review-label="Недостаточно Блинкоинов"><b>Недостаточно Блинкоинов</b><br />Для оплаты не хватает ещё {price(order.amount - balance, 'coins')}</p>}
+      {error && <p className="error" role="alert" data-review-label="Недостаточно Блинкоинов"><b>Недостаточно Блинкоинов</b><br />Для оплаты не хватает ещё {price(order.amount - balance, 'coins')}</p>}
     </Panel>;
   }
   return <Panel title="Оплата подарка" back={() => go('plan')} variant="cloud"
     action={<>
-      <Button onClick={pay} kind="price-button" reviewLabel={order.error ? 'Повторить оплату' : 'Подтвердить оплату'}>{order.error ? 'Повторить оплату' : 'Подтвердить оплату'} <span>{amount}</span></Button>
+      <Button onClick={pay} kind="price-button" reviewLabel={error ? 'Повторить оплату' : 'Подтвердить оплату'}>{error ? 'Повторить оплату' : 'Подтвердить оплату'} <span>{amount}</span></Button>
       <a href={goLink('rules', order.id)} className="subtle-link">Условия дарения</a>
     </>}>
     <div className="cloud-card">
@@ -146,7 +148,7 @@ function Checkout({order, balance, pay, closed}) {
       <div className="cloud-total" data-review-label="Разовый платёж"><span>Разовый платёж</span><b>{amount}</b></div>
       <p>Демо-оплата. Подтверждение не спишет деньги</p>
     </div>
-    {order.error && <p className="error" role="alert"><b>Оплата не прошла</b><br />Попробуй оплатить этот же заказ ещё раз</p>}
+    {error && <p className="error" role="alert"><b>Оплата не прошла</b><br />Попробуй оплатить этот же заказ ещё раз</p>}
   </Panel>;
 }
 
@@ -370,12 +372,15 @@ export default function App() {
   }
 
   const landing = () => <Landing closed={state.salesClosed} giftStyle={giftStyle} onChoose={() => go('friends')} />;
+  const checkoutError = order?.method === 'coins'
+    ? order.error === 'low' && order.amount > state.balance : order?.error;
   const reviewStates = {
     map: state.salesClosed ? 'Продажи завершены' : 'Продажи открыты',
     landing: {fuchsia: 'Коробка Fuchsia', crystal: 'Коробка Crystal', lime: 'Коробка Lime'}[giftStyle],
-    friends: {ready: 'Список друзей', empty: 'Пустой список', loading: 'Загрузка', error: 'Ошибка загрузки'}[friendList],
     plan: 'Выбор срока',
-    order: state.salesClosed && order?.status === 'unpaid' ? 'Продажи завершены' : statusCopy[order?.status]?.[0] ?? 'Ожидает оплаты',
+    order: order?.status === 'unpaid'
+      ? state.salesClosed ? 'Продажи завершены' : checkoutError ? 'Ошибка оплаты' : 'Ожидает оплаты'
+      : statusCopy[order?.status]?.[0],
     chats: unread ? 'Есть непрочитанные сообщения' : 'Без непрочитанных сообщений',
     chat: dialog.length ? 'Подарок в диалоге' : 'Сервисный диалог',
     gift: {sent: 'Ожидает активации', activating: 'Активируется', activated: 'Активирован', refunding: 'Возврат выполняется', refunded: 'Возвращён'}[order?.status] ?? 'Подарок недоступен',
@@ -404,7 +409,7 @@ export default function App() {
       break;
     case 'order':
       content = webview(order ? order.status === 'unpaid'
-        ? <Checkout order={order} balance={state.balance} closed={state.salesClosed}
+        ? <Checkout order={order} balance={state.balance} closed={state.salesClosed} error={checkoutError}
           pay={() => update({type: 'pay', id: order.id})} />
         : <DonorStatus order={order} /> : landing());
       break;
@@ -436,8 +441,9 @@ export default function App() {
 
   return <div className={'layout' + (hideControls ? ' product-only' : '')}>
     <div className="phone" ref={phone}>
-      <Annotations phone={phone} screen={screen} stateLabel={reviewState} />
-      <React.Fragment key={screen + orderId}>{content}</React.Fragment>
+      <Annotations phone={phone} screen={screen} stateLabel={reviewState}>
+        <React.Fragment key={screen + orderId}>{content}</React.Fragment>
+      </Annotations>
     </div>
     {!hideControls && <>
       <button type="button" className="demo-toggle" aria-expanded={controlsOpen} onClick={() => setControlsOpen(value => !value)}>Сценарии демо <span>{controlsOpen ? '⌄' : '⌃'}</span></button>

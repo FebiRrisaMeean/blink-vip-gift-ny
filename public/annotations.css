@@ -68,6 +68,21 @@
   color-scheme: dark;
 }
 .review-dialog::backdrop {background: #08151780}
+.review-dialog--list[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.review-dialog--list :is(.review-heading, .review-footer) {
+  position: static;
+  flex: none;
+}
+.review-list-body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 6px;
+}
 .review-heading, .review-footer {
   position: sticky;
   z-index: 1;
@@ -158,5 +173,7 @@
   .review-dialog {inset-block-end: max(20px, calc((100dvh - 844px) / 2 + 10px))}
 }
 @media (max-height: 480px) {
+  .review-dialog--list[open] {display: block; overflow: auto}
+  .review-list-body {overflow: visible}
   .review-footer {position: static}
 }

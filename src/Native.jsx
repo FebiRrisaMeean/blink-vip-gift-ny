@@ -138,6 +138,8 @@ export function FriendPicker({platform, status, ready, close, choose}) {
   const results = empty ? [] : friends.filter(friend =>
     (friend.name + ' ' + friend.username).toLocaleLowerCase('ru').includes(search));
   const best = search || empty ? [] : friends.slice(0, 4);
+  const reviewState = {empty: 'Пустой список', loading: 'Загрузка', error: 'Ошибка загрузки'}[status]
+    ?? (search && results.length === 0 ? 'Пустая выдача поиска' : 'Список друзей');
   const showSearch = !empty && !error && (!loading || platform === 'android');
   useEffect(() => {
     function escape(event) {
@@ -160,7 +162,7 @@ export function FriendPicker({platform, status, ready, close, choose}) {
     </section>;
   }
 
-  return <div className={'native-screen native-picker native-picker--' + platform}>
+  return <div className={'native-screen native-picker native-picker--' + platform} data-review-state={reviewState}>
     <StatusBar platform={platform} />
     <div className="picker-sheet">
       {platform === 'ios' && <button className="sheet-handle" type="button" onClick={close}

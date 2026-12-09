@@ -74,9 +74,9 @@ h1 {font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:29px;lette
 }
 .button:hover {background:#f1e5f1}
 .button:active {filter:brightness(.92)}
-.button:disabled {background:#3e3344;color:#d2c8d1;filter:none}
-.festive .button:not(:disabled) {background:linear-gradient(108deg,#ffe8b4,#f9b767);box-shadow:0 6px 22px #fb9a4231}
-.festive .button:not(:disabled):hover {filter:brightness(1.08)}
+.button:is(:disabled,[aria-disabled="true"]) {background:#3e3344;color:#d2c8d1;filter:none}
+.festive .button:not(:disabled,[aria-disabled="true"]) {background:linear-gradient(108deg,#ffe8b4,#f9b767);box-shadow:0 6px 22px #fb9a4231}
+.festive .button:not(:disabled,[aria-disabled="true"]):hover {filter:brightness(1.08)}
 .cloud .button {background:#255ee8;color:#fff}
 .price-button {justify-content:space-between;gap:8px}
 .price-button span {font-variant-numeric:tabular-nums;text-align:right}

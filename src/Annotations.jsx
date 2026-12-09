@@ -1,9 +1,10 @@
-import React, {useEffect, useEffectEvent, useLayoutEffect, useRef, useState} from 'react';
+import React, {createContext, useEffect, useEffectEvent, useLayoutEffect, useRef, useState} from 'react';
 import {
   isAnnotationStorageEvent, readAnnotations, readReceipt, updateRows, writeAnnotations,
 } from './annotation-store.mjs';
 
 const revision = __BLINK_REVISION__;
+export const AnnotationMode = createContext(false);
 const screenNames = {
   map: 'Карта', landing: 'WebView · Дарение VIP', friends: 'Выбор друга',
   plan: 'WebView · Срок VIP', rules: 'WebView · Условия дарения', order: 'WebView · Заказ',
@@ -41,7 +42,7 @@ function isProductTarget(target, phone) {
   return target instanceof Element && phone?.contains(target) && !target.closest('[data-review-ui]');
 }
 
-export default function Annotations({phone, screen: route, stateLabel}) {
+export default function Annotations({phone, screen: route, stateLabel, children}) {
   const screen = Object.hasOwn(screenNames, route) ? route : 'map';
   const [active, setActive] = useState(false);
   const [store, setStore] = useState(readAnnotations);
@@ -56,6 +57,7 @@ export default function Annotations({phone, screen: route, stateLabel}) {
   const highlight = useRef(null);
   const dialog = useRef(null);
   const heading = useRef(null);
+  const selectedEdit = useRef(null);
   const editor = useRef(null);
   const manualCopy = useRef(null);
   const toggle = useRef(null);
@@ -90,16 +92,17 @@ export default function Annotations({phone, screen: route, stateLabel}) {
   function choose(target) {
     setFormError('');
     setText('');
+    const state = [stateLabel, target.element.closest('[data-review-state]')?.dataset.reviewState].filter(Boolean).join(' · ');
     setPanel({kind: 'editor', note: {
-      id: crypto.randomUUID(), screen: screenNames[screen], element: target.label, state: stateLabel, revision,
+      id: crypto.randomUUID(), screen: screenNames[screen], element: target.label, state, revision,
     }});
   }
 
-  function openList() {
+  function openList(returnTo) {
     mark(null);
     setCopyResult('');
     setCopyText('');
-    setPanel({kind: 'list'});
+    setPanel({kind: 'list', returnTo});
   }
 
   function edit(row) {
@@ -134,7 +137,7 @@ export default function Annotations({phone, screen: route, stateLabel}) {
     setCopyText('');
     setCopyResult('');
     setAnnouncement('Замечание сохранено');
-    if (panel.editing) openList();
+    if (panel.editing) openList(note.id);
     else setPanel(null);
   }
 
@@ -202,6 +205,8 @@ export default function Annotations({phone, screen: route, stateLabel}) {
       waitForReceipt(receipt.id, 'Подтверждение ещё не получено. ' + saved, 12000);
     } else if (receipt.status === 'queued') {
       setNotice('Пакет в очереди. ' + saved);
+    } else if (receipt.code === 'packet_too_large') {
+      setNotice('Пакет больше 32 768 байт. Все замечания сохранены. Их можно скопировать');
     } else {
       const message = Object.hasOwn(errors, receipt.code) ? errors[receipt.code] : 'Не удалось подтвердить отправку';
       setNotice(message + '. ' + saved);
@@ -318,7 +323,7 @@ export default function Annotations({phone, screen: route, stateLabel}) {
     if (opened && !dialog.current.open) dialog.current.showModal();
     if (!opened && dialog.current.open) dialog.current.close();
     if (panel?.kind === 'editor') editor.current.focus();
-    if (panel?.kind === 'list') heading.current.focus();
+    if (panel?.kind === 'list') (selectedEdit.current ?? heading.current).focus();
   }, [opened, panel?.kind]);
 
   useLayoutEffect(() => {
@@ -328,15 +333,15 @@ export default function Annotations({phone, screen: route, stateLabel}) {
     }
   }, [copyText]);
 
-  return <div className={screen === 'map' ? 'review review--map' : 'review'} data-review-ui>
+  return <AnnotationMode value={active}><div className={screen === 'map' ? 'review review--map' : 'review'} data-review-ui>
     <button type="button" className="review-toggle" ref={toggle} aria-pressed={active} onClick={switchMode}>
       Аннотации
     </button>
-    {(active || store.rows.length > 0 || notice) && <button type="button" className="review-list-toggle" aria-haspopup="dialog" onClick={openList}>
+    {(active || store.rows.length > 0 || notice) && <button type="button" className="review-list-toggle" aria-haspopup="dialog" onClick={() => openList()}>
       Замечания <span>{store.rows.length}</span>
     </button>}
     <div className="sr-only" role="status">{announcement}</div>
-    <dialog className="review-dialog" ref={dialog} aria-labelledby="review-heading"
+    <dialog className={panel?.kind === 'list' ? 'review-dialog review-dialog--list' : 'review-dialog'} ref={dialog} aria-labelledby="review-heading"
       onCancel={event => {event.preventDefault(); setPanel(null); mark(null);}}>
       {panel?.kind === 'editor' && <>
         <header className="review-heading">
@@ -346,7 +351,7 @@ export default function Annotations({phone, screen: route, stateLabel}) {
             {panel.note.state && <p>{panel.note.state}</p>}
           </div>
           <button type="button" className="review-close" aria-label="Закрыть замечание"
-            onClick={() => {mark(null); if (panel.editing) openList(); else setPanel(null);}}>×</button>
+            onClick={() => {mark(null); if (panel.editing) openList(panel.note.id); else setPanel(null);}}>×</button>
         </header>
         <form className="review-form" onSubmit={save}>
           <label htmlFor="review-note">Текст замечания</label>
@@ -361,17 +366,19 @@ export default function Annotations({phone, screen: route, stateLabel}) {
           <h2 id="review-heading" ref={heading} tabIndex={-1}>Замечания</h2>
           <button type="button" className="review-close" aria-label="Закрыть список" onClick={() => setPanel(null)}>×</button>
         </header>
-        {store.rows.length > 0 ? <ul className="review-rows">
-          {store.rows.map(row => <li key={row.id}>
-            <p className="review-meta">{row.screen} / {row.element}</p>
-            {row.state && <p className="review-state">{row.state}</p>}
-            <p className="review-text">{row.text}</p>
-            <div className="review-row-actions">
-              <button type="button" onClick={() => edit(row)}>Изменить</button>
-              <button type="button" onClick={() => remove(row.id)}>Удалить</button>
-            </div>
-          </li>)}
-        </ul> : <p className="review-empty">Пока нет замечаний</p>}
+        <div className="review-list-body">
+          {store.rows.length > 0 ? <ul className="review-rows">
+            {store.rows.map(row => <li key={row.id}>
+              <p className="review-meta">{row.screen} / {row.element}</p>
+              {row.state && <p className="review-state">{row.state}</p>}
+              <p className="review-text">{row.text}</p>
+              <div className="review-row-actions">
+                <button type="button" ref={panel.returnTo === row.id ? selectedEdit : null} onClick={() => edit(row)}>Изменить</button>
+                <button type="button" onClick={() => remove(row.id)}>Удалить</button>
+              </div>
+            </li>)}
+          </ul> : <p className="review-empty">Пока нет замечаний</p>}
+        </div>
         <footer className="review-footer">
           {store.packet && <>
             <button type="button" className="review-primary" data-blink-vip-annotation-submit
@@ -386,5 +393,6 @@ export default function Annotations({phone, screen: route, stateLabel}) {
         </footer>
       </>}
     </dialog>
-  </div>;
+  </div>
+  {children}</AnnotationMode>;
 }
