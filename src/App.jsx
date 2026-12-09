@@ -439,18 +439,24 @@ export default function App() {
         openEvent={() => go('event', viewPrefs.eventSeen ? 'main' : 'welcome')} />;
   }
 
-  return <div className={'layout' + (hideControls ? ' product-only' : '')}>
-    <div className="phone" ref={phone}>
-      <Annotations phone={phone} screen={screen} stateLabel={reviewState}>
+  return <Annotations phone={phone} screen={screen} stateLabel={reviewState}>{listButton =>
+    <div className={'layout' + (hideControls ? ' product-only' : '')}>
+      <div className="phone" ref={phone}>
         <React.Fragment key={screen + orderId}>{content}</React.Fragment>
-      </Annotations>
+      </div>
+      {(!hideControls || listButton) && <div className="demo-area">
+        <div className="demo-toolbar review" data-review-ui>
+          {!hideControls && <button type="button" className="demo-toggle" aria-expanded={controlsOpen}
+            onClick={() => setControlsOpen(value => !value)}>Сценарии демо <span aria-hidden="true">{controlsOpen ? '⌄' : '⌃'}</span></button>}
+          {listButton}
+        </div>
+        {!hideControls && <>
+          {controlsOpen && <button className="demo-scrim" type="button" aria-label="Закрыть сценарии" onClick={() => setControlsOpen(false)} />}
+          <DemoControls state={state} order={order ?? active} latestMessage={latestMessage} update={update}
+            platform={platform} giftStyle={giftStyle} friendList={friendList} preferences={preferences}
+            open={controlsOpen} close={() => setControlsOpen(false)} />
+        </>}
+      </div>}
     </div>
-    {!hideControls && <>
-      <button type="button" className="demo-toggle" aria-expanded={controlsOpen} onClick={() => setControlsOpen(value => !value)}>Сценарии демо <span>{controlsOpen ? '⌄' : '⌃'}</span></button>
-      {controlsOpen && <button className="demo-scrim" type="button" aria-label="Закрыть сценарии" onClick={() => setControlsOpen(false)} />}
-      <DemoControls state={state} order={order ?? active} latestMessage={latestMessage} update={update}
-        platform={platform} giftStyle={giftStyle} friendList={friendList} preferences={preferences}
-        open={controlsOpen} close={() => setControlsOpen(false)} />
-    </>}
-  </div>;
+  }</Annotations>;
 }

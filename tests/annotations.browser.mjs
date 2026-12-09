@@ -19,7 +19,7 @@ try {
     server.stdout.once('data', ok);
   });
   browser = await chromium.launch();
-  for (const viewport of [{width: 390, height: 844}, {width: 360, height: 780}]) {
+  for (const viewport of [{width: 390, height: 844}, {width: 360, height: 780}, {width: 1440, height: 900}]) {
     for (const platform of ['ios', 'android']) {
       const context = await browser.newContext({
         viewport, hasTouch: true,
@@ -32,9 +32,15 @@ try {
       page.on('response', response => {if (response.status() >= 400) pageErrors.push(response.status() + ' ' + response.url());});
       const button = name => page.getByRole('button', {name, exact: true});
       const heading = name => page.getByRole('heading', {name, exact: true});
-      const toggle = button('Аннотации');
       const list = page.getByRole('button', {name: /^Замечания \d+$/});
+      const selectionMode = page.getByRole('status').getByText('Выберите элемент для замечания. Escape выключит режим', {exact: true});
       const entry = button('Подарить Blink VIP');
+      const closeWebView = button('Закрыть WebView');
+      const backToChats = button('Назад к чатам');
+      const systemChat = page.getByRole('button', {name: /твой blink/});
+      const scenarios = page.getByRole('complementary', {name: 'Сценарии демо'});
+      const scenarioToggle = button('Сценарии демо');
+      const narrow = viewport.width < 736;
       const modal = page.getByRole('dialog');
       const textarea = page.getByLabel('Текст замечания');
       const submit = page.locator('button[data-blink-vip-annotation-submit]');
@@ -45,11 +51,34 @@ try {
 
       async function screenshot(name) {
         await page.evaluate(() => document.fonts.ready);
-        const overflow = await page.evaluate(() => [...document.querySelectorAll('.phone, .review-dialog[open]')]
+        const overflow = await page.evaluate(() => [...document.querySelectorAll('html, .phone, .demo-toolbar, .review-dialog[open]')]
           .filter(element => element.scrollWidth > element.clientWidth + 1)
           .map(element => element.className));
         assert.deepEqual(overflow, []);
         if (screenDir) await page.screenshot({path: resolve(screenDir, `${viewport.width}-${viewport.height}-${platform}-${name}.png`), animations: 'disabled'});
+      }
+
+      async function checkControls(product) {
+        const phone = await page.locator('.phone').boundingBox();
+        const toolbar = page.locator('.demo-area > .demo-toolbar');
+        const controls = [list];
+        if (!product && narrow) controls.push(scenarioToggle);
+        for (const control of controls) {
+          assert(await control.evaluate(element => element.closest('.demo-toolbar')?.parentElement.matches('.demo-area')));
+          const box = await control.boundingBox();
+          assert(box && box.x >= 0 && box.y >= 0 && box.x + box.width <= viewport.width && box.y + box.height <= viewport.height);
+          assert(narrow ? box.y >= phone.y + phone.height : box.x >= phone.x + phone.width,
+            JSON.stringify({product, screen: hash(), phone, control: box}));
+          assert(await control.evaluate(element => {
+            const bounds = element.getBoundingClientRect();
+            return element.contains(document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2));
+          }));
+        }
+        assert.equal(await button('Аннотации').count(), 0);
+        assert.equal(await toolbar.getByRole('button').count(), controls.length);
+        assert.equal(await scenarioToggle.isVisible(), !product && narrow);
+        assert.equal(await scenarios.isVisible(), !product && (!narrow || await scenarioToggle.getAttribute('aria-expanded') === 'true'));
+        if (!product && !narrow) assert(await scenarios.evaluate(element => element.parentElement.matches('.demo-area')));
       }
 
       async function save(text, viaKeyboard = false) {
@@ -68,9 +97,43 @@ try {
       }
 
       await page.goto(baseUrl + '#/map');
-      await toggle.waitFor();
+      await entry.waitFor();
+      assert.equal(await list.count(), 0);
       await page.keyboard.press('Control');
-      assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
+      await selectionMode.waitFor();
+      await checkControls(false);
+      await screenshot('demo-map');
+      await entry.click();
+      await modal.getByText('Карта / Подарить Blink VIP').waitFor();
+      await save('Проверка замечания со сценариями');
+      await list.click();
+      await modal.getByText('Проверка замечания со сценариями').waitFor();
+      await button('Удалить').click();
+      await closeList.click();
+      await page.keyboard.press('Escape');
+      await entry.click();
+      await closeWebView.waitFor();
+      await page.keyboard.press('Control');
+      await checkControls(false);
+      await screenshot('demo-webview');
+      if (narrow) {
+        await scenarioToggle.click();
+        await checkControls(false);
+      }
+      const conditions = scenarios.getByLabel('Условия заказа');
+      await conditions.selectOption('failure');
+      await entry.waitFor();
+      if (narrow) await scenarioToggle.click();
+      assert.equal(await conditions.inputValue(), 'failure');
+      await conditions.selectOption('rub');
+      await page.keyboard.press('Escape');
+      await button('чаты').click();
+      await systemChat.click();
+      await backToChats.waitFor();
+      await page.keyboard.press('Control');
+      await checkControls(false);
+      await screenshot('demo-chat');
+
       await page.goto(baseUrl + '?view=product#/map');
       const response = await page.request.get(baseUrl + 'version.json');
       assert(response.ok());
@@ -78,14 +141,12 @@ try {
       await entry.waitFor();
       await page.evaluate(() => localStorage.setItem('unrelated-storage-qa', 'PRIVATE-STOP-MARKER'));
       await page.keyboard.press('Control+c');
-      assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+      assert.equal(await list.count(), 0);
       await page.keyboard.press('Control');
-      assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
+      await selectionMode.waitFor();
+      await checkControls(true);
       await entry.hover();
       assert.equal(await entry.getAttribute('data-review-target'), '');
-      const mapName = await page.getByText('москва', {exact: true}).boundingBox();
-      const listBox = await list.boundingBox();
-      assert(listBox.y + listBox.height <= mapName.y, JSON.stringify({listBox, mapName}));
       await screenshot('01-map-highlight');
       await page.locator('.map-entry img').click();
       await heading('Новое замечание').waitFor();
@@ -97,14 +158,11 @@ try {
       await save('Сместить подпись у коробки', true);
 
       await page.keyboard.press('Escape');
-      assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+      assert.equal(await list.textContent(), 'Замечания 1');
       await entry.tap();
-      const closeWebView = button('Закрыть WebView');
       await closeWebView.waitFor();
-      const closeBox = await closeWebView.boundingBox();
-      const toggleBox = await toggle.boundingBox();
-      assert(closeBox.y + closeBox.height < toggleBox.y);
-      await toggle.tap();
+      await page.keyboard.press('Control');
+      await checkControls(true);
       await closeWebView.hover();
       assert.equal(await closeWebView.getAttribute('data-review-target'), '');
       await screenshot('02-webview-highlight');
@@ -112,25 +170,29 @@ try {
       await modal.getByText('WebView · Дарение VIP / Закрыть WebView').waitFor();
       assert.equal(hash(), '#/landing');
       await save('Проверить контраст крестика');
-      await toggle.tap();
+      await page.keyboard.press('Control');
       await closeWebView.tap();
       await entry.waitFor();
 
       await button('чаты').tap();
-      const systemChat = page.getByRole('button', {name: /твой blink/});
       await systemChat.tap();
-      const backToChats = button('Назад к чатам');
       await backToChats.waitFor();
-      await toggle.focus();
-      await page.keyboard.press('Enter');
-      await page.keyboard.press('Tab');
-      await page.keyboard.press('Tab');
+      await backToChats.focus();
+      await page.keyboard.press('Control');
+      await checkControls(true);
       assert(await backToChats.evaluate(node => node === document.activeElement));
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Shift+Tab');
       assert.equal(await backToChats.getAttribute('data-review-target'), '');
       await screenshot('03-chat-highlight');
       await page.keyboard.press('Enter');
       await modal.getByText('Чат «твой blink» / Назад к чатам').waitFor();
       assert.equal(hash(), '#/chat');
+      assert(await textarea.evaluate(node => node === document.activeElement));
+      await page.keyboard.press('Escape');
+      assert(await backToChats.evaluate(node => node === document.activeElement));
+      await page.keyboard.press('Control');
+      await page.keyboard.press('Enter');
       await save('Уточнить подпись при возврате');
       await page.keyboard.press('Escape');
       await backToChats.click();
@@ -201,7 +263,8 @@ try {
       assert.equal(renewed.annotations[0].text, edgeText);
       assert.equal(renewed.annotations[0].id, first.annotations[0].id);
       await closeList.click();
-      await toggle.tap();
+      assert(await list.evaluate(node => node === document.activeElement));
+      await page.keyboard.press('Control');
       await systemChat.tap();
       await modal.getByText('Список чатов', {exact: false}).first().waitFor();
       await save('Новая запись во время отправки');
@@ -225,12 +288,14 @@ try {
       await modal.getByText('Пока нет замечаний').waitFor();
       assert.equal(await submit.count(), 0);
       await page.reload();
-      await toggle.tap();
+      await heading('чаты').waitFor();
+      assert.equal(await list.count(), 0);
+      await page.keyboard.press('Control');
       await list.click();
       await modal.getByText('Пока нет замечаний').waitFor();
 
       assert.deepEqual(pageErrors, []);
-      console.log(`${viewport.width}×${viewport.height} ${platform} · map, chat, WebView, mouse, touch, keyboard, persistence, copy/fallback, retry, edit/delete, simulated receipts and concurrent changes`);
+      console.log(`${viewport.width}×${viewport.height} ${platform} · Ctrl-only annotation mode, external list in both modes, scenario switching, map, chat, WebView, mouse, touch, keyboard, persistence, copy/fallback, retry, edit/delete, simulated receipts and concurrent changes`);
       await context.close();
     }
   }

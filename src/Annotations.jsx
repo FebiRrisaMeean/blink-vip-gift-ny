@@ -60,7 +60,6 @@ export default function Annotations({phone, screen: route, stateLabel, children}
   const selectedEdit = useRef(null);
   const editor = useRef(null);
   const manualCopy = useRef(null);
-  const toggle = useRef(null);
   const lastAttempt = useRef(null);
   const receiptTimer = useRef(null);
   const controlPressed = useRef(false);
@@ -263,7 +262,6 @@ export default function Annotations({phone, screen: route, stateLabel, children}
       setPanel(null);
       setAnnouncement('Режим аннотаций выключен');
       if (dialog.current.open) dialog.current.close();
-      toggle.current?.focus();
       return;
     }
     const typing = event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable="true"]');
@@ -333,15 +331,16 @@ export default function Annotations({phone, screen: route, stateLabel, children}
     }
   }, [copyText]);
 
-  return <AnnotationMode value={active}><div className={screen === 'map' ? 'review review--map' : 'review'} data-review-ui>
-    <button type="button" className="review-toggle" ref={toggle} aria-pressed={active} onClick={switchMode}>
-      Аннотации
-    </button>
-    {(active || store.rows.length > 0 || notice) && <button type="button" className="review-list-toggle" aria-haspopup="dialog" onClick={() => openList()}>
+  const listButton = active || store.rows.length > 0 || notice
+    ? <button type="button" className="review-list-toggle" aria-haspopup="dialog" onClick={() => openList()}>
       Замечания <span>{store.rows.length}</span>
-    </button>}
+    </button> : null;
+
+  return <AnnotationMode value={active}>
+    {children(listButton)}
     <div className="sr-only" role="status">{announcement}</div>
-    <dialog className={panel?.kind === 'list' ? 'review-dialog review-dialog--list' : 'review-dialog'} ref={dialog} aria-labelledby="review-heading"
+    <dialog className={'review review-dialog' + (panel?.kind === 'list' ? ' review-dialog--list' : '')}
+      ref={dialog} aria-labelledby="review-heading" data-review-ui
       onCancel={event => {event.preventDefault(); setPanel(null); mark(null);}}>
       {panel?.kind === 'editor' && <>
         <header className="review-heading">
@@ -393,6 +392,5 @@ export default function Annotations({phone, screen: route, stateLabel, children}
         </footer>
       </>}
     </dialog>
-  </div>
-  {children}</AnnotationMode>;
+  </AnnotationMode>;
 }
