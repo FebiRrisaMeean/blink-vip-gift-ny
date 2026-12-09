@@ -165,6 +165,10 @@
 .native-picker--ios .picker-empty {
   position:absolute;inset:max(82px,calc(50% - 49px)) 0 auto;height:auto;min-height:0;
 }
+.native-picker--ios .picker-empty p {
+  font:400 17px/1.2 system-ui,sans-serif;
+  letter-spacing:.00099em;
+}
 .native-picker--ios .picker-empty img {margin-bottom:21px}
 .native-picker--ios .picker-empty--error {top:max(82px,calc(50% - 22px))}
 
