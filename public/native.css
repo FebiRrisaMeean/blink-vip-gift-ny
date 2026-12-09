@@ -194,7 +194,7 @@
 }
 button.chat-list-row:hover,button.chat-list-row:focus-visible {background:#242424}
 .chat-list-row small {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.blink-avatar {width:46px;height:46px;border-radius:16px;flex:none}
+.blink-avatar {width:46px;height:46px;border-radius:16px;flex:none;object-fit:cover}
 .chat-verified {display:inline-block;vertical-align:middle;width:20px;height:20px}
 .chat-row-preview {display:flex}
 .chat-row-preview span {min-width:0;overflow:hidden;text-overflow:ellipsis}

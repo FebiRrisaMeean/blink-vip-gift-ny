@@ -30,7 +30,7 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     page.on('response', response => {if (response.status() >= 400) errors.push(response.status() + ' ' + response.url());});
     const exactBtn = name => page.getByRole('button', {name, exact: true});
-    const heading = value => page.getByRole('heading', {name: new RegExp('^' + value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i')}).waitFor();
+    const heading = (name, scope = page) => scope.getByRole('heading', {name, exact: true}).waitFor();
     const demo = page.getByRole('complementary', {name: 'Сценарии демо'});
     const giftMessage = page.locator('.chat-gift[data-selected="true"]');
     const openGift = () => giftMessage.getByRole('link', {name:'открыть подарок'});
@@ -56,6 +56,22 @@ try {
       if (screenDir) await page.screenshot({path: resolve(screenDir, `${viewport.width}-${name}.png`), animations: 'disabled'});
     }
 
+    async function checkBlinkAvatar(scope) {
+      await scope.getByRole('img', {name: 'Проверенный чат'}).waitFor();
+      const avatar = await scope.locator('img.blink-avatar').evaluate(async image => {
+        await image.decode();
+        const {width, height} = image.getBoundingClientRect();
+        return {
+          path: new URL(image.currentSrc).pathname,
+          dimensions: [width, height, image.naturalWidth, image.naturalHeight],
+          blend: getComputedStyle(image).mixBlendMode,
+        };
+      });
+      assert.equal(avatar.path, new URL('assets/blink-app-icon.jpg', baseUrl).pathname);
+      assert.deepEqual(avatar.dimensions, [46, 46, 512, 512]);
+      assert.equal(avatar.blend, 'normal');
+    }
+
     async function pick(name, term) {
       name = new RegExp(name.source, 'i');
       await exactBtn('Подарить Blink VIP').click();
@@ -66,8 +82,8 @@ try {
     }
 
     async function checkout() {
-      await page.getByRole('button', {name: /^к оплате/i}).click();
-      await page.getByRole('heading', {name: /^Оплата/}).waitFor();
+      await page.getByRole('button', {name: /^к оплате/}).click();
+      await page.getByRole('heading', {name: /^оплата (подарка|блинкоинами)$/}).waitFor();
       return page.url();
     }
 
@@ -124,7 +140,11 @@ try {
       await screenshot('box-' + giftStyle);
     }
     await page.getByRole('link', {name: 'условия дарения'}).click();
-    await heading('Условия дарения');
+    await heading('условия дарения');
+    await heading('кому и на какой срок');
+    await heading('как открыть подарок');
+    await heading('если у друга уже есть Blink VIP');
+    await screenshot('31-rules');
     const closeBounds = await exactBtn('Закрыть WebView').boundingBox();
     const rules = page.locator('.screen-main');
     await rules.hover();
@@ -133,7 +153,8 @@ try {
       const box = document.querySelector('.screen-main');
       return box.scrollTop + box.clientHeight >= box.scrollHeight - 2;
     });
-    await heading('Оплата и возврат');
+    await heading('оплата и возврат');
+    await screenshot('32-rules-scrolled');
     assert.deepEqual(await exactBtn('Закрыть WebView').boundingBox(), closeBounds);
     await exactBtn('Назад').click();
     await exactBtn('выбрать друга').click();
@@ -173,40 +194,46 @@ try {
     await exactBtn('Назад').click();
     assert(await page.getByRole('radio', {name: /3 месяца/}).isChecked());
     await checkout();
+    await heading('оплата подарка');
     await screenshot('05-cloud');
-    await page.getByRole('button', {name: /^Подтвердить оплату/}).click();
-    await heading('Ждём подтверждения оплаты');
+    await page.getByRole('button', {name: /^подтвердить оплату/}).click();
+    await heading('ждём подтверждения оплаты');
     await page.reload();
-    await heading('Оплачено, отправляем');
-    await heading('Подарок отправлен');
+    await heading('оплачено, отправляем');
+    await heading('подарок отправлен');
     await screenshot('06-sent');
-    await exactBtn('Готово').click();
+    await exactBtn('готово').click();
     await page.getByRole('button', {name: /чаты, есть непрочитанные/}).click();
     await heading('чаты');
     await page.locator('.chat-list-row--blink').getByLabel('Непрочитанных сообщений: 1').waitFor();
     assert.equal(await page.locator('.chat-list-row--blink .chat-row-unread').evaluate(node => node.offsetHeight), 38);
     assert.match(await page.locator('.chat-row-preview span').evaluate(node => getComputedStyle(node).backgroundImage), /linear-gradient/);
+    await checkBlinkAvatar(page.locator('.chat-list-row--blink'));
     await screenshot('24-chats-unread');
     await page.getByRole('button', {name: /^блинк/}).click();
     await giftMessage.getByRole('heading', {name:'тебе подарили Blink VIP'}).waitFor();
+    const dialogHeader = page.locator('.dialog-header');
+    await checkBlinkAvatar(dialogHeader);
+    assert.equal(await dialogHeader.getByRole('button').count(), 1);
+    await dialogHeader.getByRole('button', {name: 'Назад к чатам'}).waitFor();
     await screenshot('07-chat');
     await openGift().click();
-    await exactBtn('Активировать').waitFor();
+    await exactBtn('активировать').waitFor();
     const giftLink = page.url();
     await screenshot('08-gift');
     await toggle();
     await demo.getByRole('button', {name: 'Завершить продажи'}).click();
     await demo.getByRole('button', {name: 'Продажи завершены'}).waitFor();
     await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
-    await exactBtn('Активировать').click();
-    await heading('VIP активирован');
-    await page.getByText('Выключено', {exact: true}).waitFor();
+    await exactBtn('активировать').click();
+    await heading('Blink VIP активирован');
+    await page.getByText('выключено', {exact: true}).waitFor();
     await exactBtn('Закрыть WebView').click();
     await giftMessage.getByRole('heading', {name:'тебе подарили Blink VIP'}).waitFor();
     await openGift().click();
     assert.equal(page.url(), giftLink);
-    await heading('VIP активирован');
-    assert.equal(await exactBtn('Активировать').count(), 0);
+    await heading('Blink VIP активирован');
+    assert.equal(await exactBtn('активировать').count(), 0);
     await screenshot('25-gift-reopened');
     await exactBtn('Закрыть WebView').click();
     await exactBtn('Назад к чатам').click();
@@ -215,86 +242,91 @@ try {
     assert.equal(await page.locator('.chat-row-preview span').evaluate(node => getComputedStyle(node).backgroundImage), 'none');
     await toggle();
     await demo.getByRole('button', {name:'Заказ дарителя'}).click();
-    await heading('Подарок активирован');
+    await heading('подарок активирован');
 
     await chooseScenario('rub');
     await pick(/миша север/i, /3 месяца/);
     await checkout();
-    await page.getByRole('button', {name: /^Подтвердить оплату/}).click();
-    await heading('Подарок отправлен');
+    await page.getByRole('button', {name: /^подтвердить оплату/}).click();
+    await heading('подарок отправлен');
     await chat();
     await openGift().click();
-    await exactBtn('Активировать').click();
-    await heading('Активируем VIP');
+    await exactBtn('активировать').click();
+    await heading('активируем Blink VIP');
     assert.equal(await page.getByText('12 апреля 2027', {exact: true}).count(), 0);
-    await heading('VIP продлён');
+    await heading('Blink VIP продлён');
     assert.equal(await page.getByText('12 апреля 2027', {exact: true}).count(), 2);
+    for (const label of ['добавлено 90 дней', 'Blink VIP до', 'следующее списание', 'тариф']) {
+      await page.getByText(label, {exact: true}).waitFor();
+    }
+    await exactBtn('готово').waitFor();
     await page.getByText('199 ₽ за 30 дней', {exact: true}).waitFor();
     await screenshot('09-renewal');
 
     await chooseScenario('failure');
     await pick(/Лера Мирная/, /12 месяцев/);
     const failed = await checkout();
-    await page.getByRole('button', {name: /^Подтвердить оплату/}).click();
+    await page.getByRole('button', {name: /^подтвердить оплату/}).click();
     await page.getByRole('alert').waitFor();
     await screenshot('10-payment-failure');
     await toggle();
     assert.equal(await demo.locator('dd').last().innerText(), '0');
     await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
-    await page.getByRole('button', {name: /^Повторить оплату/}).click();
-    await heading('Подарок отправлен');
+    await page.getByRole('button', {name: /^повторить оплату/}).click();
+    await heading('подарок отправлен');
     assert.equal(page.url(), failed);
     await toggle();
     assert.equal(await demo.locator('dd').last().innerText(), '1');
     await demo.getByRole('button', {name: 'Возврат через поддержку'}).click();
     await demo.getByText('Подтвердить возврат 1 499 ₽?', {exact:true}).waitFor();
     await demo.getByRole('button', {name: 'Подтвердить возврат'}).click();
-    await heading('Подарок недоступен');
+    await heading('подарок недоступен');
     assert.equal(await openGift().count(), 0);
 
     await chooseScenario('low');
     await pick(/Миша Север/, /6 месяцев/);
     const coinOrder = await checkout();
-    await page.getByRole('button', {name: /^Оплатить/}).click();
+    await page.getByRole('button', {name: /^оплатить/}).click();
     await page.getByRole('alert').waitFor();
     await screenshot('11-coins-low');
     await toggle();
     await demo.getByRole('button', {name: 'Пополнить тестовый баланс'}).click();
     await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
-    await page.getByRole('button', {name: /^Оплатить/}).click();
-    await heading('Подарок отправлен');
+    await page.getByRole('button', {name: /^оплатить/}).click();
+    await heading('подарок отправлен');
     assert.equal(page.url(), coinOrder);
     await chat();
     const oldLink = await openGift().getAttribute('href');
     const stale = await context.newPage();
     await stale.goto(new URL(oldLink, baseUrl).href);
-    await stale.getByRole('button', {name: 'Активировать', exact: true}).waitFor();
+    await stale.getByRole('button', {name: 'активировать', exact: true}).waitFor();
     await toggle();
     await demo.getByRole('button', {name: 'Возврат через поддержку'}).click();
     await demo.getByRole('button', {name: 'Подтвердить возврат'}).click();
     await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
-    await stale.getByText('Возврат ещё выполняется', {exact: true}).waitFor();
+    await stale.getByText('возврат ещё выполняется', {exact: true}).waitFor();
     await openGift().waitFor();
-    assert.equal(await stale.getByRole('button', {name:'Активировать', exact: true}).count(), 0);
+    assert.equal(await stale.getByRole('button', {name:'активировать', exact: true}).count(), 0);
     await screenshot('15-refund-pending-chat');
-    await heading('Подарок недоступен');
+    await heading('подарок недоступен');
     assert.equal(await openGift().count(), 0);
-    await stale.getByRole('heading', {name: 'Подарок недоступен', exact: true}).waitFor();
-    assert.equal(await stale.getByRole('button', {name:'Активировать', exact: true}).count(), 0);
+    await heading('подарок недоступен', stale);
+    assert.equal(await stale.getByRole('button', {name:'активировать', exact: true}).count(), 0);
     await stale.close();
     await screenshot('12-refunded-message');
     await toggle();
     await demo.getByText('250 Блинкоинов', {exact:true}).waitFor();
     await demo.getByRole('button', {name:'Открыть старую ссылку'}).click();
-    await heading('Подарок недоступен');
+    await heading('подарок недоступен');
     await page.reload();
-    await heading('Подарок недоступен');
-    assert.equal(await exactBtn('Активировать').count(), 0);
+    await heading('подарок недоступен');
+    assert.equal(await exactBtn('активировать').count(), 0);
     await screenshot('13-refunded-link');
 
     await chooseScenario('coins');
     await pick(/Тим Вьюгин/, /1 месяц/);
     await checkout();
+    await heading('оплата блинкоинами');
     await screenshot('14-coins-checkout');
     for (const scenario of ['coins', 'rub']) {
       if (scenario === 'rub') {
@@ -305,22 +337,22 @@ try {
       const unpaidCheckout = page.url();
       const secondCheckout = await context.newPage();
       await secondCheckout.goto(unpaidCheckout);
-      await secondCheckout.getByRole('button', {name: /^(Подтвердить оплату|Оплатить)/}).waitFor();
+      await secondCheckout.getByRole('button', {name: /^(подтвердить оплату|оплатить)/}).waitFor();
       await toggle();
       await demo.getByRole('button', {name: 'Завершить продажи'}).click();
       await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
-      await heading('Продажи завершены');
-      await secondCheckout.getByRole('heading', {name:'Продажи завершены', exact:true}).waitFor();
-      assert.equal(await secondCheckout.getByRole('button', {name: /^(Подтвердить оплату|Оплатить)/}).count(), 0);
+      await heading('продажи завершены');
+      await heading('продажи завершены', secondCheckout);
+      assert.equal(await secondCheckout.getByRole('button', {name: /^(подтвердить оплату|оплатить)/}).count(), 0);
       await secondCheckout.close();
       await page.reload();
-      await heading('Продажи завершены');
+      await heading('продажи завершены');
       await screenshot('16-closed-checkout-' + scenario);
       await toggle();
       await demo.getByText('Списаний', {exact:true}).waitFor();
       assert.equal(await demo.getByText('Списаний', {exact:true}).locator('..').locator('dd').innerText(), '0');
       await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
-      await exactBtn('На карту').click();
+      await exactBtn('на карту').click();
       await page.getByLabel(/Карта, перетащите/).waitFor();
       assert.equal(await exactBtn('Подарить Blink VIP').count(), 0);
     }
@@ -329,7 +361,7 @@ try {
     const androidBounds = await exactBtn('Закрыть WebView').boundingBox();
     await screenshot('26-android-webview');
     await page.getByRole('link', {name: 'условия дарения'}).click();
-    await heading('Условия дарения');
+    await heading('условия дарения');
     await page.locator('.screen-main').hover();
     await page.mouse.wheel(0, 1000);
     await page.waitForFunction(() => document.querySelector('.screen-main').scrollTop > 0);

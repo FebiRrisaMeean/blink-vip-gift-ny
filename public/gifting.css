@@ -242,11 +242,6 @@
 .chat-birthday strong {display:block;font-size:15px;line-height:1.2}
 .chat-birthday div span {display:block;color:#b0b0b0;font-size:13px;margin-top:3px}
 .chat-birthday button {display:grid;place-items:center;width:40px;height:44px;color:#a5a5a7}
-.blink-avatar {
-  position:relative;overflow:hidden;
-  background:linear-gradient(145deg,#ef7cd9,#e04586 65%,#ae2665);
-}
-.blink-avatar img {mix-blend-mode:screen;width:100%;height:100%;object-fit:cover}
 .native-chats .chat-row-unread--muted {filter:grayscale(1) brightness(.83)}
 .native-chats .chat-row-unread {font-size:15px}
 .native-chats .tab-item:not(.selected),.map-screen .tab-item:not(.selected) {color:#959595}

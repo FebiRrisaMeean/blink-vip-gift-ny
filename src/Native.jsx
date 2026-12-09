@@ -118,7 +118,7 @@ function FriendAvatar({friend}) {
 }
 
 function BlinkAvatar() {
-  return <span className="blink-avatar"><img src="./assets/blink-service.webp" width="46" height="46" alt="" /></span>;
+  return <img className="blink-avatar" src="./assets/blink-app-icon.jpg" width="46" height="46" alt="" />;
 }
 
 function Search({platform, query, setQuery, placeholder}) {

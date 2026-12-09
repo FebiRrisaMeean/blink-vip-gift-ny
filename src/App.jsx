@@ -13,6 +13,7 @@ const defaultPlatform = navigator.userAgent.includes('Android') ? 'android' : 'i
 const themes = {ny: 'новый год', vip: 'Blink VIP'};
 const sizes = {'390x844': [390, 844], '360x780': [360, 780], '360x640': [360, 640]};
 const monthPrice = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 0});
+const productPrice = (amount, method) => price(amount, method).toLowerCase();
 
 function readState() {
   try {
@@ -52,11 +53,11 @@ function Panel({children, title, subtitle, back, action, variant = ''}) {
 
 function Rules() {
   return <article className="rules-list">
-    <section><h2>Кому и на какой срок</h2><p>Подарок можно отправить другу в Blink. Выбери 30, 90, 180 или 360 дней VIP</p></section>
-    <section><h2>Как открыть подарок</h2><p>Друг получит сообщение от Blink. Он сможет открыть подарок и активировать его в любое время, даже после окончания продаж</p></section>
-    <section><h2>Если у друга уже есть VIP</h2><p>Подаренные дни добавятся к действующей подписке. Если включено автопродление, ближайшее списание сдвинется на срок подарка. Цена и период оплаты сохранятся</p></section>
-    <section><h2>Если у друга ещё нет VIP</h2><p>Подписка начнёт действовать после активации. Подарок сам по себе не включает автопродление</p></section>
-    <section><h2>Оплата и возврат</h2><p>Подарок оплачивается один раз. До активации даритель может обратиться в поддержку за возвратом. После подтверждения возврата подарок станет недоступен</p></section>
+    <section><h2>кому и на какой срок</h2><p>подарок можно отправить другу в блинке. выбери 30, 90, 180 или 360 дней Blink VIP</p></section>
+    <section><h2>как открыть подарок</h2><p>друг получит сообщение от блинка. он сможет открыть подарок и активировать его в любое время, даже после окончания продаж</p></section>
+    <section><h2>если у друга уже есть Blink VIP</h2><p>подаренные дни добавятся к действующей подписке. если включено автопродление, ближайшее списание сдвинется на срок подарка. цена и период оплаты сохранятся</p></section>
+    <section><h2>если у друга ещё нет Blink VIP</h2><p>подписка начнёт действовать после активации. подарок сам по себе не включает автопродление</p></section>
+    <section><h2>оплата и возврат</h2><p>подарок оплачивается один раз. до активации даритель может обратиться в поддержку за возвратом. после подтверждения возврата подарок станет недоступен</p></section>
   </article>;
 }
 
@@ -83,7 +84,7 @@ function Landing({closed, onChoose, giftStyle, giftNote}) {
 function Summary({friend, days}) {
   return <div className="summary" data-review-label="Сведения о получателе">
     <Avatar friend={friend} />
-    <div><strong>{friend.name}</strong><span>Blink VIP · {days} дней</span></div>
+    <div><strong>{friend.name.toLowerCase()}</strong><span className="summary-term">Blink VIP · {days} дней</span></div>
   </div>;
 }
 
@@ -126,60 +127,60 @@ function PlanPicker({friend, vip, draft, method, select, checkout, closed}) {
 
 function Checkout({order, balance, pay, closed, error}) {
   const method = order.method;
-  const amount = price(order.amount, method);
+  const amount = productPrice(order.amount, method);
   const friend = findFriend(order.friendId);
   if (closed) {
-    return <Panel title="Продажи завершены" subtitle="Этот подарок уже нельзя оплатить" back={() => go('map')}
-      action={<Button onClick={() => go('map')}>На карту</Button>}>
+    return <Panel title="продажи завершены" subtitle="этот подарок уже нельзя оплатить" back={() => go('map')}
+      action={<Button onClick={() => go('map')} reviewLabel="На карту">на карту</Button>}>
       <Summary friend={friend} days={order.days} />
     </Panel>;
   }
   if (method === 'coins') {
-    return <Panel title="Оплата Блинкоинами" back={() => go('plan')}
+    return <Panel title="оплата блинкоинами" back={() => go('plan')}
       action={<>
-        <Button onClick={pay} kind="price-button" reviewLabel="Оплатить">Оплатить <span>{amount}</span></Button>
-        <a href={goLink('rules', order.id)} className="subtle-link">Условия дарения</a>
+        <Button onClick={pay} kind="price-button" reviewLabel="Оплатить">оплатить <span>{amount}</span></Button>
+        <a href={goLink('rules', order.id)} className="subtle-link" data-review-label="Условия дарения">условия дарения</a>
       </>}>
       <Summary friend={friend} days={order.days} />
       <dl className="payment-details" data-review-label="Детали оплаты">
-        <div><dt>Баланс</dt><dd>{price(balance, 'coins')}</dd></div>
-        <div><dt>К списанию</dt><dd>{amount}</dd></div>
+        <div><dt>баланс</dt><dd>{productPrice(balance, 'coins')}</dd></div>
+        <div><dt>к списанию</dt><dd>{amount}</dd></div>
       </dl>
-      {error && <p className="error" role="alert" data-review-label="Недостаточно Блинкоинов"><b>Недостаточно Блинкоинов</b><br />Для оплаты не хватает ещё {price(order.amount - balance, 'coins')}</p>}
+      {error && <p className="error" role="alert" data-review-label="Недостаточно Блинкоинов"><b>недостаточно блинкоинов</b><br />для оплаты не хватает ещё {productPrice(order.amount - balance, 'coins')}</p>}
     </Panel>;
   }
-  return <Panel title="Оплата подарка" back={() => go('plan')} variant="cloud"
+  return <Panel title="оплата подарка" back={() => go('plan')} variant="cloud"
     action={<>
-      <Button onClick={pay} kind="price-button" reviewLabel={error ? 'Повторить оплату' : 'Подтвердить оплату'}>{error ? 'Повторить оплату' : 'Подтвердить оплату'} <span>{amount}</span></Button>
-      <a href={goLink('rules', order.id)} className="subtle-link">Условия дарения</a>
+      <Button onClick={pay} kind="price-button" reviewLabel={error ? 'Повторить оплату' : 'Подтвердить оплату'}>{error ? 'повторить оплату' : 'подтвердить оплату'} <span>{amount}</span></Button>
+      <a href={goLink('rules', order.id)} className="subtle-link" data-review-label="Условия дарения">условия дарения</a>
     </>}>
     <div className="cloud-card">
       <div className="cloud-brand"><span aria-hidden>◒</span> CloudPayments</div>
       <Summary friend={friend} days={order.days} />
-      <div className="cloud-total" data-review-label="Разовый платёж"><span>Разовый платёж</span><b>{amount}</b></div>
-      <p>Демо-оплата. Подтверждение не спишет деньги</p>
+      <div className="cloud-total" data-review-label="Разовый платёж"><span>разовый платёж</span><b>{amount}</b></div>
+      <p>демо-оплата. подтверждение не спишет деньги</p>
     </div>
-    {error && <p className="error" role="alert" data-review-label="Оплата не прошла"><b>Оплата не прошла</b><br />Попробуй оплатить этот же заказ ещё раз</p>}
+    {error && <p className="error" role="alert" data-review-label="Оплата не прошла"><b>оплата не прошла</b><br />попробуй оплатить этот же заказ ещё раз</p>}
   </Panel>;
 }
 
 const statusCopy = {
-  pending: ['Ждём подтверждения оплаты', 'Обновим статус, когда получим подтверждение'],
-  sending: ['Оплачено, отправляем', 'Подарок появится в чате друга с Blink'],
-  sent: ['Подарок отправлен', 'Ждёт активации'],
-  activating: ['Подарок отправлен', 'Друг активирует подарок'],
-  activated: ['Подарок активирован', 'Подаренный срок добавлен к VIP друга'],
-  refunding: ['Возврат выполняется', 'Подарок уже недоступен для активации'],
-  refunded: ['Оплата возвращена', 'Подарок больше недоступен'],
+  pending: ['Ждём подтверждения оплаты', 'обновим статус, когда получим подтверждение'],
+  sending: ['Оплачено, отправляем', 'подарок появится в чате друга с блинком'],
+  sent: ['Подарок отправлен', 'ждёт активации'],
+  activating: ['Подарок отправлен', 'друг активирует подарок'],
+  activated: ['Подарок активирован', 'подаренный срок добавлен к подписке Blink VIP друга'],
+  refunding: ['Возврат выполняется', 'подарок уже недоступен для активации'],
+  refunded: ['Оплата возвращена', 'подарок больше недоступен'],
 };
 
 function DonorStatus({order}) {
   const [title, subtitle] = statusCopy[order.status];
   const done = !['pending', 'sending'].includes(order.status);
-  return <Panel variant="festive" action={done && <Button onClick={() => go('map')}>Готово</Button>}>
+  return <Panel variant="festive" action={done && <Button onClick={() => go('map')} reviewLabel="Готово">готово</Button>}>
     <div className="outcome" role="status">
       <Artwork small />
-      <h1>{title}</h1><p>{subtitle}</p>
+      <h1>{title.toLowerCase()}</h1><p>{subtitle}</p>
       <Summary friend={findFriend(order.friendId)} days={order.days} />
     </div>
   </Panel>;
@@ -190,31 +191,32 @@ function Recipient({order, activate, onBack}) {
   const state = order?.status;
   const available = ['sent', 'activating', 'activated'].includes(state);
   if (!available) return <Panel variant="festive">
-    <div className="outcome"><div className="unavailable" aria-hidden>×</div><h1>Подарок недоступен</h1>
-      <p>{state === 'refunding' ? 'Возврат ещё выполняется' : state === 'refunded' ? 'Оплату за этот подарок вернули' : 'По этой ссылке нельзя активировать подарок'}</p>
+    <div className="outcome"><div className="unavailable" aria-hidden>×</div><h1>подарок недоступен</h1>
+      <p>{state === 'refunding' ? 'возврат ещё выполняется' : state === 'refunded' ? 'оплату за этот подарок вернули' : 'по этой ссылке нельзя активировать подарок'}</p>
     </div>
   </Panel>;
   const activated = state === 'activated';
   const busy = state === 'activating';
   const effect = order.benefit;
   const renewal = order.existingVip?.charge;
-  const title = activated ? (order.existingVip ? 'VIP продлён' : 'VIP активирован') : busy ? 'Активируем VIP' : 'Тебе подарили Blink VIP';
+  const title = activated ? (order.existingVip ? 'Blink VIP продлён' : 'Blink VIP активирован')
+    : busy ? 'активируем Blink VIP' : 'тебе подарили Blink VIP';
   return <Panel variant="festive" action={
-    activated ? <Button onClick={onBack}>Готово</Button>
-      : <Button onClick={activate} disabled={busy}>{busy ? 'Подтверждаем активацию…' : 'Активировать'}</Button>
+    activated ? <Button onClick={onBack} reviewLabel="Готово">готово</Button>
+      : <Button onClick={activate} disabled={busy} reviewLabel={busy ? 'Подтверждаем активацию…' : 'Активировать'}>{busy ? 'подтверждаем активацию…' : 'активировать'}</Button>
   }>
     <div className="outcome" aria-live="polite"><Artwork small />
       <h1>{title}</h1>
-      <p>{activated ? `Добавлено ${order.days} дней` : `${friend.name} · ${order.days} дней`}</p>
+      <p>{activated ? `добавлено ${order.days} дней` : `${friend.name.toLowerCase()} · ${order.days} дней`}</p>
       {activated ? <dl className="payment-details recipient-details" data-review-label="Детали VIP">
-        <div><dt>VIP до</dt><dd>{dateText(effect.end)}</dd></div>
+        <div><dt>Blink VIP до</dt><dd>{dateText(effect.end)}</dd></div>
         {effect.charge ? <>
-          <div><dt>Следующее списание</dt><dd>{dateText(effect.charge)}</dd></div>
-          <div><dt>Тариф</dt><dd>{price(effect.rubles, 'rub')} за {effect.period} дней</dd></div>
-        </> : <div><dt>Автопродление</dt><dd>Выключено</dd></div>}
+          <div><dt>следующее списание</dt><dd>{dateText(effect.charge)}</dd></div>
+          <div><dt>тариф</dt><dd>{price(effect.rubles, 'rub')} за {effect.period} дней</dd></div>
+        </> : <div><dt>автопродление</dt><dd>выключено</dd></div>}
       </dl> : <p className="recipient-note">{renewal
-        ? (busy ? 'Подтверждаем новую дату списания' : `Срок VIP и ближайшее списание сдвинутся на ${order.days} дней. Цена и цикл оплаты сохранятся`)
-        : order.existingVip ? `Текущий срок VIP продлится на ${order.days} дней` : 'Подписка начнётся после активации'}</p>}
+        ? (busy ? 'подтверждаем новую дату списания' : `срок Blink VIP и ближайшее списание сдвинутся на ${order.days} дней. цена и цикл оплаты сохранятся`)
+        : order.existingVip ? `текущий срок Blink VIP продлится на ${order.days} дней` : 'подписка начнётся после активации'}</p>}
     </div>
   </Panel>;
 }
@@ -457,7 +459,7 @@ export default function App() {
         select={days => update({type: 'select-plan', days})} checkout={checkout} />, () => go('friends')) : giftWebView(landing());
       break;
     case 'rules':
-      content = webview(<Panel title="Условия дарения" back={() => order ? go('order', order.id) : go(orderId === 'plan' ? 'plan' : 'landing')}><Rules /></Panel>);
+      content = webview(<Panel title="условия дарения" back={() => order ? go('order', order.id) : go(orderId === 'plan' ? 'plan' : 'landing')}><Rules /></Panel>);
       break;
     case 'order':
       content = order ? webview(order.status === 'unpaid'
