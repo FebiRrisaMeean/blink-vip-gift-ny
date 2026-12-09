@@ -45,7 +45,12 @@ try {
         .filter(element => element.scrollWidth > element.clientWidth + 1)
         .map(element => [element.className || element.tagName, element.clientWidth, element.scrollWidth]));
       assert.deepEqual(overflow, [], 'Unexpected horizontal overflow on ' + name);
-      await page.evaluate(() => document.fonts.ready);
+      await page.locator('.phone').evaluate(async phone => {
+        await document.fonts.ready;
+        await Promise.all([...phone.querySelectorAll('img')]
+          .filter(image => image.getClientRects().length)
+          .map(image => image.decode()));
+      });
       if (screenDir) await page.screenshot({path: resolve(screenDir, `${viewport.width}-${name}.png`), animations: 'disabled'});
     }
 

@@ -12,7 +12,7 @@
 .interactive-map,.interactive-map>div{position:relative;width:390px;height:844px;touch-action:none;user-select:none;cursor:grab}
 .interactive-map.dragging{cursor:grabbing}
 .interactive-map [data-node-id="I111805:64775;82209:26099"],.interactive-map [data-node-id="111805:64806"]>*,.interactive-map [data-node-id="112414:18664"],.interactive-map [data-node-id="112414:18665"],.interactive-map [data-node-id="112414:18666"]{translate:var(--map-x,0px) var(--map-y,0px)}
-.interactive-map [data-node-id="I111805:64775;82209:26099"]>div>img:last-child{height:auto;top:calc((844px - 1425px * 1790 / 2374) / 2)}
+.interactive-map .map-overlay-image{height:auto;top:calc((844px - 1425px * 1790 / 2374) / 2)}
 .interactive-map [data-name="Gradient"]{pointer-events:none}
 .interactive-map img,.recommended img{-webkit-user-drag:none;user-select:none}
 .map-screen [data-name="button_my_world"],.map-screen [data-name="NavCheckinLocation"]{padding-top:0;padding-bottom:0;height:40px}

@@ -1,5 +1,6 @@
 import React, {useRef, useState} from 'react';
 import BaseMap from './BaseMap.tsx';
+import giftIcon from '../public/assets/ny-gift-icon.png';
 
 const tabs = [
   ['карта', '2b6a7.svg'],
@@ -68,7 +69,7 @@ export default function Map({order, launch, chat, salesClosed}) {
           <BaseMap />
         </div>
         {!salesClosed && <button className="map-entry" type="button" onClick={launch} aria-label="Подарить Blink VIP">
-          <img src="./assets/ny-gift.png" alt="" />
+          <img src={giftIcon} width="44" height="44" alt="" />
         </button>}
         <nav className="tab-bar" aria-label="Основные разделы">
           {tabs.map(([label, icon], index) => {

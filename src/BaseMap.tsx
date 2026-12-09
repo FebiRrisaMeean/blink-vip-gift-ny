@@ -1,7 +1,8 @@
 import React from 'react';
+import mapPreview from './assets/map-preview.webp';
 const assetPathPrefix = "./assets";
 const imgLogo = `${assetPathPrefix}/f548a.svg`;
-const imgImage751 = `${assetPathPrefix}/c4ae0.png`;
+const imgImage751 = `${assetPathPrefix}/map-pin-home.webp`;
 const imgVector189Stroke = `${assetPathPrefix}/22949.svg`;
 const imgGroup2 = `${assetPathPrefix}/1160e.svg`;
 const imgGroup3 = `${assetPathPrefix}/a896f.svg`;
@@ -12,8 +13,8 @@ const imgGlyphMessage24 = `${assetPathPrefix}/abe54.svg`;
 const imgGlyphMarket24 = `${assetPathPrefix}/c0ac6.svg`;
 const imgFrame540 = `${assetPathPrefix}/52ab5.svg`;
 const imgGlyphGame24 = `${assetPathPrefix}/f1e87.svg`;
-const imgImage66 = `${assetPathPrefix}/b34eb.jpg`;
-const imgImage67 = `${assetPathPrefix}/0d5e6.png`;
+const imgImage66 = `${assetPathPrefix}/map-underlay.webp`;
+const imgImage67 = `${assetPathPrefix}/map-overlay.webp`;
 const imgIconWeatherRain16 = `${assetPathPrefix}/aaf7e.png`;
 const imgGradientBottom = `${assetPathPrefix}/b3405.svg`;
 const imgLogoDark = `${assetPathPrefix}/beef8.svg`;
@@ -256,7 +257,8 @@ export default function Component({artwork}: {artwork?: string}) {
           <div aria-hidden className="b4 b6 b117">
             {artwork ? <img alt="" className={'applied-map-artwork'} src={artwork}/> : <>
               <img alt="" className="b4 b7 b116 b8" src={imgImage66} />
-              <img alt="" className="b4 b7 b116 b8" src={imgImage67} />
+              <img alt="" className="b4 b7 b116 b8 map-overlay-image map-preview-image" src={mapPreview} />
+              <img alt="" className="b4 b7 b116 b8 map-overlay-image" src={imgImage67} fetchPriority="high" />
             </>}
           </div>
         </div>

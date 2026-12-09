@@ -4,7 +4,7 @@ import {apply, dateText, findFriend, findPlan, friends, initialState, plans, pri
 
 const storageKey = 'blink-vip-gift-ny-v1';
 const hideControls = new URLSearchParams(location.search).get('view') === 'product';
-const art = './assets/ny-gift.png';
+const art = './assets/ny-gift.webp';
 
 function readState() {
   try {
