@@ -193,6 +193,8 @@ try {
     await page.getByRole('button', {name: /чаты, есть непрочитанные/}).click();
     await heading('чаты');
     await page.getByLabel('Непрочитанных сообщений: 1').waitFor();
+    assert.equal(await page.locator('.chat-row-unread').evaluate(node => node.offsetHeight), 38);
+    assert.match(await page.locator('.chat-row-preview span').evaluate(node => getComputedStyle(node).backgroundImage), /linear-gradient/);
     await screenshot('24-chats-unread');
     await page.getByRole('button', {name: /твой blink/}).click();
     await heading('Тебе подарили Blink VIP');
@@ -219,6 +221,7 @@ try {
     await exactBtn('Назад к чатам').click();
     await heading('чаты');
     assert.equal(await page.getByLabel(/Непрочитанных сообщений/).count(), 0);
+    assert.equal(await page.locator('.chat-row-preview span').evaluate(node => getComputedStyle(node).backgroundImage), 'none');
     await toggle();
     await demo.getByRole('button', {name:'Заказ дарителя'}).click();
     await heading('Подарок активирован');

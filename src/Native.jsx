@@ -122,7 +122,7 @@ function PickerSkeleton() {
 
 function PickerEmpty({platform, error}) {
   const star = platform === 'ios' ? 'image_sad_star_40-ios.png' : 'img-star-sad-android.webp';
-  return <div className="picker-empty" role="status">
+  return <div className={error ? 'picker-empty picker-empty--error' : 'picker-empty'} role="status">
     {!error && <img src={'./assets/' + star} width="40" height="40" alt="" />}
     <strong>{error ? 'упс!' : 'ни души!'}</strong>
     <p>{error ? 'не получилось загрузить список друзей' : 'не нашли ни одного друга'}</p>
@@ -138,7 +138,7 @@ export function FriendPicker({platform, status, ready, close, choose}) {
   const results = empty ? [] : friends.filter(friend =>
     (friend.name + ' ' + friend.username).toLocaleLowerCase('ru').includes(search));
   const best = search || empty ? [] : friends.slice(0, 4);
-  const showSearch = !empty && !loading && !error;
+  const showSearch = !empty && !error && (!loading || platform === 'android');
   useEffect(() => {
     function escape(event) {
       if (event.key !== 'Escape' || event.defaultPrevented) return;
@@ -210,16 +210,19 @@ export function ChatList({platform, latest, unread, onMap, openChat}) {
   return <div className={`native-screen native-chats native-chats--${platform}`}>
     <StatusBar platform={platform} />
     <header className="chats-header"><h1>чаты</h1><Glyph platform={platform} name="compose" size={24} /></header>
-    <div className="chat-filter"><img src="./assets/glyph_folder_20-ios.png" width="20" height="20" alt="" />
+    {platform === 'ios' && <div className="chat-filter"><img src="./assets/glyph_folder_20-ios.png" width="20" height="20" alt="" />
       все чаты {unread > 0 && <b>{unread}</b>}
-    </div>
+    </div>}
     <main className="native-chat-list" aria-label="Список чатов">
-      {blinkMatches && <button className="chat-list-row chat-list-row--blink" type="button" onClick={openChat}>
+      {blinkMatches && <button className={`chat-list-row chat-list-row--blink${unread > 0 ? ' chat-list-row--unread' : ''}`}
+        type="button" onClick={openChat}>
         <BlinkAvatar /><span className="chat-row-copy"><strong>твой blink <img className="chat-verified" src="./assets/blink-service-badge.svg" alt="Проверенный чат" /></strong>
-          <small>{preview}</small></span>
-        {latest && <span className="chat-row-end"><time>09:30</time>
-          {unread > 0 && <b aria-label={`Непрочитанных сообщений: ${unread}`}>{unread}</b>}
-        </span>}
+          <small className="chat-row-preview"><span>{preview}</span>
+            {latest && <time dateTime="09:30"> · 09:30</time>}
+          </small></span>
+        {unread > 0 && <b className="chat-row-unread" aria-label={`Непрочитанных сообщений: ${unread}`}>
+          {unread > 99 ? '99+' : unread}
+        </b>}
       </button>}
       {rows.map(([id, detail, time]) => {
         const friend = friends.find(candidate => candidate.id === id);
