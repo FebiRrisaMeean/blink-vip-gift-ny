@@ -61,6 +61,23 @@ try {
       : [[330,144,44,44],[330,198,44,44],[330,252,44,44],[330,306,44,45],[295,356,95,111]];
     assert.deepEqual(railRects, expectedRail);
     const iconImage = await entry.locator('img').getAttribute('src');
+    if (platform === 'android') {
+      const box = await entry.boundingBox();
+      const at = {x: box.x + box.width / 2, y: box.y + box.height / 2};
+      await page.mouse.move(at.x, at.y);
+      await page.mouse.down();
+      await page.waitForFunction(() => {
+        const matrix = new DOMMatrix(getComputedStyle(document.querySelector('.map-entry img')).transform);
+        return Math.abs(Math.hypot(matrix.a, matrix.b) - .8) < .02;
+      });
+      await page.mouse.move(at.x + 70, at.y - 25);
+      await page.mouse.up();
+      assert.equal(new URL(page.url()).hash, '#/map');
+      await page.waitForFunction(() => {
+        const matrix = new DOMMatrix(getComputedStyle(document.querySelector('.map-entry img')).transform);
+        return Math.abs(Math.hypot(matrix.a, matrix.b) - 1) < .02;
+      });
+    }
     const self = await page.locator('.tab-icon.avatar-icon img').getAttribute('src');
     const inactive = async () => phone.locator('.tab-item:not(.selected) .tab-icon:not(.avatar-icon) img')
       .evaluateAll(async nodes => {
@@ -177,7 +194,9 @@ try {
         await phone.getByRole('heading',{name:'кому подаришь?'}).waitFor();
         assert.equal(await phone.locator('.gift-theme--'+theme).count(),1);
         assert.equal(await phone.locator('.picker-group--top h2 > span').count(), 0);
-        assert.equal(await phone.locator('.picker-group:not(.picker-group--top) h2 > span').textContent(), '10');
+        const allFriendsCount = phone.locator('.picker-group:not(.picker-group--top) h2 > span');
+        if (platform === 'ios') assert.equal(await allFriendsCount.textContent(), '10');
+        else assert.equal(await allFriendsCount.count(), 0);
         assert(await phone.getByText('онлайн', {exact:true}).count() > 0);
         assert.equal(await phone.locator('.picker-group--top .vip-star').count(),2);
         await frame(preset + '-' + theme + '-friends');
