@@ -263,6 +263,8 @@ h1 {font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:29px;lette
   .screen-main,.friend-heading {padding-inline:16px}
   .screen-footer {padding-inline:16px}
   .screen-heading {margin-bottom:19px}
+  .landing .artwork {height:235px}
+  .landing .artwork img {max-width:232px}
   .landing-note {margin-top:18px}
   .outcome h1 {font-size:31px}
   .plan-row {padding-inline:10px;gap:7px}

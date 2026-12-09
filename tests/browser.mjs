@@ -89,6 +89,9 @@ try {
     await page.goto(baseUrl);
     await exactBtn('Подарить Blink VIP').click();
     await page.getByRole('heading', {name: /подари Blink VIP/}).waitFor();
+    const info = await page.locator('.landing-note').boundingBox();
+    const landingViewport = await page.locator('.screen-main').boundingBox();
+    assert(info.y + info.height <= landingViewport.y + landingViewport.height, 'Gift details fit the opening viewport');
     await screenshot('02-landing');
     await page.getByRole('link', {name: 'Условия дарения'}).click();
     await heading('Условия дарения');
