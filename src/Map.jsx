@@ -9,6 +9,7 @@ import {HomeIndicator, StatusBar, TabBar} from './Native.jsx';
 export default function Map({launch, chat, salesClosed, unread, offset, setOffset, platform, vipIds}) {
   const host = useRef(null);
   const [{scale, frameHeight}, setFrame] = useState({scale: 1, frameHeight: 844});
+  const [giftPointer, setGiftPointer] = useState(null);
   const gesture = useRef(null);
 
   React.useLayoutEffect(() => {
@@ -61,6 +62,22 @@ export default function Map({launch, chat, salesClosed, unread, offset, setOffse
     }
   }
 
+  function pressGift(event) {
+    if (platform === 'android' && event.isPrimary && event.button === 0) setGiftPointer(event.pointerId);
+  }
+
+  function releaseGift({pointerId}) {
+    setGiftPointer(current => current === pointerId ? null : current);
+  }
+
+  function moveGift(event) {
+    if (giftPointer !== event.pointerId) return;
+    const {left, top, right, bottom} = event.currentTarget.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+      releaseGift(event);
+    }
+  }
+
   return <div className="map-host" ref={host}>
     <div className="map-stage">
       <div className={'map-screen map-screen--' + platform} style={{
@@ -71,7 +88,10 @@ export default function Map({launch, chat, salesClosed, unread, offset, setOffse
           onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end} onKeyDown={key}>
           <BaseMap vipIds={vipIds} />
         </div>
-        {!salesClosed && <button className="map-entry" type="button" onClick={launch} aria-label="Подарить Blink VIP">
+        {!salesClosed && <button className="map-entry" type="button" onClick={launch} aria-label="Подарить Blink VIP"
+          data-pressed={giftPointer !== null || undefined}
+          onPointerDown={pressGift} onPointerMove={moveGift} onPointerUp={releaseGift}
+          onPointerCancel={releaseGift} onPointerLeave={releaseGift} onLostPointerCapture={releaseGift}>
           <img src={giftIcon} width="44" height="44" alt="" />
         </button>}
         <button className="map-hex" type="button" aria-disabled="true" aria-label="Гексы">

@@ -62,21 +62,34 @@ try {
     assert.deepEqual(railRects, expectedRail);
     const iconImage = await entry.locator('img').getAttribute('src');
     if (platform === 'android') {
+      const waitForIconScale = expected => page.waitForFunction(scale => {
+        const matrix = new DOMMatrix(getComputedStyle(document.querySelector('.map-entry img')).transform);
+        return Math.abs(Math.hypot(matrix.a, matrix.b) - scale) < .02;
+      }, expected);
       const box = await entry.boundingBox();
       const at = {x: box.x + box.width / 2, y: box.y + box.height / 2};
       await page.mouse.move(at.x, at.y);
       await page.mouse.down();
-      await page.waitForFunction(() => {
-        const matrix = new DOMMatrix(getComputedStyle(document.querySelector('.map-entry img')).transform);
-        return Math.abs(Math.hypot(matrix.a, matrix.b) - .8) < .02;
-      });
+      await waitForIconScale(.8);
       await page.mouse.move(at.x + 70, at.y - 25);
       await page.mouse.up();
       assert.equal(new URL(page.url()).hash, '#/map');
-      await page.waitForFunction(() => {
-        const matrix = new DOMMatrix(getComputedStyle(document.querySelector('.map-entry img')).transform);
-        return Math.abs(Math.hypot(matrix.a, matrix.b) - 1) < .02;
-      });
+      await waitForIconScale(1);
+
+      const touch = await context.newCDPSession(page);
+      await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[at]});
+      await waitForIconScale(.8);
+      await frame('gift-entry-held-touch');
+      await touch.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
+      await waitForIconScale(1);
+      assert.equal(new URL(page.url()).hash, '#/map');
+      await frame('gift-entry-cancelled-touch');
+      await page.touchscreen.tap(at.x, at.y);
+      await button('выбрать друга').waitFor();
+      await button('Закрыть WebView').click();
+      await entry.waitFor();
+      await waitForIconScale(1);
+      await touch.detach();
     }
     const self = await page.locator('.tab-icon.avatar-icon img').getAttribute('src');
     const inactive = async () => phone.locator('.tab-item:not(.selected) .tab-icon:not(.avatar-icon) img')
