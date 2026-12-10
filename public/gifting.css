@@ -46,6 +46,17 @@
     radial-gradient(ellipse 65% 28% at 0 8%,#7164997a,transparent),
     linear-gradient(154deg,#100c26,#151a3b 48%,#100e21 79%,#20182d);
 }
+/* Background layers from the What’s New VIP frame in Vera (11888:15851). */
+.gift-theme--vip.gift-webview--landing {
+  --gift-text:#fff;
+  --gift-secondary:#eeeaff;
+  --gift-surface:#0b0829b8;
+  --gift-stroke:#e2ddff50;
+  --gift-footer:#080327b3;
+  background:
+    linear-gradient(180deg,#08032759,#08032799 19%,#0803278c 39%,#08032729 65%,#0803274d),
+    #080327 url('./assets/whats-new-vip-background.webp') center/cover no-repeat;
+}
 .gift-webview .screen-header {height:45px}
 .gift-webview .header-brand {height:26px;width:82px;padding:5px 9px}
 .gift-webview .screen-main {padding:9px 23px 18px}
@@ -142,6 +153,11 @@
 .gift-theme--vip .landing h1 em {
   color:#f1eaff;-webkit-text-stroke:.6px #fff;
   text-shadow:0 2px #a6a5d4,0 4px 0 #322d57,0 6px 22px #a596ff7a;
+}
+.gift-theme--vip.gift-webview--landing .landing h1 em {
+  background:linear-gradient(165deg,#fff 20%,#e3e7ff 52%,#e9d8ff 76%,#f1fbff);
+  background-clip:text;color:transparent;-webkit-text-stroke:.6px #ffffffb3;text-shadow:none;
+  filter:drop-shadow(0 2px 0 #322d57) drop-shadow(0 3px 9px #080327);
 }
 .gift-webview .landing .landing-intro {
   font-size:clamp(13px,3.6cqw,14px);line-height:1.44;color:var(--gift-secondary);max-width:none;margin:11px auto 0;

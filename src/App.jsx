@@ -368,6 +368,7 @@ export default function App() {
       ...saved,
       platform: ['ios', 'android'].includes(params.get('platform')) ? params.get('platform') : saved?.platform,
       giftStyle: Object.hasOwn(giftStyles, params.get('box')) ? params.get('box') : saved?.giftStyle,
+      theme: Object.hasOwn(themes, params.get('theme')) ? params.get('theme') : saved?.theme,
     };
   });
   const [mapOffset, setMapOffset] = useState({x: 0, y: 0});
@@ -440,8 +441,9 @@ export default function App() {
   const closeToMap = () => go('map');
   const closeGift = () => delivered(order) ? go('chat', order.id) : go('chats');
   const webview = (children, close = closeToMap) => <WebView platform={platform} close={close}>{children}</WebView>;
+  const giftThemeClass = `gift-webview gift-theme--${theme}`;
   const giftWebView = (children, back, close = closeToMap) => <WebView platform={platform} close={close} back={back}
-    className={`gift-webview gift-theme--${theme}`}>{children}</WebView>;
+    className={giftThemeClass}>{children}</WebView>;
 
   useEffect(() => {
     if (screen === 'chat' && dialogUnread) update({type: 'read-messages', friendId: dialogFriend});
@@ -454,9 +456,11 @@ export default function App() {
 
   const reveal = (visit, children, variant = giftStyle) =>
     <GiftReveal key={visit} seen={seenReveals.current} visit={visit} variant={variant}>{children}</GiftReveal>;
-  const landing = () => <GiftReveal key={giftStyle} variant={giftStyle}>
-    <Landing closed={state.salesClosed} giftNote={giftNote} onChoose={() => go('friends')} />
-  </GiftReveal>;
+  const landing = () => <WebView platform={platform} close={closeToMap} className={giftThemeClass + ' gift-webview--landing'}>
+    <GiftReveal key={giftStyle} variant={giftStyle}>
+      <Landing closed={state.salesClosed} giftNote={giftNote} onChoose={() => go('friends')} />
+    </GiftReveal>
+  </WebView>;
   const checkoutError = order?.method === 'coins'
     ? order.error === 'low' && order.amount > state.balance : order?.error;
   const reviewStates = {
@@ -477,7 +481,7 @@ export default function App() {
   let content;
   switch (screen) {
     case 'landing':
-      content = giftWebView(landing());
+      content = landing();
       break;
     case 'friends':
       content = <FriendPicker platform={platform} theme={theme} vipIds={vipIds} status={friendList} ready={() => preferences({friendList: 'ready'})}
@@ -489,13 +493,13 @@ export default function App() {
     case 'plan':
       content = friend ? giftWebView(<PlanPicker friend={friend} vip={vipIds.includes(friend.id)} draft={state.draft}
         method={method} closed={state.salesClosed}
-        select={days => update({type: 'select-plan', days})} details={update} checkout={checkout} />, () => go('friends')) : giftWebView(landing());
+        select={days => update({type: 'select-plan', days})} details={update} checkout={checkout} />, () => go('friends')) : landing();
       break;
     case 'rules':
       content = webview(<Panel title="условия дарения" back={() => order ? go('order', order.id) : go(orderId === 'plan' ? 'plan' : 'landing')}><Rules /></Panel>);
       break;
     case 'order':
-      if (!order) content = giftWebView(landing());
+      if (!order) content = landing();
       else if (order.status === 'unpaid') content = webview(
         <Checkout order={order} balance={state.balance} closed={state.salesClosed} error={checkoutError}
           pay={() => update({type: 'pay', id: order.id})} />);
