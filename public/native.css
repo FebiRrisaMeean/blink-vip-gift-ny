@@ -108,7 +108,10 @@
   align-items:center;justify-items:start;height:86px;flex:none;padding:0 62px 0 16px;
 }
 .picker-header h1 {font-size:28px;letter-spacing:-.02em}
-.friends-list {flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 0 8px}
+.friends-list {
+  flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 0 8px;
+  scroll-padding-block-end:20px;
+}
 .picker-group + .picker-group {padding-top:20px}
 .picker-group h2 {
   display:flex;align-items:center;gap:5px;height:40px;padding:0 16px;color:#8c8c8c;

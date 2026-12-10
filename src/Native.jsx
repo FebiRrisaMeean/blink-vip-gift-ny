@@ -90,20 +90,25 @@ export function GiftFooterBack({onClick}) {
   </button>;
 }
 
-export function ScrollArea({className, ...props}) {
-  function updateScrollFade(event) {
-    const scroller = event.currentTarget;
-    const maxFade = 20;
-    const fadeDistance = Math.min(scroller.scrollHeight - scroller.clientHeight, maxFade);
-    if (scroller.scrollTop <= 0 || fadeDistance <= 0) {
-      scroller.style.removeProperty('--scroll-area-mask');
-      return;
-    }
-    const fade = maxFade * Math.min(scroller.scrollTop / fadeDistance, 1);
-    scroller.style.setProperty('--scroll-area-mask', `linear-gradient(transparent, #000 ${fade}px)`);
+function updateScrollFade(scroller, fadeBottom) {
+  const scrollRange = scroller.scrollHeight - scroller.clientHeight;
+  const maxFade = Math.min(20, scroller.clientHeight / 2);
+  const fadeDistance = Math.min(scrollRange, maxFade);
+  const offset = Math.min(Math.max(scroller.scrollTop, 0), scrollRange);
+  const remaining = fadeBottom ? scrollRange - offset : 0;
+  if (fadeDistance <= 0 || (offset === 0 && remaining === 0)) {
+    scroller.style.removeProperty('--scroll-area-mask');
+    return;
   }
+  const top = maxFade * Math.min(offset / fadeDistance, 1);
+  const bottom = maxFade * Math.min(remaining / fadeDistance, 1);
+  scroller.style.setProperty('--scroll-area-mask',
+    `linear-gradient(transparent, #000 ${top}px, #000 calc(100% - ${bottom}px), transparent)`);
+}
 
-  return <main {...props} className={`scroll-area ${className}`} onScroll={updateScrollFade} />;
+export function ScrollArea({className, fadeBottom = false, ...props}) {
+  return <main {...props} className={`scroll-area ${className}`}
+    onScroll={event => updateScrollFade(event.currentTarget, fadeBottom)} />;
 }
 
 export function TabBar({current, platform, unread, onMap, onChats}) {
@@ -248,6 +253,7 @@ function PickerEmpty({error}) {
 
 export function FriendPicker({platform, theme, status, ready, close, back, choose, vipIds}) {
   const [query, setQuery] = useState('');
+  const list = useRef(null);
   const search = queryText(query);
   const empty = status === 'empty';
   const loading = status === 'loading';
@@ -257,6 +263,15 @@ export function FriendPicker({platform, theme, status, ready, close, back, choos
   const best = search || empty ? [] : friends.slice(0, 4);
   const reviewState = {empty: 'Пустой список', loading: 'Загрузка', error: 'Ошибка загрузки'}[status]
     ?? (search && results.length === 0 ? 'Пустая выдача поиска' : 'Список друзей');
+  useLayoutEffect(() => {
+    const scroller = list.current;
+    const update = () => updateScrollFade(scroller, true);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(scroller);
+    for (const section of scroller.children) observer.observe(section);
+    return () => observer.disconnect();
+  }, [search, status]);
   useEffect(() => {
     function escape(event) {
       if (event.key !== 'Escape' || event.defaultPrevented) return;
@@ -285,7 +300,7 @@ export function FriendPicker({platform, theme, status, ready, close, back, choos
       <header className="picker-header">
         <h1>кому подаришь?</h1>
       </header>
-      <ScrollArea className="friends-list" aria-label="Друзья" aria-busy={loading || undefined}>
+      <ScrollArea ref={list} className="friends-list" fadeBottom aria-label="Друзья" aria-busy={loading || undefined}>
         {loading ? <PickerSkeleton /> : error ? <PickerEmpty error /> : <>
           {best.length > 0 && section('лучшие друзья', best, true)}
           {results.length > 0 ? section('все друзья', results) : <PickerEmpty />}
