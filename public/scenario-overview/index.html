@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Кадры новогоднего дарения Blink VIP для iOS и Android">
+  <title>Дарение Blink VIP · Карта сценариев</title>
+  <link rel="stylesheet" href="./overview.css">
+  <script src="./overview.js" defer></script>
+</head>
+<body>
+  <header class="hero shell">
+    <h1>Дарение Blink VIP</h1>
+    <p class="intro">От кристалла на карте до активации подарка. Выбери платформу или открой нужную ветку</p>
+    <div class="hero-actions">
+      <a class="primary" data-route="map" data-theme="vip" href="https://febirrisameean.github.io/blink-vip-gift-ny/?platform=ios&amp;theme=vip#/map" target="_top" rel="noreferrer">Открыть прототип <span aria-hidden="true">↗</span></a>
+      <a class="revision" href="https://github.com/FebiRrisaMeean/blink-vip-gift-ny/commit/a83bb23868a5bbd152ce0c95f05ebcaca313d374" title="a83bb23868a5bbd152ce0c95f05ebcaca313d374">Снимок от 10 декабря 2026 г. · <code>a83bb238</code></a>
+    </div>
+  </header>
+  <div class="toolbar">
+    <div class="toolbar-inner shell">
+      <div class="platforms" role="group" aria-label="Платформа">
+        <button type="button" data-platform="ios" aria-pressed="true">iOS</button><button type="button" data-platform="android" aria-pressed="false">Android</button>
+      </div>
+      <nav aria-label="Сценарии"><a href="#start">Карта и чаты</a><a href="#choose">Друг и срок</a><a href="#rub">Рубли</a><a href="#coins">Блинкоины</a><a href="#receive">Получение</a><a href="#after">Возврат</a><a href="#variants">Оформление</a></nav>
+    </div>
+  </div>
+  <main class="shell">
+    <aside class="reading">
+      <p>Нажми на кадр, чтобы увеличить. Ссылки открывают входы, доступные в чистом браузере. Для экранов заказа и получения следуй шагам в описании</p>
+      <p>В прототипе для смены ветки открой «Сценарии демо». Чтобы сбросить предыдущие заказы и настройки в этом браузере, выбери «Начать заново» → «Очистить демо»</p>
+    </aside>
+    <section class="scenario" id="start" aria-labelledby="title-start">
+  <div class="scenario-heading">
+    <h2 id="title-start">Карта и чаты</h2>
+    <p class="scenario-lead">Даритель начинает с ледяного кристалла слева на карте. Получатель заходит в сервисный чат «блинк» через вкладку «чаты»</p>
+
+    <p>До отправки в чате только приветствие. После отправки сначала появятся счётчики на карте и в списке чатов. Вкладка «ты» видна в таббаре. В этой версии она не открывает профиль</p>
+  </div>
+  <div class="frames"><article class="frame" id="frame-map" data-frame="map">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Карта»">
+      <img src="./frames/ios-map.webp" alt="Карта · iOS" width="391" height="844" loading="eager" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Карта</h3>
+      <p>Ледяной кристалл открывает лендинг дарения</p>
+      <a class="frame-link" data-route="map" data-theme="vip" href="https://febirrisameean.github.io/blink-vip-gift-ny/?platform=ios&amp;theme=vip#/map" target="_top" rel="noreferrer">Открыть в прототипе <span aria-hidden="true">↗</span></a>
+      <span class="frame-route">#/map</span>
+    </div>
+  </article>
+<article class="frame" id="frame-box-closed" data-frame="box-closed">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Коробка перед раскрытием»">
+      <img src="./frames/ios-box-closed.webp" alt="Коробка перед раскрытием · iOS" width="391" height="844" loading="eager" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Коробка перед раскрытием</h3>
+      <p>Первый кадр анимации после входа</p>
+
+      <span class="frame-route">#/landing</span>
+    </div>
+  </article>
+<article class="frame" id="frame-box-opening" data-frame="box-opening">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Коробка раскрывается»">
+      <img src="./frames/ios-box-opening.webp" alt="Коробка раскрывается · iOS" width="391" height="844" loading="eager" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Коробка раскрывается</h3>
+      <p>Внутренние стенки и частицы видны после подъёма крышки</p>
+
+      <span class="frame-route">#/landing</span>
+    </div>
+  </article>
+<article class="frame" id="frame-landing" data-frame="landing">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Лендинг дарения»">
+      <img src="./frames/ios-landing.webp" alt="Лендинг дарения · iOS" width="391" height="844" loading="eager" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Лендинг дарения</h3>
+      <p>Кнопка «выбрать друга», условия дарения и первая карточка преимуществ</p>
+      <a class="frame-link" data-route="landing" data-theme="vip" href="https://febirrisameean.github.io/blink-vip-gift-ny/?platform=ios&amp;theme=vip#/landing" target="_top" rel="noreferrer">Открыть в прототипе <span aria-hidden="true">↗</span></a>
+      <span class="frame-route">#/landing</span>
+    </div>
+  </article>
+<article class="frame" id="frame-chats" data-frame="chats">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Чаты до подарка»">
+      <img src="./frames/ios-chats.webp" alt="Чаты до подарка · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Чаты до подарка</h3>
+      <p>В сервисном чате ещё нет подарочного сообщения</p>
+      <a class="frame-link" data-route="chats" data-theme="vip" href="https://febirrisameean.github.io/blink-vip-gift-ny/?platform=ios&amp;theme=vip#/chats" target="_top" rel="noreferrer">Открыть в прототипе <span aria-hidden="true">↗</span></a>
+      <span class="frame-route">#/chats</span>
+    </div>
+  </article>
+<article class="frame" id="frame-chat-empty" data-frame="chat-empty">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Сервисный чат до подарка»">
+      <img src="./frames/ios-chat-empty.webp" alt="Сервисный чат до подарка · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Сервисный чат до подарка</h3>
+      <p>Открой «блинк» в списке чатов</p>
+
+      <span class="frame-route">#/chat</span>
+    </div>
+  </article></div>
+  <details class="extra">
+    <summary>Остальные карточки преимуществ</summary>
+
+    <div class="frames"><article class="frame" id="frame-benefit-nickname" data-frame="benefit-nickname">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Выделяйся»">
+      <img src="./frames/ios-benefit-nickname.webp" alt="Выделяйся · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Выделяйся</h3>
+      <p>Вторая карточка карусели</p>
+
+      <span class="frame-route">#/landing</span>
+    </div>
+  </article>
+<article class="frame" id="frame-benefit-font" data-frame="benefit-font">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Пиши со стилем»">
+      <img src="./frames/ios-benefit-font.webp" alt="Пиши со стилем · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Пиши со стилем</h3>
+      <p>Третья карточка карусели</p>
+
+      <span class="frame-route">#/landing</span>
+    </div>
+  </article>
+<article class="frame" id="frame-benefit-stickers" data-frame="benefit-stickers">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Забирай лимитки»">
+      <img src="./frames/ios-benefit-stickers.webp" alt="Забирай лимитки · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Забирай лимитки</h3>
+      <p>Четвёртая карточка карусели</p>
+
+      <span class="frame-route">#/landing</span>
+    </div>
+  </article>
+<article class="frame" id="frame-benefit-seasonal" data-frame="benefit-seasonal">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Сезонная карта»">
+      <img src="./frames/ios-benefit-seasonal.webp" alt="Сезонная карта · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Сезонная карта</h3>
+      <p>Пятая карточка карусели</p>
+
+      <span class="frame-route">#/landing</span>
+    </div>
+  </article></div>
+  </details>
+
+</section>
+<section class="scenario" id="choose" aria-labelledby="title-choose">
+  <div class="scenario-heading">
+    <h2 id="title-choose">Друг, срок и условия</h2>
+    <p class="scenario-lead">На лендинге нажми «выбрать друга». Выбери друга, затем срок от 1 до 12 месяцев. На этом же экране можно добавить послание и включить анонимную отправку</p>
+
+    <p>Условия открываются с лендинга, выбора срока и оплаты подарка в рублях. Кнопка «Назад» возвращает к тому шагу, с которого открылись условия. Для альтернатив списка друзей используй «Сценарии демо» → «Список друзей»</p>
+  </div>
+  <div class="frames"><article class="frame" id="frame-friends" data-frame="friends">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Список друзей»">
+      <img src="./frames/ios-friends.webp" alt="Список друзей · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Список друзей</h3>
+      <p>Сверху лучшие друзья. Поиск закреплён внизу</p>
+
+      <span class="frame-route">#/friends</span>
+    </div>
+  </article>
+<article class="frame" id="frame-friends-bottom" data-frame="friends-bottom">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Низ списка друзей»">
+      <img src="./frames/ios-friends-bottom.webp" alt="Низ списка друзей · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Низ списка друзей</h3>
+      <p>Прокрути список до Руслана Искрова</p>
+
+      <span class="frame-route">#/friends</span>
+    </div>
+  </article>
+<article class="frame" id="frame-friends-search" data-frame="friends-search">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Поиск по нику»">
+      <img src="./frames/ios-friends-search.webp" alt="Поиск по нику · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Поиск по нику</h3>
+      <p>Запрос @dasha.malina находит Дашу Малиновскую-Ветрову</p>
+
+      <span class="frame-route">#/friends</span>
+    </div>
+  </article>
+<article class="frame" id="frame-plan-rub" data-frame="plan-rub">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Срок и оформление подарка»">
+      <img src="./frames/ios-plan-rub.webp" alt="Срок и оформление подарка · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Срок и оформление подарка</h3>
+      <p>Четыре срока, комментарий до 80 единиц UTF‑16 и переключатель «анонимно»</p>
+
+      <span class="frame-route">#/plan</span>
+    </div>
+  </article>
+<article class="frame" id="frame-rules" data-frame="rules">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Условия дарения»">
+      <img src="./frames/ios-rules.webp" alt="Условия дарения · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Условия дарения</h3>
+      <p>Срок, получение подарка и продление подписки</p>
+      <a class="frame-link" data-route="rules/landing" data-theme="vip" href="https://febirrisameean.github.io/blink-vip-gift-ny/?platform=ios&amp;theme=vip#/rules/landing" target="_top" rel="noreferrer">Открыть в прототипе <span aria-hidden="true">↗</span></a>
+      <span class="frame-route">#/rules/landing</span>
+    </div>
+  </article>
+<article class="frame" id="frame-rules-bottom" data-frame="rules-bottom">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Условия при прокрутке»">
+      <img src="./frames/ios-rules-bottom.webp" alt="Условия при прокрутке · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Условия при прокрутке</h3>
+      <p>Внизу правила разовой оплаты и возврата</p>
+
+      <span class="frame-route">#/rules/landing</span>
+    </div>
+  </article></div>
+  <details class="extra">
+    <summary>Пустой список, загрузка, ошибка и пустой поиск</summary>
+
+    <div class="frames"><article class="frame" id="frame-friends-empty" data-frame="friends-empty">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Нет друзей»">
+      <img src="./frames/ios-friends-empty.webp" alt="Нет друзей · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Нет друзей</h3>
+      <p>В демо выбери «Нет друзей»</p>
+
+      <span class="frame-route">#/friends</span>
+    </div>
+  </article>
+<article class="frame" id="frame-friends-loading" data-frame="friends-loading">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Загрузка списка»">
+      <img src="./frames/ios-friends-loading.webp" alt="Загрузка списка · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Загрузка списка</h3>
+      <p>В демо выбери «Загрузка»</p>
+
+      <span class="frame-route">#/friends</span>
+    </div>
+  </article>
+<article class="frame" id="frame-friends-error" data-frame="friends-error">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Ошибка списка»">
+      <img src="./frames/ios-friends-error.webp" alt="Ошибка списка · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Ошибка списка</h3>
+      <p>В демо выбери «Ошибка загрузки». «Повторить» возвращает список</p>
+
+      <span class="frame-route">#/friends</span>
+    </div>
+  </article>
+<article class="frame" id="frame-friends-no-results" data-frame="friends-no-results">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Поиск без результата»">
+      <img src="./frames/ios-friends-no-results.webp" alt="Поиск без результата · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Поиск без результата</h3>
+      <p>Введи имя, которого нет в списке. Крестик очищает поиск</p>
+
+      <span class="frame-route">#/friends</span>
+    </div>
+  </article></div>
+  </details>
+
+</section>
+<section class="scenario" id="rub" aria-labelledby="title-rub">
+  <div class="scenario-heading">
+    <h2 id="title-rub">Оплата рублями</h2>
+    <p class="scenario-lead">В «Условиях заказа» выбери «Рубли · новый VIP». Для показанного пути выбери Тима Вьюгина и 1 месяц, затем нажми «к оплате» и подтверди демо-платёж</p>
+
+    <p>Чтобы открыть заказ позже, выбери «Сценарии демо» → «Заказ дарителя». После отправки «готово» возвращает на карту, откуда можно перейти к получению</p>
+  </div>
+  <div class="frames"><article class="frame" id="frame-pay-rub" data-frame="pay-rub">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «CloudPayments»">
+      <img src="./frames/ios-pay-rub.webp" alt="CloudPayments · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>CloudPayments</h3>
+      <p>Перед подтверждением показаны получатель, срок и сумма</p>
+
+      <span class="frame-route">#/order/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-pay-pending" data-frame="pay-pending">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Подтверждение оплаты»">
+      <img src="./frames/ios-pay-pending.webp" alt="Подтверждение оплаты · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Подтверждение оплаты</h3>
+      <p>Пока платёж проверяется, повторное подтверждение недоступно</p>
+
+      <span class="frame-route">#/order/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-order-sending" data-frame="order-sending">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Подарок отправляется»">
+      <img src="./frames/ios-order-sending.webp" alt="Подарок отправляется · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Подарок отправляется</h3>
+      <p>Платёж прошёл, сервис ещё доставляет подарок</p>
+
+      <span class="frame-route">#/order/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-order-box" data-frame="order-box">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Коробка при отправке»">
+      <img src="./frames/ios-order-box.webp" alt="Коробка при отправке · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Коробка при отправке</h3>
+      <p>Раскрывается при первом показе отправленного заказа</p>
+
+      <span class="frame-route">#/order/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-order-sent" data-frame="order-sent">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Заказ отправлен»">
+      <img src="./frames/ios-order-sent.webp" alt="Заказ отправлен · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Заказ отправлен</h3>
+      <p>Подарок уже в чате и ждёт активации</p>
+
+      <span class="frame-route">#/order/:id</span>
+    </div>
+  </article></div>
+  <details class="extra">
+    <summary>Первый платёж не прошёл</summary>
+    <p>В «Условиях заказа» выбери «Рубли · первый платёж не прошёл». После ошибки закрой оплату, нажми «попробовать ещё раз» и подтверди тот же заказ</p>
+    <div class="frames"><article class="frame" id="frame-pay-rub-error" data-frame="pay-rub-error">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Ошибка в CloudPayments»">
+      <img src="./frames/ios-pay-rub-error.webp" alt="Ошибка в CloudPayments · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Ошибка в CloudPayments</h3>
+      <p>Закрой платёжный экран, чтобы вернуться в Blink</p>
+
+      <span class="frame-route">#/order/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-retry-rub" data-frame="retry-rub">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Повтор оплаты в Blink»">
+      <img src="./frames/ios-retry-rub.webp" alt="Повтор оплаты в Blink · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Повтор оплаты в Blink</h3>
+      <p>Открывает CloudPayments для того же заказа. После успеха см. «Заказ отправлен»</p>
+
+      <span class="frame-route">#/payment-failed/:id</span>
+    </div>
+  </article></div>
+  </details>
+  <a class="scenario-jump" href="#receive">К получению подарка <span aria-hidden="true">↓</span></a>
+</section>
+<section class="scenario" id="coins" aria-labelledby="title-coins">
+  <div class="scenario-heading">
+    <h2 id="title-coins">Оплата блинкоинами</h2>
+    <p class="scenario-lead">При достаточном балансе «оплатить» сразу отправляет подарок. При недостаточном откроется каталог паков</p>
+
+    <p>Для проверки пополнения выбери «Блинкоины · мало на балансе», Мишу Севера и 6 месяцев. Начальный баланс — 10, нужно 110. Пак на 10 пополняет баланс до 20 и оставляет заказ в каталоге. После покупки ещё 100 подарок отправится автоматически</p>
+  </div>
+  <div class="frames"><article class="frame" id="frame-plan-coins" data-frame="plan-coins">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Срок в блинкоинах»">
+      <img src="./frames/ios-plan-coins.webp" alt="Срок в блинкоинах · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Срок в блинкоинах</h3>
+      <p>Демо «Блинкоины». На кадре выбран анонимный подарок с посланием</p>
+
+      <span class="frame-route">#/plan</span>
+    </div>
+  </article>
+<article class="frame" id="frame-order-coins" data-frame="order-coins">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Отправлено сразу»">
+      <img src="./frames/ios-order-coins.webp" alt="Отправлено сразу · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Отправлено сразу</h3>
+      <p>При достаточном балансе CloudPayments не появляется</p>
+
+      <span class="frame-route">#/order/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-topup" data-frame="topup">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Каталог паков»">
+      <img src="./frames/ios-topup.webp" alt="Каталог паков · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Каталог паков</h3>
+      <p>«Оплатить» открывает каталог, когда баланса не хватает</p>
+
+      <span class="frame-route">#/order/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-topup-info" data-frame="topup-info">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Подсказка о блинкоинах»">
+      <img src="./frames/ios-topup-info.webp" alt="Подсказка о блинкоинах · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Подсказка о блинкоинах</h3>
+      <p>Открывается кнопкой «для чего эти монетки?»</p>
+
+      <span class="frame-route">#/order/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-topup-bottom" data-frame="topup-bottom">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Последние паки»">
+      <img src="./frames/ios-topup-bottom.webp" alt="Последние паки · iOS" width="361" height="640" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Последние паки</h3>
+      <p>Прокрутка в компактном пресете 360 × 640 показывает паки с бонусом</p>
+
+      <span class="frame-route">#/order/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-pay-pack" data-frame="pay-pack">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Оплата пака»">
+      <img src="./frames/ios-pay-pack.webp" alt="Оплата пака · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Оплата пака</h3>
+      <p>CloudPayments показывает сумму пополнения</p>
+
+      <span class="frame-route">#/pack-payment/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-topup-insufficient" data-frame="topup-insufficient">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Пака не хватило»">
+      <img src="./frames/ios-topup-insufficient.webp" alt="Пака не хватило · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Пака не хватило</h3>
+      <p>Коины начислены. Каталог остаётся открыт, заказ ждёт оплаты</p>
+
+      <span class="frame-route">#/order/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-order-after-topup" data-frame="order-after-topup">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Отправлено после пополнения»">
+      <img src="./frames/ios-order-after-topup.webp" alt="Отправлено после пополнения · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Отправлено после пополнения</h3>
+      <p>После пополнения до нужной суммы коины списываются и появляется заказ</p>
+
+      <span class="frame-route">#/order/:id</span>
+    </div>
+  </article></div>
+  <details class="extra">
+    <summary>Ошибка пополнения и покупка коинов без подарка</summary>
+    <p>Демо «Блинкоины · первое пополнение не прошло» даёт ошибку в CloudPayments. После закрытия можно повторить покупку того же пака. Самостоятельный каталог доступен отдельным маршрутом</p>
+    <div class="frames"><article class="frame" id="frame-pay-pack-error" data-frame="pay-pack-error">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Ошибка пополнения»">
+      <img src="./frames/ios-pay-pack-error.webp" alt="Ошибка пополнения · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Ошибка пополнения</h3>
+      <p>Пак ещё не начислен</p>
+
+      <span class="frame-route">#/pack-payment/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-retry-pack" data-frame="retry-pack">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Повтор пополнения»">
+      <img src="./frames/ios-retry-pack.webp" alt="Повтор пополнения · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Повтор пополнения</h3>
+      <p>Откроется оплата того же пака. Пополнение и списание за подарок происходят по одному разу</p>
+
+      <span class="frame-route">#/payment-failed/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-topup-standalone-done" data-frame="topup-standalone-done">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Баланс пополнен»">
+      <img src="./frames/ios-topup-standalone-done.webp" alt="Баланс пополнен · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Баланс пополнен</h3>
+      <p>Открой каталог по ссылке, выбери пак и подтверди покупку. «Готово» вернёт в каталог</p>
+      <a class="frame-link" data-route="coins" data-theme="vip" href="https://febirrisameean.github.io/blink-vip-gift-ny/?platform=ios&amp;theme=vip#/coins" target="_top" rel="noreferrer">Открыть самостоятельный каталог <span aria-hidden="true">↗</span></a>
+      <span class="frame-route">#/pack-payment/:id</span>
+    </div>
+  </article></div>
+  </details>
+  <a class="scenario-jump" href="#receive">К получению подарка <span aria-hidden="true">↓</span></a>
+</section>
+<section class="scenario" id="receive" aria-labelledby="title-receive">
+  <div class="scenario-heading">
+    <h2 id="title-receive">Получение и активация</h2>
+    <p class="scenario-lead">После отправки вернись на карту, открой «чаты» → «блинк» → «открыть подарок». Быстрый вход после оплаты — «Сценарии демо» → «Чат получателя»</p>
+
+    <p>Тим Вьюгин получает новый VIP. У Миши Севера подарок сдвигает действующее списание. У Леры Мирной он продлевает VIP с выключенным автопродлением. После активации «открыть подарок» показывает результат повторно</p>
+  </div>
+  <div class="frames"><article class="frame" id="frame-map-unread" data-frame="map-unread">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Непрочитанное на карте»">
+      <img src="./frames/ios-map-unread.webp" alt="Непрочитанное на карте · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Непрочитанное на карте</h3>
+      <p>После «готово» у вкладки чатов появляется счётчик</p>
+
+      <span class="frame-route">#/map</span>
+    </div>
+  </article>
+<article class="frame" id="frame-chats-unread" data-frame="chats-unread">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Непрочитанное в списке чатов»">
+      <img src="./frames/ios-chats-unread.webp" alt="Непрочитанное в списке чатов · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Непрочитанное в списке чатов</h3>
+      <p>Открой сервисный диалог «блинк»</p>
+
+      <span class="frame-route">#/chats</span>
+    </div>
+  </article>
+<article class="frame" id="frame-chat-gift" data-frame="chat-gift">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Сообщение о подарке»">
+      <img src="./frames/ios-chat-gift.webp" alt="Сообщение о подарке · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Сообщение о подарке</h3>
+      <p>Для этого вида выбери «Подарок в чате» → «С аватаром и посланием»</p>
+
+      <span class="frame-route">#/chat/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-gift-box" data-frame="gift-box">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Первое открытие получателем»">
+      <img src="./frames/ios-gift-box.webp" alt="Первое открытие получателем · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Первое открытие получателем</h3>
+      <p>Сначала коробка, затем кнопка активации</p>
+
+      <span class="frame-route">#/gift/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-gift-new" data-frame="gift-new">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Новый VIP ждёт активации»">
+      <img src="./frames/ios-gift-new.webp" alt="Новый VIP ждёт активации · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Новый VIP ждёт активации</h3>
+      <p>Для Тима Вьюгина. Подписка начнётся после нажатия «активировать»</p>
+
+      <span class="frame-route">#/gift/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-gift-activating" data-frame="gift-activating">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Активация в процессе»">
+      <img src="./frames/ios-gift-activating.webp" alt="Активация в процессе · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Активация в процессе</h3>
+      <p>Кнопка недоступна до подтверждения</p>
+
+      <span class="frame-route">#/gift/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-gift-active" data-frame="gift-active">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Новый VIP активирован»">
+      <img src="./frames/ios-gift-active.webp" alt="Новый VIP активирован · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Новый VIP активирован</h3>
+      <p>Показана дата окончания. Автопродление выключено</p>
+
+      <span class="frame-route">#/gift/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-order-active" data-frame="order-active">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Статус у дарителя»">
+      <img src="./frames/ios-order-active.webp" alt="Статус у дарителя · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Статус у дарителя</h3>
+      <p>После активации в «Заказе дарителя» появится новый статус</p>
+
+      <span class="frame-route">#/order/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-gift-missing" data-frame="gift-missing">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Подарок недоступен»">
+      <img src="./frames/ios-gift-missing.webp" alt="Подарок недоступен · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Подарок недоступен</h3>
+      <p>Так выглядит недействительная ссылка или ссылка на заказ, которого нет в этом браузере</p>
+      <a class="frame-link" data-route="gift/missing" data-theme="vip" href="https://febirrisameean.github.io/blink-vip-gift-ny/?platform=ios&amp;theme=vip#/gift/missing" target="_top" rel="noreferrer">Открыть в прототипе <span aria-hidden="true">↗</span></a>
+      <span class="frame-route">#/gift/missing</span>
+    </div>
+  </article></div>
+  <details class="extra">
+    <summary>Продление, анонимность и длинное послание</summary>
+    <p>Для продления выбери «Рубли · новый VIP». Подари Мише 3 месяца или Лере 6 месяцев и пройди получение. Для компактного сообщения выбери «Подарок в чате» → «Без аватара и послания»</p>
+    <div class="frames"><article class="frame" id="frame-gift-renewal" data-frame="gift-renewal">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Продление с автосписанием»">
+      <img src="./frames/ios-gift-renewal.webp" alt="Продление с автосписанием · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Продление с автосписанием</h3>
+      <p>У Миши ближайшее списание сдвинется на 90 дней</p>
+
+      <span class="frame-route">#/gift/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-gift-renewed" data-frame="gift-renewed">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Новая дата списания»">
+      <img src="./frames/ios-gift-renewed.webp" alt="Новая дата списания · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Новая дата списания</h3>
+      <p>12 апреля 2027 года. Период и цена сохранены — 199 ₽ за 30 дней</p>
+
+      <span class="frame-route">#/gift/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-gift-extension" data-frame="gift-extension">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Продление без автосписания»">
+      <img src="./frames/ios-gift-extension.webp" alt="Продление без автосписания · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Продление без автосписания</h3>
+      <p>У Леры к действующему VIP добавятся 180 дней</p>
+
+      <span class="frame-route">#/gift/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-gift-extended" data-frame="gift-extended">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «VIP продлён»">
+      <img src="./frames/ios-gift-extended.webp" alt="VIP продлён · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>VIP продлён</h3>
+      <p>Дата окончания изменилась. Автопродление выключено</p>
+
+      <span class="frame-route">#/gift/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-chat-anonymous" data-frame="chat-anonymous">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Анонимный подарок»">
+      <img src="./frames/ios-chat-anonymous.webp" alt="Анонимный подарок · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Анонимный подарок</h3>
+      <p>Скрыты имя и аватар. Послание остаётся</p>
+
+      <span class="frame-route">#/chat/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-chat-compact" data-frame="chat-compact">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Компактное сообщение»">
+      <img src="./frames/ios-chat-compact.webp" alt="Компактное сообщение · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Компактное сообщение</h3>
+      <p>В текущем прототипе по умолчанию скрыты отправитель и послание. Этот вид можно выбрать в настройке «Подарок в чате»</p>
+
+      <span class="frame-route">#/chat/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-gift-letter" data-frame="gift-letter">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Послание раскрыто»">
+      <img src="./frames/ios-gift-letter.webp" alt="Послание раскрыто · iOS" width="361" height="640" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Послание раскрыто</h3>
+      <p>Кадр 360 × 640. В короткой оболочке текст можно раскрыть и свернуть</p>
+
+      <span class="frame-route">#/gift/:id</span>
+    </div>
+  </article></div>
+  </details>
+
+</section>
+<section class="scenario" id="after" aria-labelledby="title-after">
+  <div class="scenario-heading">
+    <h2 id="title-after">Возврат и конец продаж</h2>
+    <p class="scenario-lead">После оплаты открой «Чат получателя» в «Сценариях демо». Открой ссылку «открыть подарок» во второй вкладке того же браузера и оставь подарок без активации</p>
+    <p>В первой вкладке вернись в «Заказ дарителя» и нажми «Возврат через поддержку» → «Подтвердить возврат». Первая вкладка перейдёт в чат, а во второй сразу появится экран «подарок недоступен». После возврата кнопка открытия пропадёт из чата</p>
+    <p>Чтобы проверить закрытие продаж, дойди до неоплаченного заказа в рублях или до пополнения для подарка. В демо нажми «Завершить продажи». На карте исчезнет вход, неоплаченный заказ перестанет приниматься. У ранее оплаченного подарка активация сохранится</p>
+  </div>
+  <div class="frames"><article class="frame" id="frame-gift-refunding" data-frame="gift-refunding">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Старая ссылка во время возврата»">
+      <img src="./frames/ios-gift-refunding.webp" alt="Старая ссылка во время возврата · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Старая ссылка во время возврата</h3>
+      <p>Вторая вкладка с подарком, открытым до подтверждения в первой. Пока возврат выполняется, активация уже недоступна</p>
+
+      <span class="frame-route">#/gift/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-order-refunding" data-frame="order-refunding">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Возврат у дарителя»">
+      <img src="./frames/ios-order-refunding.webp" alt="Возврат у дарителя · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Возврат у дарителя</h3>
+      <p>В заказе указано, что подарок недоступен для активации</p>
+
+      <span class="frame-route">#/order/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-chat-refunded" data-frame="chat-refunded">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Возврат в чате»">
+      <img src="./frames/ios-chat-refunded.webp" alt="Возврат в чате · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Возврат в чате</h3>
+      <p>Исходное сообщение обновилось, кнопка исчезла</p>
+
+      <span class="frame-route">#/chat/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-gift-refunded" data-frame="gift-refunded">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Старая ссылка после возврата»">
+      <img src="./frames/ios-gift-refunded.webp" alt="Старая ссылка после возврата · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Старая ссылка после возврата</h3>
+      <p>После возврата экран так и остаётся недоступным</p>
+
+      <span class="frame-route">#/gift/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-order-refunded" data-frame="order-refunded">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Возврат завершён»">
+      <img src="./frames/ios-order-refunded.webp" alt="Возврат завершён · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Возврат завершён</h3>
+      <p>У дарителя виден статус «оплата возвращена»</p>
+
+      <span class="frame-route">#/order/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-closed-checkout" data-frame="closed-checkout">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Неоплаченный заказ закрыт»">
+      <img src="./frames/ios-closed-checkout.webp" alt="Неоплаченный заказ закрыт · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Неоплаченный заказ закрыт</h3>
+      <p>После завершения продаж подтверждение оплаты недоступно</p>
+
+      <span class="frame-route">#/order/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-map-closed" data-frame="map-closed">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Карта после завершения продаж»">
+      <img src="./frames/ios-map-closed.webp" alt="Карта после завершения продаж · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Карта после завершения продаж</h3>
+      <p>Кристалл дарения исчез с карты</p>
+
+      <span class="frame-route">#/map</span>
+    </div>
+  </article>
+<article class="frame" id="frame-landing-closed" data-frame="landing-closed">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Ранее открытый лендинг»">
+      <img src="./frames/ios-landing-closed.webp" alt="Ранее открытый лендинг · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Ранее открытый лендинг</h3>
+      <p>Лендинг сообщает, что оплаченные подарки ещё можно активировать</p>
+
+      <span class="frame-route">#/landing</span>
+    </div>
+  </article></div>
+
+
+</section>
+<section class="scenario" id="variants" aria-labelledby="title-variants">
+  <div class="scenario-heading">
+    <h2 id="title-variants">Оформление и коробки</h2>
+    <p class="scenario-lead">В «Сценариях демо» доступны оформление «Новый год», три коробки и три текста плашки. На предыдущих кадрах — основное оформление Blink VIP и ледяная коробка</p>
+
+    <p>«Вариант коробки» и «Текст плашки» открывают лендинг. Настройки оформления также меняют выбор друга, срок, результат отправки и получение</p>
+  </div>
+  <div class="frames"><article class="frame" id="frame-landing-ny" data-frame="landing-ny">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Новогодний лендинг»">
+      <img src="./frames/ios-landing-ny.webp" alt="Новогодний лендинг · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Новогодний лендинг</h3>
+      <p>Та же последовательность дарения в другом оформлении</p>
+      <a class="frame-link" data-route="landing" data-theme="ny" href="https://febirrisameean.github.io/blink-vip-gift-ny/?platform=ios&amp;theme=ny#/landing" target="_top" rel="noreferrer">Открыть в прототипе <span aria-hidden="true">↗</span></a>
+      <span class="frame-route">#/landing</span>
+    </div>
+  </article>
+<article class="frame" id="frame-box-fuchsia" data-frame="box-fuchsia">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Фуксия и золото»">
+      <img src="./frames/ios-box-fuchsia.webp" alt="Фуксия и золото · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Фуксия и золото</h3>
+      <p>Выбери этот вариант коробки в демо</p>
+
+      <span class="frame-route">#/landing</span>
+    </div>
+  </article>
+<article class="frame" id="frame-box-lime" data-frame="box-lime">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Лайм и изумруд»">
+      <img src="./frames/ios-box-lime.webp" alt="Лайм и изумруд · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Лайм и изумруд</h3>
+      <p>Выбери этот вариант коробки в демо</p>
+
+      <span class="frame-route">#/landing</span>
+    </div>
+  </article>
+<article class="frame" id="frame-note-repeat" data-frame="note-repeat">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Плашка о повторном дарении»">
+      <img src="./frames/ios-note-repeat.webp" alt="Плашка о повторном дарении · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Плашка о повторном дарении</h3>
+      <p>В «Тексте плашки» выбери «можно подарить несколько раз»</p>
+
+      <span class="frame-route">#/landing</span>
+    </div>
+  </article>
+<article class="frame" id="frame-note-extend" data-frame="note-extend">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Плашка для друзей с VIP»">
+      <img src="./frames/ios-note-extend.webp" alt="Плашка для друзей с VIP · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Плашка для друзей с VIP</h3>
+      <p>В «Тексте плашки» выбери «можно подарить другу с Blink VIP»</p>
+
+      <span class="frame-route">#/landing</span>
+    </div>
+  </article>
+<article class="frame" id="frame-friends-ny" data-frame="friends-ny">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Новогодний список друзей»">
+      <img src="./frames/ios-friends-ny.webp" alt="Новогодний список друзей · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Новогодний список друзей</h3>
+      <p>После лендинга нажми «выбрать друга»</p>
+
+      <span class="frame-route">#/friends</span>
+    </div>
+  </article>
+<article class="frame" id="frame-plan-ny" data-frame="plan-ny">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Новогодний выбор срока»">
+      <img src="./frames/ios-plan-ny.webp" alt="Новогодний выбор срока · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Новогодний выбор срока</h3>
+      <p>Нажми на друга в списке</p>
+
+      <span class="frame-route">#/plan</span>
+    </div>
+  </article>
+<article class="frame" id="frame-order-ny" data-frame="order-ny">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Новогодний результат отправки»">
+      <img src="./frames/ios-order-ny.webp" alt="Новогодний результат отправки · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Новогодний результат отправки</h3>
+      <p>Появляется после оплаты подарка</p>
+
+      <span class="frame-route">#/order/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-gift-ny" data-frame="gift-ny">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Новогодний экран получения»">
+      <img src="./frames/ios-gift-ny.webp" alt="Новогодний экран получения · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Новогодний экран получения</h3>
+      <p>Открой отправленный подарок в чате</p>
+
+      <span class="frame-route">#/gift/:id</span>
+    </div>
+  </article>
+<article class="frame" id="frame-gift-active-ny" data-frame="gift-active-ny">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Новогодний результат активации»">
+      <img src="./frames/ios-gift-active-ny.webp" alt="Новогодний результат активации · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Новогодний результат активации</h3>
+      <p>Активация завершена, видна дата окончания VIP</p>
+
+      <span class="frame-route">#/gift/:id</span>
+    </div>
+  </article></div>
+  <details class="extra">
+    <summary>Гексы и новогодняя ситуативка</summary>
+    <p>Экраны открываются по отдельным адресам. Иконки на карте не ведут на них</p>
+    <div class="frames"><article class="frame" id="frame-hex" data-frame="hex">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Гексы»">
+      <img src="./frames/ios-hex.webp" alt="Гексы · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Гексы</h3>
+      <p>Самостоятельный экран ячеек карты</p>
+      <a class="frame-link" data-route="hex" data-theme="vip" href="https://febirrisameean.github.io/blink-vip-gift-ny/?platform=ios&amp;theme=vip#/hex" target="_top" rel="noreferrer">Открыть в прототипе <span aria-hidden="true">↗</span></a>
+      <span class="frame-route">#/hex</span>
+    </div>
+  </article>
+<article class="frame" id="frame-event-intro" data-frame="event-intro">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Новогодняя ситуативка»">
+      <img src="./frames/ios-event-intro.webp" alt="Новогодняя ситуативка · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Новогодняя ситуативка</h3>
+      <p>Вступление. «Пропустить» открывает задания</p>
+      <a class="frame-link" data-route="event" data-theme="vip" href="https://febirrisameean.github.io/blink-vip-gift-ny/?platform=ios&amp;theme=vip#/event" target="_top" rel="noreferrer">Открыть в прототипе <span aria-hidden="true">↗</span></a>
+      <span class="frame-route">#/event</span>
+    </div>
+  </article>
+<article class="frame" id="frame-event-main" data-frame="event-main">
+    <button type="button" class="frame-image" aria-label="Увеличить кадр «Задания и календарь»">
+      <img src="./frames/ios-event-main.webp" alt="Задания и календарь · iOS" width="391" height="844" loading="lazy" decoding="async">
+    </button>
+    <div class="frame-caption">
+      <h3>Задания и календарь</h3>
+      <p>Экран ситуативки после вступления</p>
+      <a class="frame-link" data-route="event/main" data-theme="vip" href="https://febirrisameean.github.io/blink-vip-gift-ny/?platform=ios&amp;theme=vip#/event/main" target="_top" rel="noreferrer">Открыть в прототипе <span aria-hidden="true">↗</span></a>
+      <span class="frame-route">#/event/main</span>
+    </div>
+  </article></div>
+  </details>
+
+</section>
+  </main>
+  <footer class="shell page-footer">
+    <p>Кадры сняты с веб-прототипа 10 декабря 2026 г.. Оболочки iOS и Android сняты отдельно. Размер указан в карточке, если он отличается от 390 × 844</p>
+    <p><a href="https://github.com/FebiRrisaMeean/blink-vip-gift-ny/commit/a83bb23868a5bbd152ce0c95f05ebcaca313d374">Исходная ревизия <code>a83bb23868a5bbd152ce0c95f05ebcaca313d374</code></a> · <a href="./catalog.json">Маршруты и параметры кадров</a></p>
+  </footer>
+  <dialog id="zoom" aria-labelledby="zoom-title">
+    <div class="zoom-heading"><h2 id="zoom-title"></h2><button type="button" class="zoom-close" aria-label="Закрыть кадр">×</button></div>
+    <img alt="">
+    <p></p>
+  </dialog>
+</body>
+</html>

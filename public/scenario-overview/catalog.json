@@ -1,0 +1,2240 @@
+{
+  "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+  "capturedAt": "2026-12-10T18:26:28.851Z",
+  "viewport": "390 × 844, если размер не указан в кадре",
+  "sections": [
+    {
+      "id": "start",
+      "title": "Карта и чаты",
+      "frames": [
+        "map",
+        "box-closed",
+        "box-opening",
+        "landing",
+        "chats",
+        "chat-empty",
+        "benefit-nickname",
+        "benefit-font",
+        "benefit-stickers",
+        "benefit-seasonal"
+      ]
+    },
+    {
+      "id": "choose",
+      "title": "Друг, срок и условия",
+      "frames": [
+        "friends",
+        "friends-bottom",
+        "friends-search",
+        "plan-rub",
+        "rules",
+        "rules-bottom",
+        "friends-empty",
+        "friends-loading",
+        "friends-error",
+        "friends-no-results"
+      ]
+    },
+    {
+      "id": "rub",
+      "title": "Оплата рублями",
+      "frames": [
+        "pay-rub",
+        "pay-pending",
+        "order-sending",
+        "order-box",
+        "order-sent",
+        "pay-rub-error",
+        "retry-rub"
+      ]
+    },
+    {
+      "id": "coins",
+      "title": "Оплата блинкоинами",
+      "frames": [
+        "plan-coins",
+        "order-coins",
+        "topup",
+        "topup-info",
+        "topup-bottom",
+        "pay-pack",
+        "topup-insufficient",
+        "order-after-topup",
+        "pay-pack-error",
+        "retry-pack",
+        "topup-standalone-done"
+      ]
+    },
+    {
+      "id": "receive",
+      "title": "Получение и активация",
+      "frames": [
+        "map-unread",
+        "chats-unread",
+        "chat-gift",
+        "gift-box",
+        "gift-new",
+        "gift-activating",
+        "gift-active",
+        "order-active",
+        "gift-missing",
+        "gift-renewal",
+        "gift-renewed",
+        "gift-extension",
+        "gift-extended",
+        "chat-anonymous",
+        "chat-compact",
+        "gift-letter"
+      ]
+    },
+    {
+      "id": "after",
+      "title": "Возврат и конец продаж",
+      "frames": [
+        "gift-refunding",
+        "order-refunding",
+        "chat-refunded",
+        "gift-refunded",
+        "order-refunded",
+        "closed-checkout",
+        "map-closed",
+        "landing-closed"
+      ]
+    },
+    {
+      "id": "variants",
+      "title": "Оформление и коробки",
+      "frames": [
+        "landing-ny",
+        "box-fuchsia",
+        "box-lime",
+        "note-repeat",
+        "note-extend",
+        "friends-ny",
+        "plan-ny",
+        "order-ny",
+        "gift-ny",
+        "gift-active-ny",
+        "hex",
+        "event-intro",
+        "event-main"
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "id": "map",
+      "title": "Карта",
+      "caption": "Ледяной кристалл открывает лендинг дарения",
+      "route": "#/map",
+      "direct": "map",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 30,
+        "scroll": {},
+        "route": "#/map",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 29,
+        "scroll": {},
+        "route": "#/map",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "box-closed",
+      "title": "Коробка перед раскрытием",
+      "caption": "Первый кадр анимации после входа",
+      "route": "#/landing",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 5,
+        "scroll": {},
+        "animation": "crystal",
+        "theme": "vip",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "animation": "crystal",
+        "theme": "vip",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "box-opening",
+      "title": "Коробка раскрывается",
+      "caption": "Внутренние стенки и частицы видны после подъёма крышки",
+      "route": "#/landing",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 5,
+        "scroll": {},
+        "animation": "crystal",
+        "theme": "vip",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "animation": "crystal",
+        "theme": "vip",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "landing",
+      "title": "Лендинг дарения",
+      "caption": "Кнопка «выбрать друга», условия дарения и первая карточка преимуществ",
+      "route": "#/landing",
+      "direct": "landing",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 28,
+        "scroll": {},
+        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
+        "theme": "vip",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 28,
+        "scroll": {},
+        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
+        "theme": "vip",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "chats",
+      "title": "Чаты до подарка",
+      "caption": "В сервисном чате ещё нет подарочного сообщения",
+      "route": "#/chats",
+      "direct": "chats",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 21,
+        "scroll": {},
+        "title": "чаты",
+        "route": "#/chats",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 20,
+        "scroll": {},
+        "title": "чаты",
+        "route": "#/chats",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "chat-empty",
+      "title": "Сервисный чат до подарка",
+      "caption": "Открой «блинк» в списке чатов",
+      "route": "#/chat",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "блинк",
+        "route": "#/chat",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "блинк",
+        "route": "#/chat",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "benefit-nickname",
+      "title": "Выделяйся",
+      "caption": "Вторая карточка карусели",
+      "route": "#/landing",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 28,
+        "scroll": {},
+        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
+        "theme": "vip",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 28,
+        "scroll": {},
+        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
+        "theme": "vip",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "benefit-font",
+      "title": "Пиши со стилем",
+      "caption": "Третья карточка карусели",
+      "route": "#/landing",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 28,
+        "scroll": {},
+        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
+        "theme": "vip",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 28,
+        "scroll": {},
+        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
+        "theme": "vip",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "benefit-stickers",
+      "title": "Забирай лимитки",
+      "caption": "Четвёртая карточка карусели",
+      "route": "#/landing",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 28,
+        "scroll": {},
+        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
+        "theme": "vip",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 28,
+        "scroll": {},
+        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
+        "theme": "vip",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "benefit-seasonal",
+      "title": "Сезонная карта",
+      "caption": "Пятая карточка карусели",
+      "route": "#/landing",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 27,
+        "scroll": {},
+        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
+        "theme": "vip",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 27,
+        "scroll": {},
+        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
+        "theme": "vip",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "friends",
+      "title": "Список друзей",
+      "caption": "Сверху лучшие друзья. Поиск закреплён внизу",
+      "route": "#/friends",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 22,
+        "scroll": {},
+        "title": "кому подаришь?",
+        "theme": "vip",
+        "route": "#/friends",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 21,
+        "scroll": {},
+        "title": "кому подаришь?",
+        "theme": "vip",
+        "route": "#/friends",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "friends-bottom",
+      "title": "Низ списка друзей",
+      "caption": "Прокрути список до Руслана Искрова",
+      "route": "#/friends",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 22,
+        "scroll": {
+          "friends-list": [
+            0,
+            360
+          ]
+        },
+        "title": "кому подаришь?",
+        "theme": "vip",
+        "route": "#/friends",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 21,
+        "scroll": {
+          "friends-list": [
+            0,
+            327
+          ]
+        },
+        "title": "кому подаришь?",
+        "theme": "vip",
+        "route": "#/friends",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "friends-search",
+      "title": "Поиск по нику",
+      "caption": "Запрос @dasha.malina находит Дашу Малиновскую-Ветрову",
+      "route": "#/friends",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "кому подаришь?",
+        "theme": "vip",
+        "route": "#/friends",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "кому подаришь?",
+        "theme": "vip",
+        "route": "#/friends",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "plan-rub",
+      "title": "Срок и оформление подарка",
+      "caption": "Четыре срока, комментарий до 80 единиц UTF‑16 и переключатель «анонимно»",
+      "route": "#/plan",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "выбери Blink VIPвыбери Blink VIPвыбери Blink VIP",
+        "theme": "vip",
+        "route": "#/plan",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "выбери Blink VIPвыбери Blink VIPвыбери Blink VIP",
+        "theme": "vip",
+        "route": "#/plan",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "rules",
+      "title": "Условия дарения",
+      "caption": "Срок, получение подарка и продление подписки",
+      "route": "#/rules/landing",
+      "direct": "rules/landing",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "условия дарения",
+        "route": "#/rules/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "условия дарения",
+        "route": "#/rules/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "rules-bottom",
+      "title": "Условия при прокрутке",
+      "caption": "Внизу правила разовой оплаты и возврата",
+      "route": "#/rules/landing",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {
+          "screen-main": [
+            0,
+            68
+          ]
+        },
+        "title": "условия дарения",
+        "route": "#/rules/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {
+          "screen-main": [
+            0,
+            35
+          ]
+        },
+        "title": "условия дарения",
+        "route": "#/rules/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "friends-empty",
+      "title": "Нет друзей",
+      "caption": "В демо выбери «Нет друзей»",
+      "route": "#/friends",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "кому подаришь?",
+        "theme": "vip",
+        "route": "#/friends",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "кому подаришь?",
+        "theme": "vip",
+        "route": "#/friends",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "friends-loading",
+      "title": "Загрузка списка",
+      "caption": "В демо выбери «Загрузка»",
+      "route": "#/friends",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "кому подаришь?",
+        "theme": "vip",
+        "route": "#/friends",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 1,
+        "scroll": {},
+        "title": "кому подаришь?",
+        "theme": "vip",
+        "route": "#/friends",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "friends-error",
+      "title": "Ошибка списка",
+      "caption": "В демо выбери «Ошибка загрузки». «Повторить» возвращает список",
+      "route": "#/friends",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "кому подаришь?",
+        "theme": "vip",
+        "route": "#/friends",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 1,
+        "scroll": {},
+        "title": "кому подаришь?",
+        "theme": "vip",
+        "route": "#/friends",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "friends-no-results",
+      "title": "Поиск без результата",
+      "caption": "Введи имя, которого нет в списке. Крестик очищает поиск",
+      "route": "#/friends",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "кому подаришь?",
+        "theme": "vip",
+        "route": "#/friends",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "кому подаришь?",
+        "theme": "vip",
+        "route": "#/friends",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "pay-rub",
+      "title": "CloudPayments",
+      "caption": "Перед подтверждением показаны получатель, срок и сумма",
+      "route": "#/order/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "оплата подарка",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "оплата подарка",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "pay-pending",
+      "title": "Подтверждение оплаты",
+      "caption": "Пока платёж проверяется, повторное подтверждение недоступно",
+      "route": "#/order/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "оплата подарка",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "оплата подарка",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "order-sending",
+      "title": "Подарок отправляется",
+      "caption": "Платёж прошёл, сервис ещё доставляет подарок",
+      "route": "#/order/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "оплачено, отправляем",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "оплачено, отправляем",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "order-box",
+      "title": "Коробка при отправке",
+      "caption": "Раскрывается при первом показе отправленного заказа",
+      "route": "#/order/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 5,
+        "scroll": {},
+        "animation": "crystal",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "animation": "crystal",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "order-sent",
+      "title": "Заказ отправлен",
+      "caption": "Подарок уже в чате и ждёт активации",
+      "route": "#/order/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "подарок отправлен",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "подарок отправлен",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "pay-rub-error",
+      "title": "Ошибка в CloudPayments",
+      "caption": "Закрой платёжный экран, чтобы вернуться в Blink",
+      "route": "#/order/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "оплата подарка",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "оплата подарка",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "retry-rub",
+      "title": "Повтор оплаты в Blink",
+      "caption": "Открывает CloudPayments для того же заказа. После успеха см. «Заказ отправлен»",
+      "route": "#/payment-failed/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "оплата не прошла",
+        "theme": "vip",
+        "route": "#/payment-failed/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "оплата не прошла",
+        "theme": "vip",
+        "route": "#/payment-failed/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "plan-coins",
+      "title": "Срок в блинкоинах",
+      "caption": "Демо «Блинкоины». На кадре выбран анонимный подарок с посланием",
+      "route": "#/plan",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 9,
+        "scroll": {},
+        "title": "выбери Blink VIPвыбери Blink VIPвыбери Blink VIP",
+        "theme": "vip",
+        "route": "#/plan",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 8,
+        "scroll": {},
+        "title": "выбери Blink VIPвыбери Blink VIPвыбери Blink VIP",
+        "theme": "vip",
+        "route": "#/plan",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "order-coins",
+      "title": "Отправлено сразу",
+      "caption": "При достаточном балансе CloudPayments не появляется",
+      "route": "#/order/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "подарок отправлен",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "подарок отправлен",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "topup",
+      "title": "Каталог паков",
+      "caption": "«Оплатить» открывает каталог, когда баланса не хватает",
+      "route": "#/order/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 10,
+        "scroll": {},
+        "title": "купить блинкоины",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 9,
+        "scroll": {},
+        "title": "купить блинкоины",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "topup-info",
+      "title": "Подсказка о блинкоинах",
+      "caption": "Открывается кнопкой «для чего эти монетки?»",
+      "route": "#/order/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 10,
+        "scroll": {},
+        "title": "купить блинкоины",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 9,
+        "scroll": {},
+        "title": "купить блинкоины",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "topup-bottom",
+      "title": "Последние паки",
+      "caption": "Прокрутка в компактном пресете 360 × 640 показывает паки с бонусом",
+      "route": "#/order/:id",
+      "ios": {
+        "width": 360,
+        "height": 640,
+        "images": 10,
+        "scroll": {
+          "coin-packs": [
+            0,
+            202
+          ]
+        },
+        "title": "купить блинкоины",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 361,
+        "rasterHeight": 640
+      },
+      "android": {
+        "width": 360,
+        "height": 640,
+        "images": 9,
+        "scroll": {
+          "coin-packs": [
+            0,
+            164
+          ]
+        },
+        "title": "купить блинкоины",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 361,
+        "rasterHeight": 640
+      }
+    },
+    {
+      "id": "pay-pack",
+      "title": "Оплата пака",
+      "caption": "CloudPayments показывает сумму пополнения",
+      "route": "#/pack-payment/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "покупка блинкоинов",
+        "route": "#/pack-payment/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "покупка блинкоинов",
+        "route": "#/pack-payment/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "topup-insufficient",
+      "title": "Пака не хватило",
+      "caption": "Коины начислены. Каталог остаётся открыт, заказ ждёт оплаты",
+      "route": "#/order/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 10,
+        "scroll": {},
+        "title": "купить блинкоины",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 9,
+        "scroll": {},
+        "title": "купить блинкоины",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "order-after-topup",
+      "title": "Отправлено после пополнения",
+      "caption": "После пополнения до нужной суммы коины списываются и появляется заказ",
+      "route": "#/order/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "подарок отправлен",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "подарок отправлен",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "pay-pack-error",
+      "title": "Ошибка пополнения",
+      "caption": "Пак ещё не начислен",
+      "route": "#/pack-payment/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "покупка блинкоинов",
+        "route": "#/pack-payment/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "покупка блинкоинов",
+        "route": "#/pack-payment/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "retry-pack",
+      "title": "Повтор пополнения",
+      "caption": "Откроется оплата того же пака. Пополнение и списание за подарок происходят по одному разу",
+      "route": "#/payment-failed/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "оплата не прошла",
+        "theme": "vip",
+        "route": "#/payment-failed/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "оплата не прошла",
+        "theme": "vip",
+        "route": "#/payment-failed/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "topup-standalone-done",
+      "title": "Баланс пополнен",
+      "caption": "Открой каталог по ссылке, выбери пак и подтверди покупку. «Готово» вернёт в каталог",
+      "route": "#/pack-payment/:id",
+      "direct": "coins",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "баланс пополнен",
+        "theme": "vip",
+        "route": "#/pack-payment/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "баланс пополнен",
+        "theme": "vip",
+        "route": "#/pack-payment/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "map-unread",
+      "title": "Непрочитанное на карте",
+      "caption": "После «готово» у вкладки чатов появляется счётчик",
+      "route": "#/map",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 30,
+        "scroll": {},
+        "route": "#/map",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 29,
+        "scroll": {},
+        "route": "#/map",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "chats-unread",
+      "title": "Непрочитанное в списке чатов",
+      "caption": "Открой сервисный диалог «блинк»",
+      "route": "#/chats",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 21,
+        "scroll": {},
+        "title": "чаты",
+        "route": "#/chats",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 20,
+        "scroll": {},
+        "title": "чаты",
+        "route": "#/chats",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "chat-gift",
+      "title": "Сообщение о подарке",
+      "caption": "Для этого вида выбери «Подарок в чате» → «С аватаром и посланием»",
+      "route": "#/chat/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 5,
+        "scroll": {},
+        "title": "блинк",
+        "route": "#/chat/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "блинк",
+        "route": "#/chat/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "gift-box",
+      "title": "Первое открытие получателем",
+      "caption": "Сначала коробка, затем кнопка активации",
+      "route": "#/gift/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 5,
+        "scroll": {},
+        "animation": "crystal",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "animation": "crystal",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "gift-new",
+      "title": "Новый VIP ждёт активации",
+      "caption": "Для Тима Вьюгина. Подписка начнётся после нажатия «активировать»",
+      "route": "#/gift/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "тебе подарили Blink VIP",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "тебе подарили Blink VIP",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "gift-activating",
+      "title": "Активация в процессе",
+      "caption": "Кнопка недоступна до подтверждения",
+      "route": "#/gift/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "активируем Blink VIP",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "активируем Blink VIP",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "gift-active",
+      "title": "Новый VIP активирован",
+      "caption": "Показана дата окончания. Автопродление выключено",
+      "route": "#/gift/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "Blink VIP активирован",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "Blink VIP активирован",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "order-active",
+      "title": "Статус у дарителя",
+      "caption": "После активации в «Заказе дарителя» появится новый статус",
+      "route": "#/order/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "подарок активирован",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "подарок активирован",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "gift-missing",
+      "title": "Подарок недоступен",
+      "caption": "Так выглядит недействительная ссылка или ссылка на заказ, которого нет в этом браузере",
+      "route": "#/gift/missing",
+      "direct": "gift/missing",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "подарок недоступен",
+        "theme": "vip",
+        "route": "#/gift/missing",
+        "rasterWidth": 391,
+        "rasterHeight": 844,
+        "capturedAt": "2026-12-10T18:49:30.348Z"
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "подарок недоступен",
+        "theme": "vip",
+        "route": "#/gift/missing",
+        "rasterWidth": 391,
+        "rasterHeight": 844,
+        "capturedAt": "2026-12-10T18:49:31.492Z"
+      }
+    },
+    {
+      "id": "gift-renewal",
+      "title": "Продление с автосписанием",
+      "caption": "У Миши ближайшее списание сдвинется на 90 дней",
+      "route": "#/gift/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "тебе подарили Blink VIP",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "тебе подарили Blink VIP",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "gift-renewed",
+      "title": "Новая дата списания",
+      "caption": "12 апреля 2027 года. Период и цена сохранены — 199 ₽ за 30 дней",
+      "route": "#/gift/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "Blink VIP продлён",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "Blink VIP продлён",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "gift-extension",
+      "title": "Продление без автосписания",
+      "caption": "У Леры к действующему VIP добавятся 180 дней",
+      "route": "#/gift/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "тебе подарили Blink VIP",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "тебе подарили Blink VIP",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "gift-extended",
+      "title": "VIP продлён",
+      "caption": "Дата окончания изменилась. Автопродление выключено",
+      "route": "#/gift/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "Blink VIP продлён",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "Blink VIP продлён",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "chat-anonymous",
+      "title": "Анонимный подарок",
+      "caption": "Скрыты имя и аватар. Послание остаётся",
+      "route": "#/chat/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 6,
+        "scroll": {
+          "dialog-history": [
+            0,
+            92
+          ]
+        },
+        "title": "блинк",
+        "route": "#/chat/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 5,
+        "scroll": {
+          "dialog-history": [
+            0,
+            69
+          ]
+        },
+        "title": "блинк",
+        "route": "#/chat/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "chat-compact",
+      "title": "Компактное сообщение",
+      "caption": "В текущем прототипе по умолчанию скрыты отправитель и послание. Этот вид можно выбрать в настройке «Подарок в чате»",
+      "route": "#/chat/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "блинк",
+        "route": "#/chat/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "блинк",
+        "route": "#/chat/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "gift-letter",
+      "title": "Послание раскрыто",
+      "caption": "Кадр 360 × 640. В короткой оболочке текст можно раскрыть и свернуть",
+      "route": "#/gift/:id",
+      "ios": {
+        "width": 360,
+        "height": 640,
+        "images": 3,
+        "scroll": {},
+        "title": "тебе подарили Blink VIP",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 361,
+        "rasterHeight": 640
+      },
+      "android": {
+        "width": 360,
+        "height": 640,
+        "images": 3,
+        "scroll": {},
+        "title": "тебе подарили Blink VIP",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 361,
+        "rasterHeight": 640
+      }
+    },
+    {
+      "id": "gift-refunding",
+      "title": "Старая ссылка во время возврата",
+      "caption": "Вторая вкладка с подарком, открытым до подтверждения в первой. Пока возврат выполняется, активация уже недоступна",
+      "route": "#/gift/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "подарок недоступен",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "подарок недоступен",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "order-refunding",
+      "title": "Возврат у дарителя",
+      "caption": "В заказе указано, что подарок недоступен для активации",
+      "route": "#/order/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "возврат выполняется",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "возврат выполняется",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "chat-refunded",
+      "title": "Возврат в чате",
+      "caption": "Исходное сообщение обновилось, кнопка исчезла",
+      "route": "#/chat/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 6,
+        "scroll": {
+          "dialog-history": [
+            0,
+            76
+          ]
+        },
+        "title": "блинк",
+        "route": "#/chat/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 5,
+        "scroll": {
+          "dialog-history": [
+            0,
+            53
+          ]
+        },
+        "title": "блинк",
+        "route": "#/chat/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "gift-refunded",
+      "title": "Старая ссылка после возврата",
+      "caption": "После возврата экран так и остаётся недоступным",
+      "route": "#/gift/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "подарок недоступен",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "подарок недоступен",
+        "theme": "vip",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "order-refunded",
+      "title": "Возврат завершён",
+      "caption": "У дарителя виден статус «оплата возвращена»",
+      "route": "#/order/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "оплата возвращена",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "оплата возвращена",
+        "theme": "vip",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "closed-checkout",
+      "title": "Неоплаченный заказ закрыт",
+      "caption": "После завершения продаж подтверждение оплаты недоступно",
+      "route": "#/order/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "продажи завершены",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "продажи завершены",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "map-closed",
+      "title": "Карта после завершения продаж",
+      "caption": "Кристалл дарения исчез с карты",
+      "route": "#/map",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 28,
+        "scroll": {},
+        "route": "#/map",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 27,
+        "scroll": {},
+        "route": "#/map",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "landing-closed",
+      "title": "Ранее открытый лендинг",
+      "caption": "Лендинг сообщает, что оплаченные подарки ещё можно активировать",
+      "route": "#/landing",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 28,
+        "scroll": {},
+        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
+        "theme": "vip",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 28,
+        "scroll": {},
+        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
+        "theme": "vip",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "landing-ny",
+      "title": "Новогодний лендинг",
+      "caption": "Та же последовательность дарения в другом оформлении",
+      "route": "#/landing",
+      "direct": "landing",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 28,
+        "scroll": {},
+        "title": "подари Blink VIP",
+        "theme": "ny",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 28,
+        "scroll": {},
+        "title": "подари Blink VIP",
+        "theme": "ny",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "box-fuchsia",
+      "title": "Фуксия и золото",
+      "caption": "Выбери этот вариант коробки в демо",
+      "route": "#/landing",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "animation": "fuchsia",
+        "theme": "ny",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "animation": "fuchsia",
+        "theme": "ny",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "box-lime",
+      "title": "Лайм и изумруд",
+      "caption": "Выбери этот вариант коробки в демо",
+      "route": "#/landing",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "animation": "lime",
+        "theme": "ny",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "animation": "lime",
+        "theme": "ny",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "note-repeat",
+      "title": "Плашка о повторном дарении",
+      "caption": "В «Тексте плашки» выбери «можно подарить несколько раз»",
+      "route": "#/landing",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 28,
+        "scroll": {},
+        "title": "подари Blink VIP",
+        "theme": "ny",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 28,
+        "scroll": {},
+        "title": "подари Blink VIP",
+        "theme": "ny",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "note-extend",
+      "title": "Плашка для друзей с VIP",
+      "caption": "В «Тексте плашки» выбери «можно подарить другу с Blink VIP»",
+      "route": "#/landing",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 28,
+        "scroll": {},
+        "title": "подари Blink VIP",
+        "theme": "ny",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 28,
+        "scroll": {},
+        "title": "подари Blink VIP",
+        "theme": "ny",
+        "route": "#/landing",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "friends-ny",
+      "title": "Новогодний список друзей",
+      "caption": "После лендинга нажми «выбрать друга»",
+      "route": "#/friends",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 22,
+        "scroll": {},
+        "title": "кому подаришь?",
+        "theme": "ny",
+        "route": "#/friends",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 21,
+        "scroll": {},
+        "title": "кому подаришь?",
+        "theme": "ny",
+        "route": "#/friends",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "plan-ny",
+      "title": "Новогодний выбор срока",
+      "caption": "Нажми на друга в списке",
+      "route": "#/plan",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 3,
+        "scroll": {},
+        "title": "выбери Blink VIP",
+        "theme": "ny",
+        "route": "#/plan",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 2,
+        "scroll": {},
+        "title": "выбери Blink VIP",
+        "theme": "ny",
+        "route": "#/plan",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "order-ny",
+      "title": "Новогодний результат отправки",
+      "caption": "Появляется после оплаты подарка",
+      "route": "#/order/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "подарок отправлен",
+        "theme": "ny",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "подарок отправлен",
+        "theme": "ny",
+        "route": "#/order/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "gift-ny",
+      "title": "Новогодний экран получения",
+      "caption": "Открой отправленный подарок в чате",
+      "route": "#/gift/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "тебе подарили Blink VIP",
+        "theme": "ny",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "тебе подарили Blink VIP",
+        "theme": "ny",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "gift-active-ny",
+      "title": "Новогодний результат активации",
+      "caption": "Активация завершена, видна дата окончания VIP",
+      "route": "#/gift/:id",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "Blink VIP активирован",
+        "theme": "ny",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 4,
+        "scroll": {},
+        "title": "Blink VIP активирован",
+        "theme": "ny",
+        "route": "#/gift/:id",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "hex",
+      "title": "Гексы",
+      "caption": "Самостоятельный экран ячеек карты",
+      "route": "#/hex",
+      "direct": "hex",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 73,
+        "scroll": {},
+        "title": "выбери гексы",
+        "route": "#/hex",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 72,
+        "scroll": {},
+        "title": "выбери гексы",
+        "route": "#/hex",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "event-intro",
+      "title": "Новогодняя ситуативка",
+      "caption": "Вступление. «Пропустить» открывает задания",
+      "route": "#/event",
+      "direct": "event",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 1,
+        "scroll": {},
+        "title": "каждый день —новый факт о тебев 2026-м",
+        "route": "#/event",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 0,
+        "scroll": {},
+        "title": "каждый день —новый факт о тебев 2026-м",
+        "route": "#/event",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    },
+    {
+      "id": "event-main",
+      "title": "Задания и календарь",
+      "caption": "Экран ситуативки после вступления",
+      "route": "#/event/main",
+      "direct": "event/main",
+      "ios": {
+        "width": 390,
+        "height": 844,
+        "images": 12,
+        "scroll": {},
+        "title": "задания",
+        "route": "#/event/main",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      },
+      "android": {
+        "width": 390,
+        "height": 844,
+        "images": 11,
+        "scroll": {},
+        "title": "задания",
+        "route": "#/event/main",
+        "rasterWidth": 391,
+        "rasterHeight": 844
+      }
+    }
+  ]
+}
