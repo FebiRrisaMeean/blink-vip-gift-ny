@@ -346,6 +346,41 @@
 .gift-plan .plan-month {font-size:14px;font-weight:600;display:flex;align-items:center;gap:3px;white-space:nowrap;color:var(--gift-secondary)}
 .coin-price {display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
 .coin-price img {width:16px;height:16px}
+.coin-balance {
+  display:inline-flex;width:max-content;min-height:40px;align-items:center;gap:8px;
+  padding:4px 8px;border-radius:16px;background:#ffffff1a;color:var(--gift-text);
+  font:600 18px/24px Montserrat,Inter,sans-serif;font-variant-numeric:tabular-nums;
+}
+button.coin-balance {min-height:44px;padding-right:4px}
+.coin-balance img {width:28px;height:28px}
+.coin-balance > span {
+  display:grid;place-items:center;width:32px;height:32px;margin-left:2px;border-radius:12px;
+  background:#fff;color:#161616;font-size:24px;font-weight:700;
+}
+.plan-balance {position:relative;flex:none;padding:0 23px 8px}
+.gift-webview .screen-header.coin-shop {
+  height:calc(var(--webview-control-size) + 2 * var(--webview-control-top-gap));padding:0 56px;
+}
+.screen-header.coin-shop h1 {font-size:clamp(22px,6.5cqw,25px)}
+.screen-header.coin-shop .back {top:50%;translate:0 -50%}
+.screen-main.coin-shop {padding-bottom:12px}
+.coin-shop-hint {margin-top:10px;color:var(--gift-secondary);font-size:14px;line-height:1.4}
+.coin-packs {display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.coin-pack {
+  display:grid;width:100%;min-height:72px;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;
+  padding:10px 14px;border-radius:22px;background:#17171a;color:#fff;text-align:left;
+}
+.coin-pack img {width:48px;height:48px}
+.coin-pack b {font:650 20px/1.15 Montserrat,Inter,sans-serif}
+.coin-pack small {display:block;margin-top:3px;color:#c5c5ca;font-size:12px}
+.coin-pack strong {
+  padding:9px 12px;border-radius:12px;background:#fff;color:#161616;font-size:14px;white-space:nowrap;
+}
+.coin-shop-confirm {
+  display:grid;gap:6px;margin-top:16px;padding:18px;border-radius:18px;background:var(--gift-surface);
+}
+.coin-shop-confirm h2 {margin:0;font-size:22px}
+.coin-shop-confirm p {color:var(--gift-secondary);font-size:14px}
 .gift-plan .plan-discount {
   position:absolute;top:-8px;right:11px;rotate:4deg;background:#b4fb69;color:#151b0f;
   padding:4px 6px;border-radius:5px;font-weight:850;font-size:13px;line-height:1;
@@ -404,6 +439,7 @@
 }
 @container (max-width:375px) {
   .gift-webview .screen-main,.gift-webview .screen-footer {padding-inline:17px}
+  .plan-balance {padding-inline:17px}
   .gift-webview .screen-header.gift-plan {padding-left:17px}
 }
 @media(prefers-reduced-motion:reduce) {

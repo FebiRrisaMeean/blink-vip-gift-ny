@@ -4,7 +4,7 @@ import Annotations, {AnnotationMode} from './Annotations.jsx';
 import {Avatar, ChatList, DynamicIsland, FriendPicker, GiftMessage, GiftSender, ScrollArea, SystemChat, VipBackgroundEffects, VipStar, WebView, giftStyles} from './Native.jsx';
 import {GiftBenefits, GiftReveal, GiftVipTitle, giftNotes} from './GiftLanding.jsx';
 import {Hexes, NewYear} from './MapDestinations.jsx';
-import {apply, currentVip, dateText, delivered, findFriend, findPlan, friends, GIFT_MESSAGE_LIMIT, initialState, plans, price, scenarios} from './model.mjs';
+import {apply, coinPacks, currentVip, dateText, delivered, findFriend, findPlan, friends, GIFT_MESSAGE_LIMIT, initialState, plans, price, scenarios} from './model.mjs';
 
 const storageKey = 'blink-vip-gift-ny-v1';
 const params = new URLSearchParams(location.search);
@@ -37,12 +37,13 @@ function Button({children, onClick, kind = '', disabled = false, reviewLabel}) {
     disabled={disabled && !reviewDisabled} aria-disabled={reviewDisabled || undefined} data-review-label={reviewLabel}>{children}</button>;
 }
 
-function Panel({children, title, subtitle, back, action, variant = '', headerTitle}) {
+function Panel({children, title, subtitle, back, action, variant = '', headerTitle, headerContent}) {
   return <>
     <header className={'screen-header ' + variant}>
       {back && <button type="button" onClick={back} className="back" aria-label="Назад">‹</button>}
       {headerTitle ?? <img className="header-brand" src="./assets/f548a.svg" alt="Blink" />}
     </header>
+    {headerContent}
     <ScrollArea className={'screen-main ' + variant}>
       {title && <div className="screen-heading">
         <h1>{title}</h1>
@@ -96,19 +97,69 @@ function Coin({amount}) {
   </span>;
 }
 
-function PlanPicker({friend, vip, draft, method, select, details, checkout, closed, theme}) {
+function CoinBalance({balance, onTopUp}) {
+  const label = 'Баланс ' + productPrice(balance, 'coins');
+  const value = <><img src="./assets/market-coin.png" width="28" height="28" alt="" />{monthPrice.format(balance)}</>;
+  return onTopUp ? <button type="button" className="coin-balance" aria-label={label + '. Пополнить баланс'}
+    data-review-label="Баланс Блинкоинов" onClick={onTopUp}>
+    {value}<span aria-hidden="true">+</span>
+  </button> : <div className="coin-balance" role="group" aria-label={label} data-review-label="Баланс Блинкоинов">{value}</div>;
+}
+
+function CoinTopUp({balance, missing, back, purchase}) {
+  const [selected, setSelected] = useState(null);
+  const purchasing = useRef(false);
+
+  async function confirm() {
+    if (purchasing.current) return;
+    purchasing.current = true;
+    try {
+      await purchase(selected.coins);
+    } finally {
+      purchasing.current = false;
+    }
+  }
+
+  return <Panel variant="coin-shop" headerTitle={<h1>блинкоины</h1>} back={selected ? () => setSelected(null) : back}
+    action={selected && <Button onClick={confirm} kind="price-button" reviewLabel="Подтвердить пополнение">
+      пополнить баланс <span>{price(selected.rubles, 'rub')}</span>
+    </Button>}>
+    <CoinBalance balance={balance} />
+    {selected ? <div className="coin-shop-confirm">
+      <h2>{productPrice(selected.coins, 'coins')}</h2>
+      <p>демо-пополнение</p>
+    </div> : <>
+      {missing > 0 && <p className="coin-shop-hint">для подарка нужно ещё {productPrice(missing, 'coins')}</p>}
+      <ul className="coin-packs" aria-label="Паки Блинкоинов">
+        {coinPacks.map(pack => <li key={pack.coins}>
+          <button type="button" className="coin-pack" onClick={() => setSelected(pack)}
+            aria-label={price(pack.coins, 'coins') + ' за ' + price(pack.rubles, 'rub')}>
+            <img src="./assets/market-coin.png" width="48" height="48" alt="" />
+            <span><b>{monthPrice.format(pack.coins)}</b>{pack.bonus && <small>{pack.bonus}% бонус</small>}</span>
+            <strong>{price(pack.rubles, 'rub')}</strong>
+          </button>
+        </li>)}
+      </ul>
+    </>}
+  </Panel>;
+}
+
+function PlanPicker({friend, vip, draft, method, balance, select, details, checkout, closed, theme}) {
   const selected = findPlan(draft.days);
   const anonymous = draft.anonymous ?? false;
   const message = draft.message ?? '';
   const title = 'выбери Blink VIP';
   return <Panel variant="gift-plan" headerTitle={theme === 'vip' ? <GiftVipTitle lines={[title]} /> : <h1>{title}</h1>}
+    headerContent={method === 'coins' && <div className="plan-balance">
+      <CoinBalance balance={balance} onTopUp={closed ? undefined : () => go('coins')} />
+    </div>}
     action={<>
       <div className="gift-footer-actions">
         <button type="button" className="gift-footer-back" aria-label="Назад" onClick={() => go('friends')}>
           <span className="webview-chevron" aria-hidden />
         </button>
-        <Button onClick={checkout} disabled={closed} kind="price-button" reviewLabel="К оплате">
-          к оплате {method === 'rub' ? <span>{price(selected.rub, 'rub')}</span> : <Coin amount={selected.coins} />}
+        <Button onClick={checkout} disabled={closed} kind="price-button" reviewLabel={method === 'coins' ? 'Оплатить' : 'К оплате'}>
+          {method === 'coins' ? <>оплатить <Coin amount={selected.coins} /></> : <>к оплате <span>{price(selected.rub, 'rub')}</span></>}
         </Button>
       </div>
       <a href="#/rules/plan" className="subtle-link">условия дарения</a>
@@ -156,28 +207,13 @@ function PlanPicker({friend, vip, draft, method, select, details, checkout, clos
   </Panel>;
 }
 
-function Checkout({order, balance, pay, closed, error}) {
-  const method = order.method;
-  const amount = productPrice(order.amount, method);
+function Checkout({order, pay, closed, error}) {
+  const amount = productPrice(order.amount, order.method);
   const friend = findFriend(order.friendId);
   if (closed) {
     return <Panel title="продажи завершены" subtitle="этот подарок уже нельзя оплатить" back={() => go('map')}
       action={<Button onClick={() => go('map')} reviewLabel="На карту">на карту</Button>}>
       <Summary friend={friend} days={order.days} />
-    </Panel>;
-  }
-  if (method === 'coins') {
-    return <Panel title="оплата блинкоинами" back={() => go('plan')}
-      action={<>
-        <Button onClick={pay} kind="price-button" reviewLabel="Оплатить">оплатить <span>{amount}</span></Button>
-        <a href={goLink('rules', order.id)} className="subtle-link" data-review-label="Условия дарения">условия дарения</a>
-      </>}>
-      <Summary friend={friend} days={order.days} />
-      <dl className="payment-details" data-review-label="Детали оплаты">
-        <div><dt>баланс</dt><dd>{productPrice(balance, 'coins')}</dd></div>
-        <div><dt>к списанию</dt><dd>{amount}</dd></div>
-      </dl>
-      {error && <p className="error" role="alert" data-review-label="Недостаточно Блинкоинов"><b>недостаточно блинкоинов</b><br />для оплаты не хватает ещё {productPrice(order.amount - balance, 'coins')}</p>}
     </Panel>;
   }
   return <Panel title="оплата подарка" back={() => go('plan')} variant="cloud"
@@ -356,7 +392,6 @@ function DemoControls({state, order, latestMessage, update, open, close, platfor
           if (!['chat', 'gift'].includes(readRoute().screen)) jump('chat', order.id);
         }}>Подтвердить возврат</button></div>}
       <button type="button" disabled={state.salesClosed} onClick={() => update({type: 'close-sales'})}>{state.salesClosed ? 'Продажи завершены' : 'Завершить продажи'}</button>
-      {order?.error === 'low' && state.balance < order.amount && <button type="button" onClick={() => update({type: 'top-up'})}>Пополнить тестовый баланс</button>}
       <button type="button" onClick={() => setConfirmReset(value => !value)}>Начать заново</button>
       {confirmReset && <div className="demo-confirm"><p>Очистить заказы и настройки в этом браузере?</p>
         <button type="button" onClick={async () => {
@@ -434,9 +469,12 @@ export default function App() {
     return () => timers.forEach(window.clearTimeout);
   }, [state.orders, update]);
 
-  const {screen, orderId} = route;
+  const {screen: routeScreen, orderId} = route;
   const active = state.orders[state.activeId];
   const order = Object.hasOwn(state.orders, orderId) ? state.orders[orderId] : null;
+  const coinCheckout = routeScreen === 'order' && order?.method === 'coins' && order.status === 'unpaid' && !state.salesClosed
+    ? order : null;
+  const screen = coinCheckout ? 'coins' : routeScreen;
   const friend = findFriend(state.draft.friendId);
   const method = scenarios[state.scenario].method;
   const messages = Object.values(state.orders).filter(delivered);
@@ -466,9 +504,22 @@ export default function App() {
     if (screen === 'chat' && dialogUnread) update({type: 'read-messages', friendId: dialogFriend});
   }, [screen, dialogFriend, dialogUnread, update]);
 
+  const backFromCoins = useCallback(async id => {
+    const source = id ? 'order' : 'coins';
+    const stillHere = () => readRoute().screen === source && (!id || readRoute().orderId === id);
+    if (!stillHere()) return;
+    if (id) await update({type: 'resume-coins', id});
+    if (stillHere()) go('plan');
+  }, [update]);
+
+  const fundedCoinOrder = coinCheckout && state.balance >= coinCheckout.amount ? coinCheckout.id : null;
+  useEffect(() => {
+    if (fundedCoinOrder) backFromCoins(fundedCoinOrder);
+  }, [fundedCoinOrder, backFromCoins]);
+
   async function checkout() {
-    const next = await update({type: 'create', id: crypto.randomUUID()});
-    if (next.activeId) go('order', next.activeId);
+    const next = await update({type: 'checkout', id: crypto.randomUUID()});
+    if (!next.salesClosed && next.activeId && readRoute().screen === 'plan') go('order', next.activeId);
   }
 
   const reveal = (visit, children, variant = giftStyle) =>
@@ -479,15 +530,14 @@ export default function App() {
       <Landing closed={state.salesClosed} giftNote={giftNote} theme={theme} onChoose={() => go('friends')} />
     </GiftReveal>
   </WebView>;
-  const checkoutError = order?.method === 'coins'
-    ? order.error === 'low' && order.amount > state.balance : order?.error;
   const reviewStates = {
     map: state.salesClosed ? 'Продажи завершены' : 'Продажи открыты',
     landing: [giftStyles[giftStyle], themes[theme], giftNotes[giftNote][0]].join(' · '),
     friends: themes[theme],
     plan: `Выбор срока · ${themes[theme]} · ${method === 'rub' ? 'рубли' : 'коины'}`,
+    coins: coinCheckout ? 'Пополнение для подарка' : 'Пополнение баланса',
     order: order?.status === 'unpaid'
-      ? state.salesClosed ? 'Продажи завершены' : checkoutError ? 'Ошибка оплаты' : 'Ожидает оплаты'
+      ? state.salesClosed ? 'Продажи завершены' : order.error ? 'Ошибка оплаты' : 'Ожидает оплаты'
       : statusCopy[order?.status]?.[0],
     chats: unread ? 'Есть непрочитанные сообщения' : 'Без непрочитанных сообщений',
     chat: dialog.length ? 'Подарок в диалоге' : 'Сервисный диалог',
@@ -512,17 +562,26 @@ export default function App() {
       content = friend ? giftWebView(<>
         {theme === 'vip' && <VipBackgroundEffects />}
         <PlanPicker friend={friend} vip={vipIds.includes(friend.id)} draft={state.draft}
-          method={method} closed={state.salesClosed} theme={theme}
+          method={method} balance={state.balance} closed={state.salesClosed} theme={theme}
           select={days => update({type: 'select-plan', days})} details={update} checkout={checkout} />
       </>) : landing();
       break;
+    case 'coins': {
+      const amount = coinCheckout?.amount ?? findPlan(state.draft.days).coins;
+      content = giftWebView(<CoinTopUp balance={state.balance} missing={Math.max(0, amount - state.balance)}
+        back={() => backFromCoins(coinCheckout?.id)} purchase={async coins => {
+          await update({type: 'top-up', coins});
+          await backFromCoins(coinCheckout?.id);
+        }} />);
+      break;
+    }
     case 'rules':
       content = webview(<Panel title="условия дарения" back={() => order ? go('order', order.id) : go(orderId === 'plan' ? 'plan' : 'landing')}><Rules /></Panel>);
       break;
     case 'order':
       if (!order) content = landing();
       else if (order.status === 'unpaid') content = webview(
-        <Checkout order={order} balance={state.balance} closed={state.salesClosed} error={checkoutError}
+        <Checkout order={order} closed={state.salesClosed} error={order.error}
           pay={() => update({type: 'pay', id: order.id})} />);
       else {
         const status = <DonorStatus order={order} />;

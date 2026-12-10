@@ -5,6 +5,16 @@ export const plans = [
   {days: 360, label: '12 месяцев', rub: 1499, coins: 200, discount: 35},
 ];
 
+export const coinPacks = [
+  {coins: 10, rubles: 100},
+  {coins: 30, rubles: 285},
+  {coins: 50, rubles: 450},
+  {coins: 100, rubles: 850},
+  {coins: 300, rubles: 2400},
+  {coins: 500, rubles: 3750, bonus: 25},
+  {coins: 1000, rubles: 7000, bonus: 30},
+];
+
 export const friends = [
   {id: 'sonya', name: 'Соня Лис', username: 'sonya.lis', initials: 'СЛ', tone: 'pink'},
   {id: 'misha', name: 'Миша Север', username: 'misha.sever', initials: 'МС', tone: 'lime'},
@@ -120,27 +130,47 @@ export function apply(state, event, now = Date.now()) {
         ? {...state, draft: {...state.draft, message: event.message}} : state;
     case 'close-sales':
       return {...state, salesClosed: true};
-    case 'top-up':
-      return {...state, balance: state.balance + 240};
+    case 'top-up': {
+      if (event.coins !== undefined && !coinPacks.some(pack => pack.coins === event.coins)) return state;
+      const balance = state.balance + (event.coins ?? 240);
+      return Number.isSafeInteger(balance) ? {...state, balance} : state;
+    }
+    case 'resume-coins': {
+      if (order?.method !== 'coins' || order.status !== 'unpaid' || state.salesClosed) return state;
+      const {friendId, days, anonymous, message} = state.draft;
+      if (state.activeId === order.id && settings.method === 'coins' && friendId === order.friendId && days === order.days
+          && (anonymous ?? false) === (order.anonymous ?? false) && (message ?? '').trim() === (order.message ?? '')) return state;
+      return {
+        ...state,
+        scenario: settings.method === 'coins' ? state.scenario : 'coins',
+        activeId: order.id,
+        draft: {friendId: order.friendId, days: order.days, anonymous: order.anonymous ?? false, message: order.message ?? ''},
+      };
+    }
+    case 'checkout':
     case 'create': {
-      if (state.salesClosed || !findFriend(state.draft.friendId) || !event.id || order) return state;
       const {friendId, days} = state.draft;
+      const plan = findPlan(days);
+      if (state.salesClosed || !findFriend(friendId) || !plan || !event.id || order) return state;
       const current = state.orders[state.activeId];
       const anonymous = state.draft.anonymous === true;
       const message = state.draft.message?.trim() ?? '';
-      if (current?.status === 'unpaid' && current.friendId === friendId && current.days === days) {
-        if (anonymous === (current.anonymous ?? false) && message === (current.message ?? '')) return state;
-        return withOrder(state, {...current, anonymous, message});
+      const autoPay = event.type === 'checkout' && settings.method === 'coins';
+      const sameGift = current?.friendId === friendId && current.days === days && current.method === settings.method;
+      const sameDetails = sameGift && anonymous === (current.anonymous ?? false) && message === (current.message ?? '');
+      if (sameGift && current.status === 'unpaid') {
+        const next = sameDetails ? state : withOrder(state, {...current, anonymous, message});
+        return autoPay ? apply(next, {type: 'pay', id: current.id}, now) : next;
       }
-      const plan = findPlan(days);
-      if (!plan) return state;
+      if (autoPay && sameDetails && ['pending', 'sending'].includes(current.status)) return state;
       const existingVip = currentVip(state, friendId) ?? (settings.recurring ? EXISTING_VIP : null);
-      return withOrder({...state, activeId: event.id}, {
+      const next = withOrder({...state, activeId: event.id}, {
         id: event.id, friendId, days, method: settings.method, amount: plan[settings.method],
         anonymous, message, senderId: friendId === 'sonya' ? 'misha' : 'sonya',
         failFirst: Boolean(settings.failFirst), existingVip, status: 'unpaid',
         attempts: 0, charges: 0, error: null, nextAt: null,
       });
+      return autoPay ? apply(next, {type: 'pay', id: event.id}, now) : next;
     }
     case 'pay':
       if (state.salesClosed || order?.status !== 'unpaid') return state;

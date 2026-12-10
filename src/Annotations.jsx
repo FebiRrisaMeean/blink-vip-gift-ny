@@ -7,7 +7,7 @@ const revision = __BLINK_REVISION__;
 export const AnnotationMode = createContext(false);
 const screenNames = {
   map: 'Карта', landing: 'WebView · Дарение VIP', friends: 'Выбор друга',
-  plan: 'WebView · Срок VIP', rules: 'WebView · Условия дарения', order: 'WebView · Заказ',
+  plan: 'WebView · Срок VIP', rules: 'WebView · Условия дарения', order: 'WebView · Заказ', coins: 'WebView · Блинкоины',
   chats: 'Список чатов', chat: 'Чат «блинк»', gift: 'WebView · Получение подарка',
   hex: 'Гексы', event: 'WebView · Новогодняя ситуативка',
 };

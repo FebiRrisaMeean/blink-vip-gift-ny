@@ -160,8 +160,11 @@ async function run({platform, size, theme, payment, person, term, extend, renewa
     assert.equal(await text.inputValue(),empty ? '' : letter);
     assert.equal(await toggle.getAttribute('aria-checked'),String(Boolean(anonymous)));
     await shot('plan-message');
-    await phone.getByRole('button',{name:/^к оплате/}).click();
-    await phone.getByRole('button',{name:/^(?:подтвердить оплату|оплатить)/}).click();
+    if (payment === 'coins') await phone.getByRole('button',{name:/^оплатить/}).click();
+    else {
+      await phone.getByRole('button',{name:/^к оплате/}).click();
+      await phone.getByRole('button',{name:/^подтвердить оплату/}).click();
+    }
     const ready = btn('готово');
     await checkReveal('order',ready,'crystal');
     assert.equal(await phone.locator('.gift-theme--'+theme).count(),1);
