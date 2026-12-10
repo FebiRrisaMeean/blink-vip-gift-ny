@@ -302,7 +302,13 @@
 .screen-main.gift-plan > * {flex-shrink:0}
 .gift-plan .screen-heading h1 {font-size:clamp(26px,8cqw,31px);color:var(--gift-text)}
 .gift-plan .screen-heading .landing-vip-title {font-size:clamp(20px,7.5cqw,30px)}
-.gift-plan .plan-recipient {color:var(--gift-text);border:1px solid var(--gift-stroke);border-radius:18px;background:var(--gift-surface);padding:9px 10px}
+.gift-plan .plan-recipient {
+  color:var(--gift-text);
+  border:1px solid #dce0ff40;
+  border-radius:18px;
+  background:linear-gradient(#080b224d,#080b224d),var(--gift-surface);
+  padding:9px 10px;
+}
 .gift-plan .plan-recipient div strong {display:flex;align-items:center;gap:4px;font-size:14px;overflow-wrap:anywhere}
 .gift-plan .plan-recipient div span {display:block;color:var(--gift-secondary);margin-top:4px;font-size:12px}
 .gift-plan .inline {
@@ -310,7 +316,10 @@
   background:#fff2;color:var(--gift-accent);font-size:13px;font-weight:700;
 }
 .gift-plan .inline:hover {background:#fff3}
-.gift-plan .plans {gap:10px;margin-top:16px}
+.gift-plan .plans {
+  gap:10px;
+  margin-top:clamp(16px,2.65cqh,22px);
+}
 .gift-plan .plan-row {
   position:relative;grid-template-columns:24px minmax(0,1fr) auto;gap:11px;
   padding:12px 15px;min-height:60px;border-radius:20px;color:var(--gift-text);
