@@ -1,0 +1,249 @@
+@font-face {
+  font-family: "Roboto Regular";
+  src: url('./fonts/Roboto-Cyrillic-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: "Roboto Regular";
+  src: url('./fonts/Roboto-Latin-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+.benefits {margin:18px -23px 0}
+.benefits-window {
+  position:relative;
+  overflow:hidden;
+  touch-action:pan-y;
+  user-select:none;
+  cursor:grab;
+}
+.benefits-window:active {cursor:grabbing}
+.benefits-track {height:288px;position:relative}
+.benefit-card {
+  --benefit-height:268px;
+  position:absolute;
+  inset:0 23px auto;
+  height:var(--benefit-height);
+  overflow:hidden;
+  isolation:isolate;
+  border-radius:26px;
+  background:#151219;
+  transform:translateX(calc(var(--offset) * (100% + 10px) + var(--drag)));
+  transition:transform .42s cubic-bezier(.22,.76,.24,1);
+}
+.benefit-card::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border:1px solid #ffffff28;
+  border-radius:inherit;
+  pointer-events:none;
+}
+.gift-theme--vip .benefit-card {
+  background:
+    radial-gradient(ellipse at 6% 0%,#9bb7ff49,transparent 62%),
+    radial-gradient(ellipse at 100% 93%,#786bce33,transparent 68%),
+    linear-gradient(158deg,#241a50a6,#100b31c9 55%,#10092fce);
+}
+.gift-theme--vip .benefit-card::after {
+  border-color:#cfdaff44;
+  box-shadow:inset 0 1px 0 #e0eeff32,inset 0 0 22px #a7b4ff13;
+}
+.benefit-card[data-slide="guests"] {--benefit-height:288px}
+.benefit-card[data-slide="nickname"] {--benefit-height:280px}
+.benefit-card:is([data-side="2"],[data-side="-2"]),.benefits-track[data-dragging="true"] .benefit-card {transition:none}
+.benefit-stage {
+  position:absolute;
+  inset:0 auto 0 50%;
+  width:344px;
+  translate:-50% 0;
+  pointer-events:none;
+}
+.benefit-stage img {max-width:none;object-fit:cover}
+.benefit-copy {
+  position:absolute;
+  top:189px;
+  left:50%;
+  translate:-50% 0;
+  width:min(307px,calc(100% - 32px));
+  text-align:center;
+  color:#fff;
+}
+.benefit-card[data-copy-top="true"] .benefit-copy {top:24px}
+.benefit-card[data-slide="font"] .benefit-copy {width:min(250px,calc(100% - 32px))}
+.benefit-card[data-slide="stickers"] .benefit-copy {width:min(269px,calc(100% - 32px))}
+.benefit-copy h2 {margin:0;font:700 24px/1.2 Montserrat,system-ui,sans-serif}
+.benefit-copy p {margin:6px 0 0;font:400 15px/20px "Roboto Regular",system-ui,sans-serif;color:#ececec}
+.gift-theme--vip .benefit-copy p {color:#eeeaff}
+.benefit-seasonal {position:absolute;inset:0}
+.benefit-seasonal :is(img,video) {width:100%;height:100%;display:block;object-fit:cover}
+.benefit-seasonal::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:140px;
+  background:linear-gradient(#0000,#000),linear-gradient(#0000,#000),linear-gradient(#0000,#000);
+  opacity:.28;
+}
+.gift-theme--vip .benefit-seasonal::after {
+  background:linear-gradient(transparent,#100a32 80%);
+  opacity:.88;
+}
+.benefit-card[data-slide="seasonal"] .benefit-copy {text-shadow:0 1px 7px #120d33,0 1px 12px #000}
+.benefits-nav {display:flex;align-items:center;justify-content:center;margin-top:1px}
+.benefits-dot {display:grid;place-items:center;height:36px;min-width:29px;padding-inline:5px}
+.benefits-dot span {width:8px;height:8px;border-radius:6px;background:#f9e7ff50;overflow:hidden}
+.benefits-dot[aria-current="true"] span {width:32px;background:#f9e7ff93}
+.benefits-dot[aria-current="true"] span::before {
+  content:"";display:block;height:100%;background:#fff;transform-origin:0 50%;animation:card-progress 3s linear both;
+}
+.benefits[data-running="false"] .benefits-dot span::before {animation-play-state:paused}
+@keyframes card-progress {from {transform:scaleX(.17)} to {transform:scaleX(1)}}
+
+/* Motion timings match the illustrations on the live VIP landing. */
+.benefit-eyes {z-index:1}
+.benefit-eyes img {width:100%;height:100%}
+.benefit-eyes-bob,.benefit-eyes-sweep,.benefit-guests,.benefit-phone,.benefit-font-shake {position:absolute;inset:0}
+.benefit-guests {z-index:2;filter:blur(7.83px)}
+.benefit-guest {
+  mask:url('./assets/vip-benefits/avatars-mask.svg') no-repeat;
+  mask-size:601.99px 418.563px;
+  mask-clip:no-clip;
+}
+.benefit-guest-crop {overflow:hidden}
+.benefit-guest-crop img,.benefit-avatar img {position:absolute;top:-15.29%;left:0;width:97.33%;height:117.96%}
+.benefit-stage[data-animate="true"] .benefit-eyes-sweep {animation:vip-eyes-sweep 4.4s ease-in-out .5s infinite}
+.benefit-stage[data-animate="true"] .benefit-eyes-bob {animation:vip-eyes-bob 2.1s ease-in-out .5s infinite}
+.benefit-stage[data-animate="true"] .benefit-eyes img {animation:vip-eyes-pop .55s cubic-bezier(.34,1.6,.5,1) .5s both}
+.benefit-stage[data-animate="true"] .benefit-guests {animation:vip-avatars-up .75s cubic-bezier(.22,1,.36,1) both}
+@keyframes vip-eyes-sweep {
+  0%,100% {transform:translateX(-70px) rotate(-8deg)}
+  50% {transform:translateX(70px) rotate(8deg)}
+}
+@keyframes vip-eyes-bob {
+  0%,100% {transform:translateY(1px)}
+  50% {transform:translateY(-9px)}
+}
+@keyframes vip-eyes-pop {from {transform:scale(0)} to {transform:scale(1)}}
+@keyframes vip-avatars-up {from {opacity:0;transform:translateY(120px)} to {opacity:1;transform:translateY(0)}}
+
+.benefit-avatar {position:absolute;inset:0;border-radius:34.55px;overflow:hidden}
+.benefit-chip {
+  overflow:hidden;
+  border-radius:10.364px;
+  background:
+    linear-gradient(105.13deg,#7a96ac 2.48%,#eaeff3 19.15%,#c2d4e1 31.66%,#fff 48.04%,#d4dee5 59.44%,#abbdc8 75.19%,#bccad7 90.94%),
+    linear-gradient(#ebebeb 26.06%,#b2b2b2);
+}
+.benefit-chip::after {content:"";position:absolute;inset:0;border-radius:inherit;border:.864px solid #e4e4e4}
+.benefit-chip-foil {position:absolute;inset:50% auto auto 50%;width:136.45px;height:242.11px;translate:-50% -50%}
+.benefit-chip-icon {background:linear-gradient(#666,#000);border-radius:9.5px}
+.benefit-chip-label {
+  color:#000;
+  opacity:.9;
+  white-space:nowrap;
+  text-shadow:0 .432px #fff;
+  font:600 12.955px/normal Montserrat,system-ui,sans-serif;
+}
+.benefit-nickname {
+  overflow:visible;
+  fill:#000;
+  font:700 16px Montserrat,system-ui,sans-serif;
+  letter-spacing:-.8px;
+  paint-order:stroke;
+  stroke-width:4px;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+}
+.benefit-nickname-star img {width:100%;height:100%}
+.benefit-nickname-star::before {
+  content:"";
+  position:absolute;
+  inset:50% auto auto 50%;
+  z-index:-1;
+  width:44px;
+  height:44px;
+  background:radial-gradient(circle,#ffffffbf,#e2dcf466 42%,transparent 70%);
+  filter:blur(5px);
+  translate:-50% -50%;
+}
+.benefit-stage[data-animate="true"] .benefit-phone {animation:vip-phone-up .9s cubic-bezier(.22,1,.36,1) .12s both}
+.benefit-stage[data-animate="true"] .benefit-chip-foil {animation:vip-silver-spin 11s linear infinite}
+.benefit-stage[data-animate="true"] .benefit-nickname-star img {animation:vip-star-pulse 2.1s ease-in-out infinite}
+.benefit-stage[data-animate="true"] .benefit-nickname-star::before {animation:vip-star-glow 2.1s ease-in-out infinite}
+@keyframes vip-phone-up {from {transform:translateY(190px)} to {transform:translateY(0)}}
+@keyframes vip-silver-spin {from {rotate:117.28deg} to {rotate:477.28deg}}
+@keyframes vip-star-pulse {0%,100% {scale:1} 50% {scale:1.09}}
+@keyframes vip-star-glow {0%,100% {opacity:.4;scale:.88} 50% {opacity:.9;scale:1.16}}
+
+.benefit-font-plate {overflow:hidden}
+.benefit-font-plate-small {--sample-font-size:39.96px;border-radius:11.178px}
+.benefit-font-plate-large {--sample-font-size:59.217px;border-radius:16.565px;box-shadow:0 -4px 9.3px #00000080}
+.benefit-font-plate::after {content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
+.benefit-font-plate-small::after {border:.931px solid #ffffff70;box-shadow:inset 0 0 16.208px #fff,inset 0 0 7.452px #fff}
+.benefit-font-plate-large::after {border:1.38px solid #ffffff70;box-shadow:inset 0 0 24.019px #fff,inset 0 0 11.043px #fff}
+.benefit-font-plate span {
+  z-index:2;
+  box-sizing:content-box;
+  padding-bottom:calc(var(--sample-font-size) * .24);
+  color:transparent;
+  background:linear-gradient(90deg,#fff0 24.65%,#ffffff4d 51.85%,#fff0 80.65%),linear-gradient(#1e1e21,#1e1e21);
+  background-clip:text;
+  -webkit-background-clip:text;
+  white-space:nowrap;
+  letter-spacing:calc(var(--sample-font-size) * -.05);
+  font:700 var(--sample-font-size)/.8 -apple-system,"SF Pro Text",system-ui,sans-serif;
+  font-optical-sizing:none;
+  font-variation-settings:"opsz" 17;
+}
+.benefit-font-plate-small span {box-sizing:border-box;text-align:center}
+.benefit-font-shine {position:absolute;inset:0;z-index:3;mix-blend-mode:screen}
+.benefit-font-shine::before {
+  content:"";
+  position:absolute;
+  inset:0 auto 0 -240%;
+  width:260%;
+  background:linear-gradient(108deg,transparent 44%,#ffffff42 49%,#ffffff6b 50%,#ffffff42 51%,transparent 56%);
+}
+.benefit-stage[data-animate="true"] .benefit-font-shake {animation:vip-font-shake 2s ease-in-out infinite}
+.benefit-stage[data-animate="true"] .benefit-font-shine::before {animation:vip-font-shine 3.4s ease-in-out infinite}
+@keyframes vip-font-shake {
+  0%,70%,94%,100% {transform:translateX(0) rotate(0)}
+  74% {transform:translateX(-3px) rotate(-1.4deg)}
+  78% {transform:translateX(3px) rotate(1.4deg)}
+  82% {transform:translateX(-2px) rotate(-1deg)}
+  86% {transform:translateX(2px) rotate(1deg)}
+  90% {transform:translateX(-1px) rotate(-.4deg)}
+}
+@keyframes vip-font-shine {0% {transform:translateX(0)} 60%,100% {transform:translateX(129.231%)}}
+
+.benefit-stickers {transform-origin:50% 60%}
+.benefit-stage[data-animate="true"] .benefit-stickers {animation:vip-stickers-pulse 2.8s ease-in-out infinite}
+@keyframes vip-stickers-pulse {0%,100% {transform:scale(1)} 50% {transform:scale(1.03)}}
+.benefit-sticker-film {overflow:hidden;border-radius:0 0 14.51px 14.51px}
+.benefit-sticker-film::before,.benefit-sticker-film::after {content:"";position:absolute;inset:0;border-radius:inherit}
+.benefit-sticker-film::before {box-shadow:inset 0 0 0 5px #000;z-index:1}
+.benefit-sticker-film::after {box-shadow:inset 0 0 0 5px #2b2b2b80;z-index:2}
+.benefit-tail-case,.benefit-tail {overflow:hidden}
+.benefit-tail {border-radius:5.53px}
+.benefit-stage .benefit-case-cover {
+  position:absolute;
+  inset:-1.32% auto auto -.7%;
+  width:101.4%;
+  height:111.18%;
+  object-fit:fill;
+}
+
+@container (max-height:690px) {.benefits {margin-top:9px}}
+@container (max-width:375px) {
+  .benefits {margin-inline:-17px}
+  .benefit-card {inset-inline:17px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .benefit-card {transition:none}
+  .benefits-dot[aria-current="true"] span::before {animation:none}
+}

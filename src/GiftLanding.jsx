@@ -1,5 +1,6 @@
 import React, {useContext, useEffect, useRef, useState} from 'react';
 import {AnnotationMode} from './Annotations.jsx';
+import {GiftBenefitArt} from './GiftBenefitArt.jsx';
 import {VipStar} from './Native.jsx';
 import {useReducedMotion} from './useReducedMotion.js';
 
@@ -27,10 +28,10 @@ export const giftNotes = {
 };
 
 const benefits = [
-  {id: 'guests', title: 'смотри гостей', body: 'узнавай, кто заглядывал в профиль или тапал по пину на карте 👀'},
-  {id: 'nickname', title: 'выделяйся', body: 'с блестящим именем и значком тебя будет видно издалека', copyTop: true},
+  {id: 'guests', title: 'смотри гостей', body: 'узнавай, кто\u00a0заглядывал в\u00a0профиль или\u00a0тапал по\u00a0пину на\u00a0карте\u00a0👀'},
+  {id: 'nickname', title: 'выделяйся', body: 'с блестящим именем и\u00a0значком тебя\u00a0будет\u00a0видно\u00a0издалека', copyTop: true},
   {id: 'font', title: 'пиши со стилем', body: 'эксклюзивный шрифт сообщений'},
-  {id: 'stickers', title: 'забирай лимитки', body: 'уникальные товары маркета каждый месяц без доплаты', copyTop: true},
+  {id: 'stickers', title: 'забирай лимитки', body: 'уникальные товары маркета каждый\u00a0месяц без\u00a0доплаты', copyTop: true},
   {id: 'seasonal', title: 'сезонная карта', body: 'меняет оформление каждый сезон'},
 ];
 const cycle = 3000;
@@ -77,10 +78,29 @@ export function GiftBenefits() {
   const [position, setPosition] = useState(0);
   const [held, setHeld] = useState(false);
   const [drag, setDrag] = useState(0);
+  const [artVisible, setArtVisible] = useState(!document.hidden);
+  const carouselWindow = useRef(null);
   const pointer = useRef(null);
   const clock = useRef({position: 0, remaining: cycle});
   const active = ((position % benefits.length) + benefits.length) % benefits.length;
   const canPlay = !held && !review;
+
+  useEffect(() => {
+    let inView = true;
+    function updateVisibility() {
+      setArtVisible(inView && !document.hidden);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updateVisibility();
+    }, {threshold: .05});
+    observer.observe(carouselWindow.current);
+    document.addEventListener('visibilitychange', updateVisibility);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', updateVisibility);
+    };
+  }, []);
 
   useEffect(() => {
     if (clock.current.position !== position) clock.current = {position, remaining: cycle};
@@ -135,7 +155,7 @@ export function GiftBenefits() {
 
   return <section className="benefits" aria-label="Преимущества Blink VIP" data-review-label="Карусель преимуществ"
     data-running={canPlay} data-index={active}>
-    <div className="benefits-window" onPointerDown={start} onPointerMove={move} onPointerUp={finish}
+    <div className="benefits-window" ref={carouselWindow} onPointerDown={start} onPointerMove={move} onPointerUp={finish}
       onPointerCancel={finish} onLostPointerCapture={finish}>
       <div className="benefits-track" data-dragging={held} style={{'--drag': drag + 'px'}}>
         {benefits.map(({id, title, body, copyTop}, index) => {
@@ -143,10 +163,7 @@ export function GiftBenefits() {
           const side = offset > benefits.length / 2 ? offset - benefits.length : offset;
           return <article key={id} className="benefit-card" style={{'--offset': side}}
             aria-hidden={side !== 0} data-review-label={title} data-slide={id} data-side={side} data-copy-top={copyTop}>
-            {id === 'seasonal' && side === 0 && !reduced
-              ? <video className="benefit-art" src="./assets/benefit-seasonal.mp4" poster="./assets/benefit-seasonal.webp"
-                  aria-hidden="true" muted autoPlay loop playsInline draggable={false} />
-              : <img className="benefit-art" src={`./assets/benefit-${id}.webp`} alt="" draggable={false} />}
+            <GiftBenefitArt id={id} animate={side === 0 && !reduced && artVisible} />
             <div className="benefit-copy"><h2>{title}</h2><p>{body}</p></div>
           </article>;
         })}
