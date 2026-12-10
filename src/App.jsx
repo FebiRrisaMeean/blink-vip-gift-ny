@@ -1,7 +1,7 @@
 import React, {useCallback, useContext, useEffect, useRef, useState} from 'react';
 import Map from './Map.jsx';
 import Annotations, {AnnotationMode} from './Annotations.jsx';
-import {Avatar, ChatList, DynamicIsland, FriendPicker, GiftMessage, GiftSender, SystemChat, VipStar, WebView, giftStyles} from './Native.jsx';
+import {Avatar, ChatList, DynamicIsland, FriendPicker, GiftMessage, GiftSender, SystemChat, VipBackgroundEffects, VipStar, WebView, giftStyles} from './Native.jsx';
 import {GiftBenefits, GiftReveal, GiftVipTitle, giftNotes} from './GiftLanding.jsx';
 import {Hexes, NewYear} from './MapDestinations.jsx';
 import {apply, currentVip, dateText, delivered, findFriend, findPlan, friends, GIFT_MESSAGE_LIMIT, initialState, plans, price, scenarios} from './model.mjs';
@@ -457,12 +457,7 @@ export default function App() {
   const reveal = (visit, children, variant = giftStyle) =>
     <GiftReveal key={visit} seen={seenReveals.current} visit={visit} variant={variant}>{children}</GiftReveal>;
   const landing = () => <WebView platform={platform} close={closeToMap} className={giftThemeClass + ' gift-webview--landing'}>
-    {theme === 'vip' && <div className="whats-new-effects" aria-hidden="true">
-      <span className="whats-new-light" />
-      <span className="whats-new-stars whats-new-stars--distant" />
-      <span className="whats-new-stars whats-new-stars--near" />
-      <span className="whats-new-stars whats-new-stars--bright" />
-    </div>}
+    {theme === 'vip' && <VipBackgroundEffects />}
     <GiftReveal key={giftStyle} variant={giftStyle}>
       <Landing closed={state.salesClosed} giftNote={giftNote} theme={theme} onChoose={() => go('friends')} />
     </GiftReveal>

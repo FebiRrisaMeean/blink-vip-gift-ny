@@ -61,6 +61,15 @@ export function HomeIndicator() {
   return <div className="native-home" aria-hidden />;
 }
 
+export function VipBackgroundEffects() {
+  return <div className="whats-new-effects" aria-hidden="true">
+    <span className="whats-new-light" />
+    <span className="whats-new-stars whats-new-stars--distant" />
+    <span className="whats-new-stars whats-new-stars--near" />
+    <span className="whats-new-stars whats-new-stars--bright" />
+  </div>;
+}
+
 export function WebView({platform, close, back, children, className = '', status = true}) {
   return <div className={`webview webview--${platform} ${className}`}>
     {status && <StatusBar platform={platform} />}
@@ -251,6 +260,7 @@ export function FriendPicker({platform, theme, status, ready, close, choose, vip
 
   return <WebView platform={platform} close={close} className={'gift-webview gift-theme--' + theme}>
     <div className="native-screen web-picker" data-review-state={reviewState}>
+      {theme === 'vip' && <VipBackgroundEffects />}
       <header className="picker-header">
         <h1>кому подаришь?</h1>
       </header>
