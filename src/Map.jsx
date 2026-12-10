@@ -3,7 +3,7 @@ import BaseMap from './BaseMap.tsx';
 import hexTile from '../public/assets/hex-tile.svg';
 import hexPlus from '../public/assets/hex-plus.svg';
 import eventIcon from '../public/assets/map-event.webp';
-import {HomeIndicator, StatusBar, TabBar} from './Native.jsx';
+import {HomeIndicator, StatusBar, TabBar, VipStar} from './Native.jsx';
 
 export default function Map({launch, chat, salesClosed, unread, offset, setOffset, platform, vipIds, pinCourse}) {
   const host = useRef(null);
@@ -91,7 +91,7 @@ export default function Map({launch, chat, salesClosed, unread, offset, setOffse
           data-pressed={giftPointer !== null || undefined}
           onPointerDown={pressGift} onPointerMove={moveGift} onPointerUp={releaseGift}
           onPointerCancel={releaseGift} onPointerLeave={releaseGift} onLostPointerCapture={releaseGift}>
-          <img src="./assets/gift-crystal-ny.png" width="44" height="44" alt="" />
+          <VipStar decorative animated className="map-entry-star" />
         </button>}
         <button className="map-hex" type="button" aria-disabled="true" aria-label="Гексы">
           <img className="hex-entry-tile" src={hexTile} width="44" height="49" alt="" />

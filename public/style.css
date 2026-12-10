@@ -195,10 +195,7 @@ h1 {font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:29px;lette
 .map-screen .map-me {width:24px;height:24px;border-radius:50%;font-size:12px}
 .map-entry {
   position:absolute;top:308px;left:10px;width:56px;height:56px;z-index:6;display:grid;place-items:center;border-radius:50%;
-  background:radial-gradient(ellipse,#ffb046,#ffd982a8 56%,#ffcf4422 73%);box-shadow:0 0 13px #ffae26;
 }
-.map-entry::before {content:"";position:absolute;inset:4px;border:1.5px solid #fff0a6;border-radius:50%}
-.map-entry img {width:44px;transform:rotate(-16deg);filter:drop-shadow(0 2px 2px #62262280)}
 
 .demo-area {
   display:flex;flex-direction:column;gap:8px;min-width:0;max-height:100%;
