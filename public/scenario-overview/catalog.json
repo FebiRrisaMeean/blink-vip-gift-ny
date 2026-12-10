@@ -1,6 +1,6 @@
 {
   "presetCommit": "3c4d5a38b1760c23814c6b0b5f03fa27be80d883",
-  "presetSource": "838a91c4be5536ff834c3cf8a91e9741f6137945",
+  "presetSource": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
   "prototype": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share#/map",
   "platform": "iOS",
   "sections": [
@@ -51,16 +51,19 @@
       "title": "Оплата блинкоинами",
       "frames": [
         "plan-coins",
+        "coin-sheet-enough",
         "order-coins",
-        "topup",
-        "topup-info",
-        "topup-bottom",
-        "pay-pack",
-        "topup-insufficient",
-        "order-after-topup",
-        "pay-pack-error",
-        "retry-pack"
-      ]
+        "coin-sheet-low",
+        "coin-sheet-return",
+        "coin-sent-after-return",
+        "coin-sheet-payment-error"
+      ],
+      "entries": {
+        "coins": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share&scenario=coins#/map",
+        "low": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share&scenario=low#/map",
+        "returnDemo": "https://febirrisameean.github.io/blink-vip-gift-ny/?platform=ios&theme=vip&box=crystal#/map",
+        "paymentError": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share&scenario=coinFailure#/map"
+      }
     },
     {
       "id": "receive",
@@ -152,15 +155,16 @@
       "direct": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share#/landing",
       "width": 390,
       "height": 844,
-      "images": 28,
+      "images": 29,
       "scroll": {},
       "theme": "vip",
       "route": "#/landing",
-      "rasterWidth": 391,
+      "rasterWidth": 390,
       "rasterHeight": 844,
       "prototypeTitle": "подариподариподариBlink VIPBlink VIPBlink VIP",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:43:03.305Z",
+      "benefit": "guests"
     },
     {
       "id": "chats",
@@ -199,15 +203,16 @@
       "caption": "Вторая карточка карусели",
       "width": 390,
       "height": 844,
-      "images": 28,
+      "images": 29,
       "scroll": {},
       "theme": "vip",
       "route": "#/landing",
-      "rasterWidth": 391,
+      "rasterWidth": 390,
       "rasterHeight": 844,
       "prototypeTitle": "подариподариподариBlink VIPBlink VIPBlink VIP",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:43:04.096Z",
+      "benefit": "nickname"
     },
     {
       "id": "benefit-font",
@@ -215,15 +220,16 @@
       "caption": "Третья карточка карусели",
       "width": 390,
       "height": 844,
-      "images": 28,
+      "images": 29,
       "scroll": {},
       "theme": "vip",
       "route": "#/landing",
-      "rasterWidth": 391,
+      "rasterWidth": 390,
       "rasterHeight": 844,
       "prototypeTitle": "подариподариподариBlink VIPBlink VIPBlink VIP",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:43:04.830Z",
+      "benefit": "font"
     },
     {
       "id": "benefit-stickers",
@@ -231,15 +237,16 @@
       "caption": "Четвёртая карточка карусели",
       "width": 390,
       "height": 844,
-      "images": 28,
+      "images": 29,
       "scroll": {},
       "theme": "vip",
       "route": "#/landing",
-      "rasterWidth": 391,
+      "rasterWidth": 390,
       "rasterHeight": 844,
       "prototypeTitle": "подариподариподариBlink VIPBlink VIPBlink VIP",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:43:05.530Z",
+      "benefit": "stickers"
     },
     {
       "id": "benefit-seasonal",
@@ -247,15 +254,16 @@
       "caption": "Пятая карточка карусели",
       "width": 390,
       "height": 844,
-      "images": 27,
+      "images": 28,
       "scroll": {},
       "theme": "vip",
       "route": "#/landing",
-      "rasterWidth": 391,
+      "rasterWidth": 390,
       "rasterHeight": 844,
       "prototypeTitle": "подариподариподариBlink VIPBlink VIPBlink VIP",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:43:06.221Z",
+      "benefit": "seasonal"
     },
     {
       "id": "friends",
@@ -267,11 +275,11 @@
       "scroll": {},
       "theme": "vip",
       "route": "#/friends",
-      "rasterWidth": 391,
+      "rasterWidth": 390,
       "rasterHeight": 844,
       "prototypeTitle": "кому подаришь?",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:43:06.463Z"
     },
     {
       "id": "friends-bottom",
@@ -288,11 +296,11 @@
       },
       "theme": "vip",
       "route": "#/friends",
-      "rasterWidth": 391,
+      "rasterWidth": 390,
       "rasterHeight": 844,
       "prototypeTitle": "кому подаришь?",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:43:06.610Z"
     },
     {
       "id": "friends-search",
@@ -304,11 +312,12 @@
       "scroll": {},
       "theme": "vip",
       "route": "#/friends",
-      "rasterWidth": 391,
+      "rasterWidth": 390,
       "rasterHeight": 844,
       "prototypeTitle": "кому подаришь?",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:43:06.709Z",
+      "query": "@dasha.malina"
     },
     {
       "id": "friends-no-results",
@@ -320,16 +329,17 @@
       "scroll": {},
       "theme": "vip",
       "route": "#/friends",
-      "rasterWidth": 391,
+      "rasterWidth": 390,
       "rasterHeight": 844,
       "prototypeTitle": "кому подаришь?",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:43:06.790Z",
+      "query": "несуществующее имя"
     },
     {
       "id": "plan-rub",
       "title": "Срок и оформление подарка",
-      "caption": "Четыре срока, комментарий до 80 единиц UTF‑16 и переключатель «анонимно»",
+      "caption": "При доступном CloudPayments цены указаны в рублях. Можно оставить комментарий до 80 единиц UTF‑16 и включить «анонимно»",
       "width": 390,
       "height": 844,
       "images": 3,
@@ -381,32 +391,40 @@
     {
       "id": "pay-rub",
       "title": "CloudPayments",
-      "caption": "Перед подтверждением показаны получатель, срок и сумма",
+      "caption": "Перед подтверждением видны получатель, срок и сумма. Стрелка возвращает к выбранному сроку, крестик — на карту",
       "width": 390,
       "height": 844,
-      "images": 3,
+      "images": 4,
       "scroll": {},
       "route": "#/order/:id",
-      "rasterWidth": 391,
+      "rasterWidth": 390,
       "rasterHeight": 844,
       "prototypeTitle": "оплата подарка",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:43:07.035Z",
+      "entry": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share#/map",
+      "steps": [
+        "Нажми кристалл → «выбрать друга» → Тим Вьюгин → «1 месяц» → «к оплате»"
+      ]
     },
     {
       "id": "pay-pending",
       "title": "Подтверждение оплаты",
-      "caption": "Пока платёж проверяется, повторное подтверждение недоступно",
+      "caption": "CloudPayments проверяет платёж. Кнопка подтверждения временно недоступна",
       "width": 390,
       "height": 844,
-      "images": 3,
+      "images": 4,
       "scroll": {},
       "route": "#/order/:id",
-      "rasterWidth": 391,
+      "rasterWidth": 390,
       "rasterHeight": 844,
       "prototypeTitle": "оплата подарка",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:43:07.103Z",
+      "entry": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share#/map",
+      "steps": [
+        "Нажми кристалл → «выбрать друга» → Тим Вьюгин → «1 месяц» → «к оплате» → «подтвердить оплату»"
+      ]
     },
     {
       "id": "order-sending",
@@ -443,33 +461,42 @@
     {
       "id": "order-sent",
       "title": "Заказ отправлен",
-      "caption": "Подарок уже в чате и ждёт активации",
+      "caption": "Звезда покачивается, подарок уже в чате и ждёт активации",
       "width": 390,
       "height": 844,
-      "images": 4,
+      "images": 5,
       "scroll": {},
       "theme": "vip",
       "route": "#/order/:id",
-      "rasterWidth": 391,
+      "rasterWidth": 390,
       "rasterHeight": 844,
       "prototypeTitle": "подарок отправлен",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:43:11.002Z",
+      "entry": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share#/map",
+      "steps": [
+        "Нажми кристалл → «выбрать друга» → Тим Вьюгин → «1 месяц» → «к оплате» → «подтвердить оплату»"
+      ],
+      "starAnimationMs": 900
     },
     {
       "id": "pay-rub-error",
       "title": "Ошибка в CloudPayments",
-      "caption": "Закрой платёжный экран, чтобы вернуться в Blink",
+      "caption": "Закрой экран оплаты, чтобы вернуться к тому же заказу в Blink",
       "width": 390,
       "height": 844,
-      "images": 3,
+      "images": 4,
       "scroll": {},
       "route": "#/order/:id",
-      "rasterWidth": 391,
+      "rasterWidth": 390,
       "rasterHeight": 844,
       "prototypeTitle": "оплата подарка",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:43:15.208Z",
+      "entry": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share&scenario=failure#/map",
+      "steps": [
+        "Нажми кристалл → «выбрать друга» → Тим Вьюгин → «1 месяц» → «к оплате» → «подтвердить оплату»"
+      ]
     },
     {
       "id": "retry-rub",
@@ -490,165 +517,149 @@
     {
       "id": "plan-coins",
       "title": "Срок в блинкоинах",
-      "caption": "Демо «Блинкоины». На кадре выбран анонимный подарок с посланием",
+      "caption": "Для Сони Лис выбрано 3 месяца за 65 блинкоинов. «Оплатить» открывает нижнюю шторку",
       "width": 390,
       "height": 844,
       "images": 9,
       "scroll": {},
       "theme": "vip",
       "route": "#/plan",
-      "rasterWidth": 391,
+      "rasterWidth": 390,
       "rasterHeight": 844,
       "prototypeTitle": "выбери Blink VIPвыбери Blink VIPвыбери Blink VIP",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:43:18.254Z",
+      "entry": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share&scenario=coins#/map",
+      "steps": [
+        "Нажми кристалл на карте → «выбрать друга» → Соня Лис → «3 месяца»"
+      ]
+    },
+    {
+      "id": "coin-sheet-enough",
+      "title": "Баланса хватает",
+      "caption": "В шторке виден баланс 240. «Подтвердить оплату» списывает 65 блинкоинов и запускает отправку",
+      "entry": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share&scenario=coins#/map",
+      "steps": [
+        "Нажми кристалл на карте → «выбрать друга» → Соня Лис → «3 месяца» → «оплатить»"
+      ],
+      "route": "#/order/:id",
+      "theme": "vip",
+      "prototypeTitle": "Подтверди оплату",
+      "width": 390,
+      "height": 844,
+      "images": 12,
+      "scroll": {},
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:43:18.434Z",
+      "rasterWidth": 390,
+      "rasterHeight": 844
     },
     {
       "id": "order-coins",
-      "title": "Отправлено сразу",
-      "caption": "При достаточном балансе CloudPayments не появляется",
+      "title": "Подарок отправлен",
+      "caption": "После подтверждения подарок появляется в чате Сони. Остаток баланса — 175",
       "width": 390,
       "height": 844,
-      "images": 4,
+      "images": 5,
       "scroll": {},
       "theme": "vip",
       "route": "#/order/:id",
-      "rasterWidth": 391,
+      "rasterWidth": 390,
       "rasterHeight": 844,
       "prototypeTitle": "подарок отправлен",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:43:22.406Z",
+      "entry": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share&scenario=coins#/map",
+      "steps": [
+        "Нажми кристалл на карте → «выбрать друга» → Соня Лис → «3 месяца» → «оплатить»",
+        "Нажми «подтвердить оплату»"
+      ],
+      "starAnimationMs": 900
     },
     {
-      "id": "topup",
-      "title": "Каталог паков",
-      "caption": "«Оплатить» открывает каталог, когда баланса не хватает",
-      "width": 390,
-      "height": 844,
-      "images": 10,
-      "scroll": {},
-      "theme": "vip",
-      "route": "#/order/:id",
-      "rasterWidth": 391,
-      "rasterHeight": 844,
-      "prototypeTitle": "купить блинкоины",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
-    },
-    {
-      "id": "topup-info",
-      "title": "Подсказка о блинкоинах",
-      "caption": "Открывается кнопкой «для чего эти монетки?»",
-      "width": 390,
-      "height": 844,
-      "images": 10,
-      "scroll": {},
-      "theme": "vip",
-      "route": "#/order/:id",
-      "rasterWidth": 391,
-      "rasterHeight": 844,
-      "prototypeTitle": "купить блинкоины",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
-    },
-    {
-      "id": "topup-bottom",
-      "title": "Последние паки",
-      "caption": "Прокрути каталог в узком окне до паков с бонусом",
-      "width": 360,
-      "height": 602,
-      "images": 10,
+      "id": "coin-sheet-low",
+      "title": "Не хватает блинкоинов",
+      "caption": "На балансе 10, не хватает 55. «Пополнить» открывает нативное пополнение Блинка через blink:///market/coins",
+      "entry": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share&scenario=low#/map",
+      "steps": [
+        "Нажми кристалл на карте → «выбрать друга» → Соня Лис → «3 месяца» → «оплатить»"
+      ],
       "route": "#/order/:id",
       "theme": "vip",
-      "scroll": {
-        "coin-packs": [
-          0,
-          228
-        ]
-      },
-      "rasterWidth": 360,
-      "rasterHeight": 602,
-      "capturedAt": "2026-12-10T19:01:54.290Z",
-      "source": "838a91c4be5536ff834c3cf8a91e9741f6137945",
-      "prototypeTitle": "купить блинкоины"
-    },
-    {
-      "id": "pay-pack",
-      "title": "Оплата пака",
-      "caption": "CloudPayments показывает сумму пополнения",
+      "prototypeTitle": "Не хватает блинкоинов",
+      "outgoing": "blink:///market/coins",
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:13:32Z",
       "width": 390,
       "height": 844,
-      "images": 2,
       "scroll": {},
-      "route": "#/pack-payment/:id",
-      "rasterWidth": 391,
-      "rasterHeight": 844,
-      "prototypeTitle": "покупка блинкоинов",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "rasterWidth": 390,
+      "rasterHeight": 844
     },
     {
-      "id": "topup-insufficient",
-      "title": "Пака не хватило",
-      "caption": "Коины начислены. Каталог остаётся открыт, заказ ждёт оплаты",
-      "width": 390,
-      "height": 844,
-      "images": 10,
-      "scroll": {},
-      "theme": "vip",
+      "id": "coin-sheet-return",
+      "title": "Возврат после пополнения",
+      "caption": "Открой тот же заказ вручную. Баланс обновился до 65, получатель и срок сохранились. Теперь нажми «подтвердить оплату»",
+      "entry": "https://febirrisameean.github.io/blink-vip-gift-ny/?platform=ios&theme=vip&box=crystal#/map",
+      "steps": [
+        "В «Сценариях демо» выбери «Блинкоины · мало на балансе» в списке «Условия заказа»",
+        "Нажми кристалл на карте → «выбрать друга» → Соня Лис → «3 месяца» → «оплатить»",
+        "Нажми «пополнить», затем вручную вернись через кристалл к тому же заказу",
+        "Для имитации обновления баланса в веб-демо выбери «Демо-баланс» → «65 · ровно цена»"
+      ],
       "route": "#/order/:id",
-      "rasterWidth": 391,
-      "rasterHeight": 844,
-      "prototypeTitle": "купить блинкоины",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
-    },
-    {
-      "id": "order-after-topup",
-      "title": "Отправлено после пополнения",
-      "caption": "После пополнения до нужной суммы коины списываются и появляется заказ",
+      "theme": "vip",
+      "prototypeTitle": "Подтверди оплату",
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:13:08Z",
       "width": 390,
       "height": 844,
-      "images": 4,
       "scroll": {},
-      "theme": "vip",
+      "rasterWidth": 390,
+      "rasterHeight": 844
+    },
+    {
+      "id": "coin-sent-after-return",
+      "title": "Отправлено после подтверждения",
+      "caption": "После явного подтверждения списались 65 блинкоинов, подарок отправлен",
+      "entry": "https://febirrisameean.github.io/blink-vip-gift-ny/?platform=ios&theme=vip&box=crystal#/map",
+      "steps": [
+        "В «Сценариях демо» выбери «Блинкоины · мало на балансе» в списке «Условия заказа»",
+        "Нажми кристалл на карте → «выбрать друга» → Соня Лис → «3 месяца» → «оплатить»",
+        "Нажми «пополнить», затем вручную вернись через кристалл к тому же заказу",
+        "Для имитации обновления баланса в веб-демо выбери «Демо-баланс» → «65 · ровно цена»",
+        "Нажми «подтвердить оплату»"
+      ],
       "route": "#/order/:id",
-      "rasterWidth": 391,
-      "rasterHeight": 844,
+      "theme": "vip",
       "prototypeTitle": "подарок отправлен",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
-    },
-    {
-      "id": "pay-pack-error",
-      "title": "Ошибка пополнения",
-      "caption": "Пак ещё не начислен",
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:13:12Z",
       "width": 390,
       "height": 844,
-      "images": 2,
       "scroll": {},
-      "route": "#/pack-payment/:id",
-      "rasterWidth": 391,
-      "rasterHeight": 844,
-      "prototypeTitle": "покупка блинкоинов",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "rasterWidth": 390,
+      "rasterHeight": 844
     },
     {
-      "id": "retry-pack",
-      "title": "Повтор пополнения",
-      "caption": "Откроется оплата того же пака. Пополнение и списание за подарок происходят по одному разу",
-      "width": 390,
-      "height": 844,
-      "images": 2,
-      "scroll": {},
+      "id": "coin-sheet-payment-error",
+      "title": "Оплата не прошла",
+      "caption": "При ошибке шторка остаётся открытой, баланс 240. «Попробовать ещё раз» повторяет оплату того же заказа",
+      "entry": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share&scenario=coinFailure#/map",
+      "steps": [
+        "Нажми кристалл на карте → «выбрать друга» → Соня Лис → «3 месяца» → «оплатить»",
+        "Нажми «подтвердить оплату»"
+      ],
+      "route": "#/order/:id",
       "theme": "vip",
-      "route": "#/payment-failed/:id",
-      "rasterWidth": 391,
-      "rasterHeight": 844,
-      "prototypeTitle": "оплата не прошла",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "prototypeTitle": "Подтверди оплату",
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:13:24Z",
+      "width": 390,
+      "height": 844,
+      "scroll": {},
+      "rasterWidth": 390,
+      "rasterHeight": 844
     },
     {
       "id": "map-unread",
@@ -985,15 +996,18 @@
       "caption": "Лендинг сообщает, что оплаченные подарки ещё можно активировать",
       "width": 390,
       "height": 844,
-      "images": 28,
+      "images": 29,
       "scroll": {},
       "theme": "vip",
       "route": "#/landing",
-      "rasterWidth": 391,
+      "rasterWidth": 390,
       "rasterHeight": 844,
       "prototypeTitle": "подариподариподариBlink VIPBlink VIPBlink VIP",
-      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-      "capturedAt": "2026-12-10T18:26:28.851Z"
+      "source": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+      "capturedAt": "2026-12-10T20:44:49.729Z",
+      "benefit": "guests"
     }
-  ]
+  ],
+  "prototypeCommit": "1c32affbd2b9c353d6c85845fc2c0100aa7d7532",
+  "publishedVersion": "https://febirrisameean.github.io/blink-vip-gift-ny/version.json"
 }
