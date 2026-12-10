@@ -3,6 +3,7 @@ import {AnnotationMode} from './Annotations.jsx';
 import {GiftBenefitArt} from './GiftBenefitArt.jsx';
 import {VipStar} from './Native.jsx';
 import {useReducedMotion} from './useReducedMotion.js';
+import {VipNicknameText} from './VipNicknameText.jsx';
 
 const stars = [
   [16, 22, 22], [21, 72, 9], [78, 14, 15], [90, 55, 8], [10, 54, 10],
@@ -37,6 +38,18 @@ const benefits = [
 const cycle = 3000;
 
 const revealDuration = 1520;
+
+const vipTitleLines = ['подари', 'Blink VIP'];
+
+export function GiftVipTitle() {
+  const reduced = useReducedMotion();
+  return <h1 className="landing-vip-title">
+    {vipTitleLines.map(line => <span key={line} className="landing-vip-title-line">
+      {line}
+      <VipNicknameText x="50%" y="50%" animate={!reduced}>{line}</VipNicknameText>
+    </span>)}
+  </h1>;
+}
 
 export function GiftReveal({seen, visit, variant, children}) {
   const [opening, setOpening] = useState(() =>

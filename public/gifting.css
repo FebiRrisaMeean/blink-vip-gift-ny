@@ -77,7 +77,7 @@
   position:absolute;
   inset:-12% -36%;
   opacity:.18;
-  background:radial-gradient(ellipse at 50% 44%,#bedcffd9,#aa9bff85 28%,transparent 64%);
+  background:radial-gradient(ellipse at 50% 44%,#c9e3ffe6,#aa9bff96 28%,transparent 64%);
 }
 .whats-new-stars--distant {
   background:url('./assets/whats-new-vip-stars-distant.webp') center/cover no-repeat;
@@ -93,25 +93,25 @@
   opacity:.85;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .whats-new-light::before {animation:whats-new-light-sweep 16s ease-in-out -2s infinite}
-  .whats-new-stars--distant {animation:whats-new-twinkle 9.4s ease-in-out -2.3s infinite}
-  .whats-new-stars--near {animation:whats-new-twinkle 6.7s ease-in-out -4.7s infinite}
-  .whats-new-stars--bright {animation:whats-new-bright-twinkle 8.2s ease-in-out -1.6s infinite}
+  .whats-new-light::before {animation:whats-new-light-sweep 10.67s ease-in-out -2.4s infinite}
+  .whats-new-stars--distant {animation:whats-new-twinkle 6.27s ease-in-out -1.53s infinite}
+  .whats-new-stars--near {animation:whats-new-twinkle 4.47s ease-in-out -3.13s infinite}
+  .whats-new-stars--bright {animation:whats-new-bright-twinkle 5.47s ease-in-out -1.07s infinite}
 }
 @keyframes whats-new-light-sweep {
-  0%,100% {opacity:.24;transform:translate(-28%,-5%)}
-  50% {opacity:.74;transform:translate(28%,5%)}
+  0%,100% {opacity:.19;transform:translate(-28%,-5%)}
+  50% {opacity:.81;transform:translate(28%,5%)}
 }
 @keyframes whats-new-twinkle {
-  0%,100% {opacity:.62}
+  0%,100% {opacity:.55}
   34% {opacity:1}
-  64% {opacity:.46}
-  82% {opacity:.81}
+  64% {opacity:.38}
+  82% {opacity:.85}
 }
 @keyframes whats-new-bright-twinkle {
-  0%,100% {opacity:.75;background-color:#faf8ff}
+  0%,100% {opacity:.69;background-color:#faf8ff}
   32% {opacity:1;background-color:#c1e0ff}
-  67% {opacity:.49;background-color:#e8e6ff}
+  67% {opacity:.36;background-color:#e8e6ff}
 }
 .gift-webview .screen-header {height:45px}
 .gift-webview .header-brand {height:26px;width:82px;padding:5px 9px}
@@ -206,14 +206,15 @@
 
 .gift-webview .landing h1 {font-size:clamp(30px,10cqw,40px);line-height:.94;letter-spacing:-.07em}
 .gift-webview .landing h1 em {margin-top:3px;color:var(--gift-accent);font-size:1.28em}
-.gift-theme--vip .landing h1 em {
-  color:#f1eaff;-webkit-text-stroke:.6px #fff;
-  text-shadow:0 2px #a6a5d4,0 4px 0 #322d57,0 6px 22px #a596ff7a;
+.gift-webview .landing h1.landing-vip-title {
+  font-weight:700;text-shadow:none;
 }
-.gift-theme--vip.gift-webview--landing .landing h1 em {
-  background:linear-gradient(165deg,#fff 20%,#e3e7ff 52%,#e9d8ff 76%,#f1fbff);
-  background-clip:text;color:transparent;-webkit-text-stroke:.6px #ffffffb3;text-shadow:none;
-  filter:drop-shadow(0 2px 0 #322d57) drop-shadow(0 3px 9px #080327);
+.landing-vip-title-line {position:relative;display:block;color:transparent;white-space:nowrap;letter-spacing:-.05em}
+.landing-vip-title-line + .landing-vip-title-line {margin-top:8px;font-size:1.28em;word-spacing:.07em}
+.landing-vip-title-line svg {
+  position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  font:inherit;letter-spacing:inherit;word-spacing:inherit;text-anchor:middle;dominant-baseline:central;
+  stroke-width:.25em;pointer-events:none;
 }
 .gift-webview .landing .landing-intro {
   font-size:clamp(13px,3.6cqw,14px);line-height:1.44;color:var(--gift-secondary);max-width:none;margin:11px auto 0;

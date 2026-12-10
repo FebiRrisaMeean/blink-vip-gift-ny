@@ -1,4 +1,5 @@
-import React, {useEffect, useId, useRef} from 'react';
+import React, {useEffect, useRef} from 'react';
+import {VipNicknameText} from './VipNicknameText.jsx';
 
 const asset = './assets/vip-benefits/';
 
@@ -162,9 +163,6 @@ function NicknameDust() {
 }
 
 function NicknameArt({animate}) {
-  const id = useId();
-  const stroke = `${id}-foil`;
-  const glint = `${id}-glint`;
   return <>
     <div className="benefit-phone">
       <ArtImage file="phone-screen.jpg" style={place(71.68, 127.38, 201.12, 174.1)} />
@@ -183,30 +181,8 @@ function NicknameArt({animate}) {
       </div>
     </div>
     <div style={place(117, 239, 110, 22)}>
-      <svg className="benefit-nickname" width="122" height="22" viewBox="0 0 122 22" style={place(.58, 1.03, 122, 22)}>
-        <defs>
-          <linearGradient id={stroke}>
-            <stop offset="0" stopColor="#b1cbe0" />
-            <stop offset=".18" stopColor="#eaeff3" />
-            <stop offset=".31" stopColor="#c2d4e1" />
-            <stop offset=".49" stopColor="#ffebfa" />
-            <stop offset=".62" stopColor="#fff3fc" />
-            <stop offset=".79" stopColor="#bdb7e2" />
-            <stop offset=".95" stopColor="#deebf6" />
-          </linearGradient>
-          {animate && <linearGradient id={glint} gradientUnits="userSpaceOnUse" x2="200" spreadMethod="repeat">
-            <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="200 0"
-              dur="1.3s" repeatCount="indefinite" />
-            <stop offset="0" stopColor="#fff" stopOpacity="0" />
-            <stop offset=".42" stopColor="#fff" stopOpacity="0" />
-            <stop offset=".50" stopColor="#fff" />
-            <stop offset=".58" stopColor="#fff" stopOpacity="0" />
-            <stop offset="1" stopColor="#fff" stopOpacity="0" />
-          </linearGradient>}
-        </defs>
-        <text x="0" y="13.5" stroke={`url(#${stroke})`}>твоё имя</text>
-        {animate && <text x="0" y="13.5" stroke={`url(#${glint})`}>твоё имя</text>}
-      </svg>
+      <VipNicknameText className="benefit-nickname" width="122" height="22" viewBox="0 0 122 22"
+        style={place(.58, 1.03, 122, 22)} animate={animate}>твоё имя</VipNicknameText>
       <div className="benefit-nickname-star" style={place(87.96, -10, 32, 32, 18.13)}>
         <ArtImage file="star.png" />
       </div>

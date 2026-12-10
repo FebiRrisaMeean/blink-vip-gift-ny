@@ -2,7 +2,7 @@ import React, {useCallback, useContext, useEffect, useRef, useState} from 'react
 import Map from './Map.jsx';
 import Annotations, {AnnotationMode} from './Annotations.jsx';
 import {Avatar, ChatList, DynamicIsland, FriendPicker, GiftMessage, GiftSender, SystemChat, VipStar, WebView, giftStyles} from './Native.jsx';
-import {GiftBenefits, GiftReveal, giftNotes} from './GiftLanding.jsx';
+import {GiftBenefits, GiftReveal, GiftVipTitle, giftNotes} from './GiftLanding.jsx';
 import {Hexes, NewYear} from './MapDestinations.jsx';
 import {apply, currentVip, dateText, delivered, findFriend, findPlan, friends, GIFT_MESSAGE_LIMIT, initialState, plans, price, scenarios} from './model.mjs';
 
@@ -61,14 +61,14 @@ function Rules() {
   </article>;
 }
 
-function Landing({closed, onChoose, giftNote}) {
+function Landing({closed, onChoose, giftNote, theme}) {
   const [note, detail] = giftNotes[giftNote];
   return <Panel variant="landing-panel" action={<>
     <Button onClick={onChoose} disabled={closed}>{closed ? 'продажи завершены' : 'выбрать друга'}</Button>
     <a className="subtle-link" href="#/rules/landing">условия дарения</a>
   </>}>
     <div className="landing">
-      <h1>подари <em>Blink VIP</em></h1>
+      {theme === 'vip' ? <GiftVipTitle /> : <h1>подари <em>Blink VIP</em></h1>}
       <p className="landing-intro">{closed ? 'оплаченные подарки по-прежнему можно активировать'
         : <>сделай другу новогодний подарок,<br />который будет радовать и после{'\u00a0'}праздников</>}</p>
       <div className="landing-note" data-review-label="Плашка о подарке" tabIndex={0}>
@@ -464,7 +464,7 @@ export default function App() {
       <span className="whats-new-stars whats-new-stars--bright" />
     </div>}
     <GiftReveal key={giftStyle} variant={giftStyle}>
-      <Landing closed={state.salesClosed} giftNote={giftNote} onChoose={() => go('friends')} />
+      <Landing closed={state.salesClosed} giftNote={giftNote} theme={theme} onChoose={() => go('friends')} />
     </GiftReveal>
   </WebView>;
   const checkoutError = order?.method === 'coins'
