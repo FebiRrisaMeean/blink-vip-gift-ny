@@ -109,16 +109,18 @@ function PlanPicker({friend, vip, draft, method, select, details, checkout, clos
     </div>
     <fieldset className="plans">
       <legend className="sr-only">Срок подписки</legend>
-      {plans.toReversed().map(plan => {
-        const monthly = plan[method] * 30 / plan.days;
-        return <label className="plan-row" key={plan.days} data-review-label={plan.label}>
+      {plans.toReversed().map(plan => (
+        <label className="plan-row" key={plan.days} data-review-label={plan.label}>
           <input type="radio" name="term" checked={plan.days === draft.days} onChange={() => select(plan.days)} aria-label={plan.label} />
           <span className="plan-term">{plan.label}</span>
-          <span className="plan-month">{method === 'rub'
-            ? <span>{monthPrice.format(monthly)} ₽</span> : <Coin amount={Math.ceil(monthly)} />}<span> / мес</span></span>
+          <span className="plan-month">
+            {method === 'rub'
+              ? price(plan.rub, 'rub')
+              : <><Coin amount={Math.ceil(plan.coins * 30 / plan.days)} /><span> / мес</span></>}
+          </span>
           {plan.discount && <b className="plan-discount">−{plan.discount}%</b>}
-        </label>;
-      })}
+        </label>
+      ))}
     </fieldset>
     <fieldset className="gift-details" disabled={closed}>
       <legend className="sr-only">настройки подарка</legend>

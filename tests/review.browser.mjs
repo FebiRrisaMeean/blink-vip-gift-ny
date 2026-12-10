@@ -217,7 +217,8 @@ try {
         assert.equal(await phone.locator('.gift-theme--' + theme).count(),1);
         assert.equal(await phone.locator('.plan-recipient strong').textContent(),'@misha.sever');
         assert.equal(await phone.locator('.plan-discount').count(),3);
-        assert.match(await phone.locator('.plan-month').first().textContent(), /125 ₽/);
+        const planPrices = await phone.locator('.plan-month').allTextContents();
+        assert.deepEqual(planPrices.map(value => value.replace(/\s/g, ' ')), ['1 499 ₽', '899 ₽', '499 ₽', '199 ₽']);
         assert.deepEqual(await widthAndHeight(button('Назад')), [44,44]);
         assert.deepEqual(await widthAndHeight(button('Закрыть WebView')), [44,44]);
         await frame(preset + '-' + theme + '-plan');
