@@ -62,29 +62,8 @@ a { color: var(--accent); }
 .toolbar-inner {
   display: flex;
   align-items: center;
-  gap: 24px;
-  min-height: 65px;
+  min-height: 57px;
 }
-.platforms {
-  display: flex;
-  flex: none;
-  gap: 4px;
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--background);
-}
-.platforms button {
-  min-height: 36px;
-  padding: 4px 13px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--quiet);
-  cursor: pointer;
-  font-weight: 650;
-}
-.platforms button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .toolbar nav { display: flex; gap: 3px; min-width: 0; overflow-x: auto; scrollbar-width: thin; padding: 6px; }
 .toolbar nav a {
   padding: 8px 10px;
@@ -199,11 +178,9 @@ a { color: var(--accent); }
 #zoom > p { max-width: 45ch; color: var(--quiet); font-size: 13px; overflow-wrap: anywhere; }
 
 @media (max-width: 700px) {
-  :root { --sticky-offset: 117px; }
+  :root { --sticky-offset: 73px; }
   .shell { width: calc(100% - 32px); }
   .hero { gap: 14px; padding-block: 32px; }
-  .toolbar-inner { flex-direction: column; align-items: stretch; gap: 0; padding-top: 5px; }
-  .platforms { align-self: flex-start; }
   .toolbar nav { margin-inline: -6px; }
   .scenario { padding-block: 32px; }
 }

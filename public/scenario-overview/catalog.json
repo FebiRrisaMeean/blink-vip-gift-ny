@@ -1,7 +1,8 @@
 {
-  "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
-  "capturedAt": "2026-12-10T18:26:28.851Z",
-  "viewport": "390 × 844, если размер не указан в кадре",
+  "presetCommit": "3c4d5a38b1760c23814c6b0b5f03fa27be80d883",
+  "presetSource": "838a91c4be5536ff834c3cf8a91e9741f6137945",
+  "prototype": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share#/map",
+  "platform": "iOS",
   "sections": [
     {
       "id": "start",
@@ -26,13 +27,10 @@
         "friends",
         "friends-bottom",
         "friends-search",
+        "friends-no-results",
         "plan-rub",
         "rules",
-        "rules-bottom",
-        "friends-empty",
-        "friends-loading",
-        "friends-error",
-        "friends-no-results"
+        "rules-bottom"
       ]
     },
     {
@@ -61,8 +59,7 @@
         "topup-insufficient",
         "order-after-topup",
         "pay-pack-error",
-        "retry-pack",
-        "topup-standalone-done"
+        "retry-pack"
       ]
     },
     {
@@ -82,8 +79,6 @@
         "gift-renewed",
         "gift-extension",
         "gift-extended",
-        "chat-anonymous",
-        "chat-compact",
         "gift-letter"
       ]
     },
@@ -100,25 +95,6 @@
         "map-closed",
         "landing-closed"
       ]
-    },
-    {
-      "id": "variants",
-      "title": "Оформление и коробки",
-      "frames": [
-        "landing-ny",
-        "box-fuchsia",
-        "box-lime",
-        "note-repeat",
-        "note-extend",
-        "friends-ny",
-        "plan-ny",
-        "order-ny",
-        "gift-ny",
-        "gift-active-ny",
-        "hex",
-        "event-intro",
-        "event-main"
-      ]
     }
   ],
   "frames": [
@@ -126,2115 +102,898 @@
       "id": "map",
       "title": "Карта",
       "caption": "Ледяной кристалл открывает лендинг дарения",
+      "direct": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share#/map",
+      "width": 390,
+      "height": 844,
+      "images": 30,
+      "scroll": {},
       "route": "#/map",
-      "direct": "map",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 30,
-        "scroll": {},
-        "route": "#/map",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 29,
-        "scroll": {},
-        "route": "#/map",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "box-closed",
       "title": "Коробка перед раскрытием",
       "caption": "Первый кадр анимации после входа",
+      "width": 390,
+      "height": 844,
+      "images": 5,
+      "scroll": {},
+      "animation": "crystal",
+      "theme": "vip",
       "route": "#/landing",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 5,
-        "scroll": {},
-        "animation": "crystal",
-        "theme": "vip",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "animation": "crystal",
-        "theme": "vip",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "box-opening",
       "title": "Коробка раскрывается",
       "caption": "Внутренние стенки и частицы видны после подъёма крышки",
+      "width": 390,
+      "height": 844,
+      "images": 5,
+      "scroll": {},
+      "animation": "crystal",
+      "theme": "vip",
       "route": "#/landing",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 5,
-        "scroll": {},
-        "animation": "crystal",
-        "theme": "vip",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "animation": "crystal",
-        "theme": "vip",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "landing",
       "title": "Лендинг дарения",
       "caption": "Кнопка «выбрать друга», условия дарения и первая карточка преимуществ",
+      "direct": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share#/landing",
+      "width": 390,
+      "height": 844,
+      "images": 28,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/landing",
-      "direct": "landing",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 28,
-        "scroll": {},
-        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
-        "theme": "vip",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 28,
-        "scroll": {},
-        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
-        "theme": "vip",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "подариподариподариBlink VIPBlink VIPBlink VIP",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "chats",
       "title": "Чаты до подарка",
       "caption": "В сервисном чате ещё нет подарочного сообщения",
+      "direct": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share#/chats",
+      "width": 390,
+      "height": 844,
+      "images": 21,
+      "scroll": {},
       "route": "#/chats",
-      "direct": "chats",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 21,
-        "scroll": {},
-        "title": "чаты",
-        "route": "#/chats",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 20,
-        "scroll": {},
-        "title": "чаты",
-        "route": "#/chats",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "чаты",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "chat-empty",
       "title": "Сервисный чат до подарка",
       "caption": "Открой «блинк» в списке чатов",
+      "width": 390,
+      "height": 844,
+      "images": 4,
+      "scroll": {},
       "route": "#/chat",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "блинк",
-        "route": "#/chat",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "блинк",
-        "route": "#/chat",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "блинк",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "benefit-nickname",
       "title": "Выделяйся",
       "caption": "Вторая карточка карусели",
+      "width": 390,
+      "height": 844,
+      "images": 28,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/landing",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 28,
-        "scroll": {},
-        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
-        "theme": "vip",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 28,
-        "scroll": {},
-        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
-        "theme": "vip",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "подариподариподариBlink VIPBlink VIPBlink VIP",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "benefit-font",
       "title": "Пиши со стилем",
       "caption": "Третья карточка карусели",
+      "width": 390,
+      "height": 844,
+      "images": 28,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/landing",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 28,
-        "scroll": {},
-        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
-        "theme": "vip",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 28,
-        "scroll": {},
-        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
-        "theme": "vip",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "подариподариподариBlink VIPBlink VIPBlink VIP",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "benefit-stickers",
       "title": "Забирай лимитки",
       "caption": "Четвёртая карточка карусели",
+      "width": 390,
+      "height": 844,
+      "images": 28,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/landing",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 28,
-        "scroll": {},
-        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
-        "theme": "vip",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 28,
-        "scroll": {},
-        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
-        "theme": "vip",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "подариподариподариBlink VIPBlink VIPBlink VIP",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "benefit-seasonal",
       "title": "Сезонная карта",
       "caption": "Пятая карточка карусели",
+      "width": 390,
+      "height": 844,
+      "images": 27,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/landing",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 27,
-        "scroll": {},
-        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
-        "theme": "vip",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 27,
-        "scroll": {},
-        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
-        "theme": "vip",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "подариподариподариBlink VIPBlink VIPBlink VIP",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "friends",
       "title": "Список друзей",
       "caption": "Сверху лучшие друзья. Поиск закреплён внизу",
+      "width": 390,
+      "height": 844,
+      "images": 22,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/friends",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 22,
-        "scroll": {},
-        "title": "кому подаришь?",
-        "theme": "vip",
-        "route": "#/friends",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 21,
-        "scroll": {},
-        "title": "кому подаришь?",
-        "theme": "vip",
-        "route": "#/friends",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "кому подаришь?",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "friends-bottom",
       "title": "Низ списка друзей",
       "caption": "Прокрути список до Руслана Искрова",
-      "route": "#/friends",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 22,
-        "scroll": {
-          "friends-list": [
-            0,
-            360
-          ]
-        },
-        "title": "кому подаришь?",
-        "theme": "vip",
-        "route": "#/friends",
-        "rasterWidth": 391,
-        "rasterHeight": 844
+      "width": 390,
+      "height": 844,
+      "images": 22,
+      "scroll": {
+        "friends-list": [
+          0,
+          360
+        ]
       },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 21,
-        "scroll": {
-          "friends-list": [
-            0,
-            327
-          ]
-        },
-        "title": "кому подаришь?",
-        "theme": "vip",
-        "route": "#/friends",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "theme": "vip",
+      "route": "#/friends",
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "кому подаришь?",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "friends-search",
       "title": "Поиск по нику",
       "caption": "Запрос @dasha.malina находит Дашу Малиновскую-Ветрову",
+      "width": 390,
+      "height": 844,
+      "images": 3,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/friends",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "кому подаришь?",
-        "theme": "vip",
-        "route": "#/friends",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "кому подаришь?",
-        "theme": "vip",
-        "route": "#/friends",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "plan-rub",
-      "title": "Срок и оформление подарка",
-      "caption": "Четыре срока, комментарий до 80 единиц UTF‑16 и переключатель «анонимно»",
-      "route": "#/plan",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "выбери Blink VIPвыбери Blink VIPвыбери Blink VIP",
-        "theme": "vip",
-        "route": "#/plan",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "выбери Blink VIPвыбери Blink VIPвыбери Blink VIP",
-        "theme": "vip",
-        "route": "#/plan",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "rules",
-      "title": "Условия дарения",
-      "caption": "Срок, получение подарка и продление подписки",
-      "route": "#/rules/landing",
-      "direct": "rules/landing",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "условия дарения",
-        "route": "#/rules/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "условия дарения",
-        "route": "#/rules/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "rules-bottom",
-      "title": "Условия при прокрутке",
-      "caption": "Внизу правила разовой оплаты и возврата",
-      "route": "#/rules/landing",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {
-          "screen-main": [
-            0,
-            68
-          ]
-        },
-        "title": "условия дарения",
-        "route": "#/rules/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {
-          "screen-main": [
-            0,
-            35
-          ]
-        },
-        "title": "условия дарения",
-        "route": "#/rules/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "friends-empty",
-      "title": "Нет друзей",
-      "caption": "В демо выбери «Нет друзей»",
-      "route": "#/friends",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "кому подаришь?",
-        "theme": "vip",
-        "route": "#/friends",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "кому подаришь?",
-        "theme": "vip",
-        "route": "#/friends",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "friends-loading",
-      "title": "Загрузка списка",
-      "caption": "В демо выбери «Загрузка»",
-      "route": "#/friends",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "кому подаришь?",
-        "theme": "vip",
-        "route": "#/friends",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 1,
-        "scroll": {},
-        "title": "кому подаришь?",
-        "theme": "vip",
-        "route": "#/friends",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "friends-error",
-      "title": "Ошибка списка",
-      "caption": "В демо выбери «Ошибка загрузки». «Повторить» возвращает список",
-      "route": "#/friends",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "кому подаришь?",
-        "theme": "vip",
-        "route": "#/friends",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 1,
-        "scroll": {},
-        "title": "кому подаришь?",
-        "theme": "vip",
-        "route": "#/friends",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "кому подаришь?",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "friends-no-results",
       "title": "Поиск без результата",
       "caption": "Введи имя, которого нет в списке. Крестик очищает поиск",
+      "width": 390,
+      "height": 844,
+      "images": 3,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/friends",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "кому подаришь?",
-        "theme": "vip",
-        "route": "#/friends",
-        "rasterWidth": 391,
-        "rasterHeight": 844
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "кому подаришь?",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
+    },
+    {
+      "id": "plan-rub",
+      "title": "Срок и оформление подарка",
+      "caption": "Четыре срока, комментарий до 80 единиц UTF‑16 и переключатель «анонимно»",
+      "width": 390,
+      "height": 844,
+      "images": 3,
+      "scroll": {},
+      "theme": "vip",
+      "route": "#/plan",
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "выбери Blink VIPвыбери Blink VIPвыбери Blink VIP",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
+    },
+    {
+      "id": "rules",
+      "title": "Условия дарения",
+      "caption": "Срок, получение подарка и продление подписки",
+      "direct": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share#/rules/landing",
+      "width": 390,
+      "height": 844,
+      "images": 2,
+      "scroll": {},
+      "route": "#/rules/landing",
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "условия дарения",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
+    },
+    {
+      "id": "rules-bottom",
+      "title": "Условия при прокрутке",
+      "caption": "Внизу правила разовой оплаты и возврата",
+      "width": 390,
+      "height": 844,
+      "images": 2,
+      "scroll": {
+        "screen-main": [
+          0,
+          68
+        ]
       },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "кому подаришь?",
-        "theme": "vip",
-        "route": "#/friends",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "route": "#/rules/landing",
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "условия дарения",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "pay-rub",
       "title": "CloudPayments",
       "caption": "Перед подтверждением показаны получатель, срок и сумма",
+      "width": 390,
+      "height": 844,
+      "images": 3,
+      "scroll": {},
       "route": "#/order/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "оплата подарка",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "оплата подарка",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "оплата подарка",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "pay-pending",
       "title": "Подтверждение оплаты",
       "caption": "Пока платёж проверяется, повторное подтверждение недоступно",
+      "width": 390,
+      "height": 844,
+      "images": 3,
+      "scroll": {},
       "route": "#/order/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "оплата подарка",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "оплата подарка",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "оплата подарка",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "order-sending",
       "title": "Подарок отправляется",
       "caption": "Платёж прошёл, сервис ещё доставляет подарок",
+      "width": 390,
+      "height": 844,
+      "images": 3,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/order/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "оплачено, отправляем",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "оплачено, отправляем",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "оплачено, отправляем",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "order-box",
       "title": "Коробка при отправке",
       "caption": "Раскрывается при первом показе отправленного заказа",
+      "width": 390,
+      "height": 844,
+      "images": 5,
+      "scroll": {},
+      "animation": "crystal",
+      "theme": "vip",
       "route": "#/order/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 5,
-        "scroll": {},
-        "animation": "crystal",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "animation": "crystal",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "order-sent",
       "title": "Заказ отправлен",
       "caption": "Подарок уже в чате и ждёт активации",
+      "width": 390,
+      "height": 844,
+      "images": 4,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/order/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "подарок отправлен",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "подарок отправлен",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "подарок отправлен",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "pay-rub-error",
       "title": "Ошибка в CloudPayments",
       "caption": "Закрой платёжный экран, чтобы вернуться в Blink",
+      "width": 390,
+      "height": 844,
+      "images": 3,
+      "scroll": {},
       "route": "#/order/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "оплата подарка",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "оплата подарка",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "оплата подарка",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "retry-rub",
       "title": "Повтор оплаты в Blink",
       "caption": "Открывает CloudPayments для того же заказа. После успеха см. «Заказ отправлен»",
+      "width": 390,
+      "height": 844,
+      "images": 3,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/payment-failed/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "оплата не прошла",
-        "theme": "vip",
-        "route": "#/payment-failed/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "оплата не прошла",
-        "theme": "vip",
-        "route": "#/payment-failed/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "оплата не прошла",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "plan-coins",
       "title": "Срок в блинкоинах",
       "caption": "Демо «Блинкоины». На кадре выбран анонимный подарок с посланием",
+      "width": 390,
+      "height": 844,
+      "images": 9,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/plan",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 9,
-        "scroll": {},
-        "title": "выбери Blink VIPвыбери Blink VIPвыбери Blink VIP",
-        "theme": "vip",
-        "route": "#/plan",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 8,
-        "scroll": {},
-        "title": "выбери Blink VIPвыбери Blink VIPвыбери Blink VIP",
-        "theme": "vip",
-        "route": "#/plan",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "выбери Blink VIPвыбери Blink VIPвыбери Blink VIP",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "order-coins",
       "title": "Отправлено сразу",
       "caption": "При достаточном балансе CloudPayments не появляется",
+      "width": 390,
+      "height": 844,
+      "images": 4,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/order/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "подарок отправлен",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "подарок отправлен",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "подарок отправлен",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "topup",
       "title": "Каталог паков",
       "caption": "«Оплатить» открывает каталог, когда баланса не хватает",
+      "width": 390,
+      "height": 844,
+      "images": 10,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/order/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 10,
-        "scroll": {},
-        "title": "купить блинкоины",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 9,
-        "scroll": {},
-        "title": "купить блинкоины",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "купить блинкоины",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "topup-info",
       "title": "Подсказка о блинкоинах",
       "caption": "Открывается кнопкой «для чего эти монетки?»",
+      "width": 390,
+      "height": 844,
+      "images": 10,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/order/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 10,
-        "scroll": {},
-        "title": "купить блинкоины",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 9,
-        "scroll": {},
-        "title": "купить блинкоины",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "купить блинкоины",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "topup-bottom",
       "title": "Последние паки",
-      "caption": "Прокрутка в компактном пресете 360 × 640 показывает паки с бонусом",
+      "caption": "Прокрути каталог в узком окне до паков с бонусом",
+      "width": 360,
+      "height": 602,
+      "images": 10,
       "route": "#/order/:id",
-      "ios": {
-        "width": 360,
-        "height": 640,
-        "images": 10,
-        "scroll": {
-          "coin-packs": [
-            0,
-            202
-          ]
-        },
-        "title": "купить блинкоины",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 361,
-        "rasterHeight": 640
+      "theme": "vip",
+      "scroll": {
+        "coin-packs": [
+          0,
+          228
+        ]
       },
-      "android": {
-        "width": 360,
-        "height": 640,
-        "images": 9,
-        "scroll": {
-          "coin-packs": [
-            0,
-            164
-          ]
-        },
-        "title": "купить блинкоины",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 361,
-        "rasterHeight": 640
-      }
+      "rasterWidth": 360,
+      "rasterHeight": 602,
+      "capturedAt": "2026-12-10T19:01:54.290Z",
+      "source": "838a91c4be5536ff834c3cf8a91e9741f6137945",
+      "prototypeTitle": "купить блинкоины"
     },
     {
       "id": "pay-pack",
       "title": "Оплата пака",
       "caption": "CloudPayments показывает сумму пополнения",
+      "width": 390,
+      "height": 844,
+      "images": 2,
+      "scroll": {},
       "route": "#/pack-payment/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "покупка блинкоинов",
-        "route": "#/pack-payment/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "покупка блинкоинов",
-        "route": "#/pack-payment/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "покупка блинкоинов",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "topup-insufficient",
       "title": "Пака не хватило",
       "caption": "Коины начислены. Каталог остаётся открыт, заказ ждёт оплаты",
+      "width": 390,
+      "height": 844,
+      "images": 10,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/order/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 10,
-        "scroll": {},
-        "title": "купить блинкоины",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 9,
-        "scroll": {},
-        "title": "купить блинкоины",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "купить блинкоины",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "order-after-topup",
       "title": "Отправлено после пополнения",
       "caption": "После пополнения до нужной суммы коины списываются и появляется заказ",
+      "width": 390,
+      "height": 844,
+      "images": 4,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/order/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "подарок отправлен",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "подарок отправлен",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "подарок отправлен",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "pay-pack-error",
       "title": "Ошибка пополнения",
       "caption": "Пак ещё не начислен",
+      "width": 390,
+      "height": 844,
+      "images": 2,
+      "scroll": {},
       "route": "#/pack-payment/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "покупка блинкоинов",
-        "route": "#/pack-payment/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "покупка блинкоинов",
-        "route": "#/pack-payment/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "покупка блинкоинов",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "retry-pack",
       "title": "Повтор пополнения",
       "caption": "Откроется оплата того же пака. Пополнение и списание за подарок происходят по одному разу",
+      "width": 390,
+      "height": 844,
+      "images": 2,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/payment-failed/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "оплата не прошла",
-        "theme": "vip",
-        "route": "#/payment-failed/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "оплата не прошла",
-        "theme": "vip",
-        "route": "#/payment-failed/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "topup-standalone-done",
-      "title": "Баланс пополнен",
-      "caption": "Открой каталог по ссылке, выбери пак и подтверди покупку. «Готово» вернёт в каталог",
-      "route": "#/pack-payment/:id",
-      "direct": "coins",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "баланс пополнен",
-        "theme": "vip",
-        "route": "#/pack-payment/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "баланс пополнен",
-        "theme": "vip",
-        "route": "#/pack-payment/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "оплата не прошла",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "map-unread",
       "title": "Непрочитанное на карте",
       "caption": "После «готово» у вкладки чатов появляется счётчик",
+      "width": 390,
+      "height": 844,
+      "images": 30,
+      "scroll": {},
       "route": "#/map",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 30,
-        "scroll": {},
-        "route": "#/map",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 29,
-        "scroll": {},
-        "route": "#/map",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "chats-unread",
       "title": "Непрочитанное в списке чатов",
       "caption": "Открой сервисный диалог «блинк»",
+      "width": 390,
+      "height": 844,
+      "images": 21,
+      "scroll": {},
       "route": "#/chats",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 21,
-        "scroll": {},
-        "title": "чаты",
-        "route": "#/chats",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 20,
-        "scroll": {},
-        "title": "чаты",
-        "route": "#/chats",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "чаты",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "chat-gift",
       "title": "Сообщение о подарке",
-      "caption": "Для этого вида выбери «Подарок в чате» → «С аватаром и посланием»",
+      "caption": "В чате видны срок и кнопка «открыть подарок»",
+      "width": 390,
+      "height": 844,
+      "images": 4,
       "route": "#/chat/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 5,
-        "scroll": {},
-        "title": "блинк",
-        "route": "#/chat/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "блинк",
-        "route": "#/chat/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "scroll": {},
+      "rasterWidth": 390,
+      "rasterHeight": 844,
+      "capturedAt": "2026-12-10T19:01:58.485Z",
+      "source": "838a91c4be5536ff834c3cf8a91e9741f6137945",
+      "prototypeTitle": "блинк "
     },
     {
       "id": "gift-box",
       "title": "Первое открытие получателем",
       "caption": "Сначала коробка, затем кнопка активации",
+      "width": 390,
+      "height": 844,
+      "images": 5,
+      "scroll": {},
+      "animation": "crystal",
+      "theme": "vip",
       "route": "#/gift/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 5,
-        "scroll": {},
-        "animation": "crystal",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "animation": "crystal",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "gift-new",
       "title": "Новый VIP ждёт активации",
       "caption": "Для Тима Вьюгина. Подписка начнётся после нажатия «активировать»",
+      "width": 390,
+      "height": 844,
+      "images": 4,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/gift/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "тебе подарили Blink VIP",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "тебе подарили Blink VIP",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "тебе подарили Blink VIP",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "gift-activating",
       "title": "Активация в процессе",
       "caption": "Кнопка недоступна до подтверждения",
+      "width": 390,
+      "height": 844,
+      "images": 4,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/gift/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "активируем Blink VIP",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "активируем Blink VIP",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "активируем Blink VIP",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "gift-active",
       "title": "Новый VIP активирован",
       "caption": "Показана дата окончания. Автопродление выключено",
+      "width": 390,
+      "height": 844,
+      "images": 4,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/gift/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "Blink VIP активирован",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "Blink VIP активирован",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "Blink VIP активирован",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "order-active",
       "title": "Статус у дарителя",
-      "caption": "После активации в «Заказе дарителя» появится новый статус",
+      "caption": "После активации в «Заказе дарителя» в демо появится новый статус",
+      "width": 390,
+      "height": 844,
+      "images": 4,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/order/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "подарок активирован",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "подарок активирован",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "подарок активирован",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "gift-missing",
       "title": "Подарок недоступен",
       "caption": "Так выглядит недействительная ссылка или ссылка на заказ, которого нет в этом браузере",
+      "direct": "https://febirrisameean.github.io/blink-vip-gift-ny/?view=share#/gift/missing",
+      "width": 390,
+      "height": 844,
+      "images": 3,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/gift/missing",
-      "direct": "gift/missing",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "подарок недоступен",
-        "theme": "vip",
-        "route": "#/gift/missing",
-        "rasterWidth": 391,
-        "rasterHeight": 844,
-        "capturedAt": "2026-12-10T18:49:30.348Z"
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "подарок недоступен",
-        "theme": "vip",
-        "route": "#/gift/missing",
-        "rasterWidth": 391,
-        "rasterHeight": 844,
-        "capturedAt": "2026-12-10T18:49:31.492Z"
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "capturedAt": "2026-12-10T18:49:30.348Z",
+      "prototypeTitle": "подарок недоступен",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374"
     },
     {
       "id": "gift-renewal",
       "title": "Продление с автосписанием",
       "caption": "У Миши ближайшее списание сдвинется на 90 дней",
+      "width": 390,
+      "height": 844,
+      "images": 4,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/gift/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "тебе подарили Blink VIP",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "тебе подарили Blink VIP",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "тебе подарили Blink VIP",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "gift-renewed",
       "title": "Новая дата списания",
       "caption": "12 апреля 2027 года. Период и цена сохранены — 199 ₽ за 30 дней",
+      "width": 390,
+      "height": 844,
+      "images": 4,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/gift/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "Blink VIP продлён",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "Blink VIP продлён",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "Blink VIP продлён",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "gift-extension",
       "title": "Продление без автосписания",
       "caption": "У Леры к действующему VIP добавятся 180 дней",
+      "width": 390,
+      "height": 844,
+      "images": 4,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/gift/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "тебе подарили Blink VIP",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "тебе подарили Blink VIP",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "тебе подарили Blink VIP",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "gift-extended",
       "title": "VIP продлён",
       "caption": "Дата окончания изменилась. Автопродление выключено",
+      "width": 390,
+      "height": 844,
+      "images": 4,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/gift/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "Blink VIP продлён",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "Blink VIP продлён",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "chat-anonymous",
-      "title": "Анонимный подарок",
-      "caption": "Скрыты имя и аватар. Послание остаётся",
-      "route": "#/chat/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 6,
-        "scroll": {
-          "dialog-history": [
-            0,
-            92
-          ]
-        },
-        "title": "блинк",
-        "route": "#/chat/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 5,
-        "scroll": {
-          "dialog-history": [
-            0,
-            69
-          ]
-        },
-        "title": "блинк",
-        "route": "#/chat/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "chat-compact",
-      "title": "Компактное сообщение",
-      "caption": "В текущем прототипе по умолчанию скрыты отправитель и послание. Этот вид можно выбрать в настройке «Подарок в чате»",
-      "route": "#/chat/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "блинк",
-        "route": "#/chat/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "блинк",
-        "route": "#/chat/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "Blink VIP продлён",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "gift-letter",
       "title": "Послание раскрыто",
-      "caption": "Кадр 360 × 640. В короткой оболочке текст можно раскрыть и свернуть",
+      "caption": "Послание видно после открытия подарка. В узком окне длинный текст можно раскрыть и свернуть",
+      "width": 360,
+      "height": 640,
+      "images": 3,
       "route": "#/gift/:id",
-      "ios": {
-        "width": 360,
-        "height": 640,
-        "images": 3,
-        "scroll": {},
-        "title": "тебе подарили Blink VIP",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 361,
-        "rasterHeight": 640
-      },
-      "android": {
-        "width": 360,
-        "height": 640,
-        "images": 3,
-        "scroll": {},
-        "title": "тебе подарили Blink VIP",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 361,
-        "rasterHeight": 640
-      }
+      "theme": "vip",
+      "scroll": {},
+      "rasterWidth": 360,
+      "rasterHeight": 640,
+      "capturedAt": "2026-12-10T19:02:00.082Z",
+      "source": "838a91c4be5536ff834c3cf8a91e9741f6137945",
+      "prototypeTitle": "тебе подарили Blink VIP"
     },
     {
       "id": "gift-refunding",
       "title": "Старая ссылка во время возврата",
       "caption": "Вторая вкладка с подарком, открытым до подтверждения в первой. Пока возврат выполняется, активация уже недоступна",
+      "width": 390,
+      "height": 844,
+      "images": 3,
       "route": "#/gift/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "подарок недоступен",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "подарок недоступен",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "theme": "vip",
+      "scroll": {},
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "capturedAt": "2026-12-10T19:02:00.162Z",
+      "source": "838a91c4be5536ff834c3cf8a91e9741f6137945",
+      "prototypeTitle": "подарок недоступен"
     },
     {
       "id": "order-refunding",
       "title": "Возврат у дарителя",
       "caption": "В заказе указано, что подарок недоступен для активации",
+      "width": 390,
+      "height": 844,
+      "images": 4,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/order/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "возврат выполняется",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "возврат выполняется",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "возврат выполняется",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "chat-refunded",
       "title": "Возврат в чате",
       "caption": "Исходное сообщение обновилось, кнопка исчезла",
+      "width": 390,
+      "height": 844,
+      "images": 4,
       "route": "#/chat/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 6,
-        "scroll": {
-          "dialog-history": [
-            0,
-            76
-          ]
-        },
-        "title": "блинк",
-        "route": "#/chat/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 5,
-        "scroll": {
-          "dialog-history": [
-            0,
-            53
-          ]
-        },
-        "title": "блинк",
-        "route": "#/chat/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "scroll": {},
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "capturedAt": "2026-12-10T19:02:02.684Z",
+      "source": "838a91c4be5536ff834c3cf8a91e9741f6137945",
+      "prototypeTitle": "блинк "
     },
     {
       "id": "gift-refunded",
       "title": "Старая ссылка после возврата",
       "caption": "После возврата экран так и остаётся недоступным",
+      "width": 390,
+      "height": 844,
+      "images": 3,
       "route": "#/gift/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "подарок недоступен",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "подарок недоступен",
-        "theme": "vip",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "theme": "vip",
+      "scroll": {},
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "capturedAt": "2026-12-10T19:02:02.604Z",
+      "source": "838a91c4be5536ff834c3cf8a91e9741f6137945",
+      "prototypeTitle": "подарок недоступен"
     },
     {
       "id": "order-refunded",
       "title": "Возврат завершён",
       "caption": "У дарителя виден статус «оплата возвращена»",
+      "width": 390,
+      "height": 844,
+      "images": 4,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/order/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "оплата возвращена",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "оплата возвращена",
-        "theme": "vip",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "оплата возвращена",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "closed-checkout",
       "title": "Неоплаченный заказ закрыт",
       "caption": "После завершения продаж подтверждение оплаты недоступно",
+      "width": 390,
+      "height": 844,
+      "images": 3,
+      "scroll": {},
       "route": "#/order/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "продажи завершены",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "продажи завершены",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "продажи завершены",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "map-closed",
       "title": "Карта после завершения продаж",
       "caption": "Кристалл дарения исчез с карты",
+      "width": 390,
+      "height": 844,
+      "images": 28,
+      "scroll": {},
       "route": "#/map",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 28,
-        "scroll": {},
-        "route": "#/map",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 27,
-        "scroll": {},
-        "route": "#/map",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     },
     {
       "id": "landing-closed",
       "title": "Ранее открытый лендинг",
       "caption": "Лендинг сообщает, что оплаченные подарки ещё можно активировать",
+      "width": 390,
+      "height": 844,
+      "images": 28,
+      "scroll": {},
+      "theme": "vip",
       "route": "#/landing",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 28,
-        "scroll": {},
-        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
-        "theme": "vip",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 28,
-        "scroll": {},
-        "title": "подариподариподариBlink VIPBlink VIPBlink VIP",
-        "theme": "vip",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "landing-ny",
-      "title": "Новогодний лендинг",
-      "caption": "Та же последовательность дарения в другом оформлении",
-      "route": "#/landing",
-      "direct": "landing",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 28,
-        "scroll": {},
-        "title": "подари Blink VIP",
-        "theme": "ny",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 28,
-        "scroll": {},
-        "title": "подари Blink VIP",
-        "theme": "ny",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "box-fuchsia",
-      "title": "Фуксия и золото",
-      "caption": "Выбери этот вариант коробки в демо",
-      "route": "#/landing",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "animation": "fuchsia",
-        "theme": "ny",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "animation": "fuchsia",
-        "theme": "ny",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "box-lime",
-      "title": "Лайм и изумруд",
-      "caption": "Выбери этот вариант коробки в демо",
-      "route": "#/landing",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "animation": "lime",
-        "theme": "ny",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "animation": "lime",
-        "theme": "ny",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "note-repeat",
-      "title": "Плашка о повторном дарении",
-      "caption": "В «Тексте плашки» выбери «можно подарить несколько раз»",
-      "route": "#/landing",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 28,
-        "scroll": {},
-        "title": "подари Blink VIP",
-        "theme": "ny",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 28,
-        "scroll": {},
-        "title": "подари Blink VIP",
-        "theme": "ny",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "note-extend",
-      "title": "Плашка для друзей с VIP",
-      "caption": "В «Тексте плашки» выбери «можно подарить другу с Blink VIP»",
-      "route": "#/landing",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 28,
-        "scroll": {},
-        "title": "подари Blink VIP",
-        "theme": "ny",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 28,
-        "scroll": {},
-        "title": "подари Blink VIP",
-        "theme": "ny",
-        "route": "#/landing",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "friends-ny",
-      "title": "Новогодний список друзей",
-      "caption": "После лендинга нажми «выбрать друга»",
-      "route": "#/friends",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 22,
-        "scroll": {},
-        "title": "кому подаришь?",
-        "theme": "ny",
-        "route": "#/friends",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 21,
-        "scroll": {},
-        "title": "кому подаришь?",
-        "theme": "ny",
-        "route": "#/friends",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "plan-ny",
-      "title": "Новогодний выбор срока",
-      "caption": "Нажми на друга в списке",
-      "route": "#/plan",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 3,
-        "scroll": {},
-        "title": "выбери Blink VIP",
-        "theme": "ny",
-        "route": "#/plan",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 2,
-        "scroll": {},
-        "title": "выбери Blink VIP",
-        "theme": "ny",
-        "route": "#/plan",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "order-ny",
-      "title": "Новогодний результат отправки",
-      "caption": "Появляется после оплаты подарка",
-      "route": "#/order/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "подарок отправлен",
-        "theme": "ny",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "подарок отправлен",
-        "theme": "ny",
-        "route": "#/order/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "gift-ny",
-      "title": "Новогодний экран получения",
-      "caption": "Открой отправленный подарок в чате",
-      "route": "#/gift/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "тебе подарили Blink VIP",
-        "theme": "ny",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "тебе подарили Blink VIP",
-        "theme": "ny",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "gift-active-ny",
-      "title": "Новогодний результат активации",
-      "caption": "Активация завершена, видна дата окончания VIP",
-      "route": "#/gift/:id",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "Blink VIP активирован",
-        "theme": "ny",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 4,
-        "scroll": {},
-        "title": "Blink VIP активирован",
-        "theme": "ny",
-        "route": "#/gift/:id",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "hex",
-      "title": "Гексы",
-      "caption": "Самостоятельный экран ячеек карты",
-      "route": "#/hex",
-      "direct": "hex",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 73,
-        "scroll": {},
-        "title": "выбери гексы",
-        "route": "#/hex",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 72,
-        "scroll": {},
-        "title": "выбери гексы",
-        "route": "#/hex",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "event-intro",
-      "title": "Новогодняя ситуативка",
-      "caption": "Вступление. «Пропустить» открывает задания",
-      "route": "#/event",
-      "direct": "event",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 1,
-        "scroll": {},
-        "title": "каждый день —новый факт о тебев 2026-м",
-        "route": "#/event",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 0,
-        "scroll": {},
-        "title": "каждый день —новый факт о тебев 2026-м",
-        "route": "#/event",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
-    },
-    {
-      "id": "event-main",
-      "title": "Задания и календарь",
-      "caption": "Экран ситуативки после вступления",
-      "route": "#/event/main",
-      "direct": "event/main",
-      "ios": {
-        "width": 390,
-        "height": 844,
-        "images": 12,
-        "scroll": {},
-        "title": "задания",
-        "route": "#/event/main",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      },
-      "android": {
-        "width": 390,
-        "height": 844,
-        "images": 11,
-        "scroll": {},
-        "title": "задания",
-        "route": "#/event/main",
-        "rasterWidth": 391,
-        "rasterHeight": 844
-      }
+      "rasterWidth": 391,
+      "rasterHeight": 844,
+      "prototypeTitle": "подариподариподариBlink VIPBlink VIPBlink VIP",
+      "source": "a83bb23868a5bbd152ce0c95f05ebcaca313d374",
+      "capturedAt": "2026-12-10T18:26:28.851Z"
     }
   ]
 }
