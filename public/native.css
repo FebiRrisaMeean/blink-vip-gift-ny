@@ -1,3 +1,12 @@
+@font-face {
+  font-family:"Montserrat iOS";src:url('./fonts/Montserrat-iOS-8-SemiBold.ttf') format('truetype');
+  font-style:normal;font-weight:600;font-display:swap;
+}
+@font-face {
+  font-family:"Montserrat iOS";src:url('./fonts/Montserrat-iOS-8-Bold.ttf') format('truetype');
+  font-style:normal;font-weight:700;font-display:swap;
+}
+
 .native-screen,.webview {
   --status-height:47px;
   --home-height:34px;
@@ -262,7 +271,7 @@ button.chat-list-row:hover,button.chat-list-row:focus-visible {background:#24242
 .chat-gift .chat-bubble {width:auto;max-width:100%;background:#000;border:1px solid #242424}
 .chat-gift .message-button {
   display:flex;align-items:center;justify-content:center;min-height:36px;padding-inline:10px;background:#fff;
-  color:#000;margin-top:8px;border-radius:12px;font:700 12px/1.2 Montserrat,Inter,sans-serif;text-transform:uppercase;
+  color:#000;margin-top:8px;border-radius:12px;font:700 12px/1.2 "Montserrat iOS",Montserrat,Inter,sans-serif;text-transform:uppercase;
 }
 .message-button-arrow {flex:none;width:16px;height:16px;background:currentColor;mask:url('./assets/glyph_arrow_right_up_16-ios.png') center/contain no-repeat}
 .message-button-label {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -417,7 +426,9 @@ button.chat-list-row:hover,button.chat-list-row:focus-visible {background:#24242
 }
 
 /* iOS list nickname and the compact 46 pt avatar decoration. */
-:is(.picker-row,.chat-list-row) .friend-name[data-native-vip] {font-size:16px;line-height:20px}
+:is(.picker-row,.chat-list-row) .friend-name[data-native-vip] {
+  font:600 16px/20px "Montserrat iOS",Montserrat,Inter,sans-serif;
+}
 .vip-nickname {position:relative;display:inline-block;font:inherit}
 .vip-nickname-reserve {display:block;visibility:visible;color:transparent;overflow:hidden;white-space:nowrap}
 .vip-nickname svg {

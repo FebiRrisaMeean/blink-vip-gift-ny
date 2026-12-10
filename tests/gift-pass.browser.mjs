@@ -93,6 +93,21 @@ async function run({platform, size, theme, payment, person, term, extend, renewa
     else assert.equal(await message.textContent(),letter);
   }
 
+  async function checkVipRow(row) {
+    if (platform === 'android') {
+      assert.equal(await row.locator('.vip-particles i').count(),20);
+      return;
+    }
+    assert.equal(await row.locator('.vip-avatar-sparkles').getAttribute('data-tracks'),'82');
+    const typography = await row.locator('.vip-nickname svg').evaluate(async node => {
+      await document.fonts.ready;
+      const style = getComputedStyle(node);
+      return [style.fontFamily.split(',')[0].replaceAll('"',''),style.fontSize,style.fontWeight,
+        document.fonts.check('600 16px "Montserrat iOS"','соня лис')];
+    });
+    assert.deepEqual(typography,['Montserrat iOS','16px','600',true]);
+  }
+
   try {
     await page.goto(url + '?platform=' + platform + '#/map');
     await demo.getByLabel('Размер экрана').selectOption(size);
@@ -117,8 +132,7 @@ async function run({platform, size, theme, payment, person, term, extend, renewa
     const sonya = phone.locator('.picker-row').filter({hasText:/соня лис/i}).first();
     await sonya.waitFor();
     assert.equal(await sonya.locator('.friend-name[data-vip="true"]').count(),1);
-    if (platform === 'ios') assert.equal(await sonya.locator('.vip-avatar-sparkles').getAttribute('data-tracks'),'82');
-    else assert.equal(await sonya.locator('.vip-particles i').count(),20);
+    await checkVipRow(sonya);
     assert.equal(await phone.locator('.sheet-handle').count(),0);
     await shot('picker');
     await phone.getByRole('button',{name:new RegExp(person,'i')}).first().click();
@@ -166,8 +180,7 @@ async function run({platform, size, theme, payment, person, term, extend, renewa
     }
     const row = phone.locator('.chat-list-row').filter({hasText:/соня лис/i});
     assert.equal(await row.locator('.chat-row-unread').count(),0);
-    if (platform === 'ios') assert.equal(await row.locator('.vip-avatar-sparkles').getAttribute('data-tracks'),'82');
-    else assert.equal(await row.locator('.vip-particles i').count(),20);
+    await checkVipRow(row);
     await shot('chats-unread-a');
     await page.waitForTimeout(240);
     await shot('chats-unread-b');
@@ -187,9 +200,9 @@ async function run({platform, size, theme, payment, person, term, extend, renewa
     assert.equal(await open.evaluate(node => getComputedStyle(node).borderRadius),'12px');
     const typography = await open.evaluate(node => {
       const style = getComputedStyle(node);
-      return [style.fontFamily.split(',')[0],style.fontSize,style.fontWeight,style.textTransform,style.paddingLeft];
+      return [style.fontFamily.split(',')[0].replaceAll('"',''),style.fontSize,style.fontWeight,style.textTransform,style.paddingLeft];
     });
-    assert.deepEqual(typography,['Montserrat','12px','700','uppercase','10px']);
+    assert.deepEqual(typography,['Montserrat iOS','12px','700','uppercase','10px']);
     const actionRect = await open.boundingBox();
     const bubbleRect = await bubble.locator('.chat-bubble').boundingBox();
     assert.deepEqual([actionRect.x,actionRect.width],[bubbleRect.x,bubbleRect.width]);
