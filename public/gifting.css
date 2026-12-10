@@ -298,10 +298,19 @@
 .native-chats .tab-icon.avatar-icon img,.map-screen .tab-icon.avatar-icon img {filter:none;object-fit:cover}
 .native-chats--android .chat-row-copy .vip-star,.web-picker .picker-row-copy .vip-star {width:17px;height:17px}
 
-.gift-webview .screen-main.gift-plan {display:flex;flex-direction:column;padding-bottom:6px}
+.gift-webview .screen-main.gift-plan {display:flex;flex-direction:column;padding-block:0 6px}
 .screen-main.gift-plan > * {flex-shrink:0}
+.gift-plan .screen-heading {display:flex;align-items:center;margin:0 0 16px}
 .gift-plan .screen-heading h1 {font-size:clamp(26px,8cqw,31px);color:var(--gift-text)}
 .gift-plan .screen-heading .landing-vip-title {font-size:clamp(20px,7.5cqw,30px)}
+.gift-footer-actions {
+  display:grid;grid-template-columns:var(--webview-control-size) minmax(0,1fr);align-items:center;gap:8px;
+}
+.gift-footer-back {
+  display:grid;place-items:center;height:var(--webview-control-size);border:1px solid var(--gift-stroke);
+  border-radius:16px;background:var(--gift-surface);color:var(--gift-text);
+}
+.gift-footer-back:hover {background:var(--gift-selected)}
 .gift-plan .plan-recipient {
   color:var(--gift-text);
   border:1px solid #dce0ff40;
@@ -430,11 +439,6 @@
 .map-screen .map-entry::before {border-color:#e4deff}
 .map-screen .map-entry img {filter:drop-shadow(0 2px 2px #27227d85)}
 
-.gift-plan .screen-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 16px}
-.gift-plan .screen-heading::after {
-  content:"";flex:none;width:32px;height:32px;rotate:12deg;
-  background:url('./assets/gift-crystal-ny.png') center/contain no-repeat;
-}
 .gift-details {
   display:grid;gap:8px;min-width:0;margin:auto 0 0;padding:10px 12px;
   border:1px solid var(--gift-stroke);border-radius:18px;background:var(--gift-surface);

@@ -100,9 +100,14 @@ function PlanPicker({friend, vip, draft, method, select, details, checkout, clos
   const selected = findPlan(draft.days);
   return <Panel title="выбери Blink VIP" variant="gift-plan" vipTitle={theme === 'vip'}
     action={<>
-      <Button onClick={checkout} disabled={closed} kind="price-button" reviewLabel="К оплате">
-        к оплате {method === 'rub' ? <span>{price(selected.rub, 'rub')}</span> : <Coin amount={selected.coins} />}
-      </Button>
+      <div className="gift-footer-actions">
+        <button type="button" className="gift-footer-back" aria-label="Назад" onClick={() => go('friends')}>
+          <span className="webview-chevron" aria-hidden />
+        </button>
+        <Button onClick={checkout} disabled={closed} kind="price-button" reviewLabel="К оплате">
+          к оплате {method === 'rub' ? <span>{price(selected.rub, 'rub')}</span> : <Coin amount={selected.coins} />}
+        </Button>
+      </div>
       <a href="#/rules/plan" className="subtle-link">условия дарения</a>
     </>}>
     <div className="summary plan-recipient" data-review-label="Получатель">
@@ -445,7 +450,7 @@ export default function App() {
   const closeGift = () => delivered(order) ? go('chat', order.id) : go('chats');
   const webview = (children, close = closeToMap) => <WebView platform={platform} close={close}>{children}</WebView>;
   const giftThemeClass = `gift-webview gift-theme--${theme}`;
-  const giftWebView = (children, back, close = closeToMap) => <WebView platform={platform} close={close} back={back}
+  const giftWebView = (children, close = closeToMap) => <WebView platform={platform} close={close}
     className={giftThemeClass}>{children}</WebView>;
 
   useEffect(() => {
@@ -500,7 +505,7 @@ export default function App() {
         <PlanPicker friend={friend} vip={vipIds.includes(friend.id)} draft={state.draft}
           method={method} closed={state.salesClosed} theme={theme}
           select={days => update({type: 'select-plan', days})} details={update} checkout={checkout} />
-      </>, () => go('friends')) : landing();
+      </>) : landing();
       break;
     case 'rules':
       content = webview(<Panel title="условия дарения" back={() => order ? go('order', order.id) : go(orderId === 'plan' ? 'plan' : 'landing')}><Rules /></Panel>);
@@ -529,7 +534,7 @@ export default function App() {
       const recipient = <Recipient order={order} vip={vip} onBack={closeGift} activate={() => update({type: 'activate', id: order.id})} />;
       content = giftWebView(order?.status === 'sent'
         ? reveal('gift/' + order.id, recipient, theme === 'vip' ? 'crystal' : 'fuchsia')
-        : recipient, undefined, closeGift);
+        : recipient, closeGift);
       break;
     }
     case 'hex':
