@@ -98,25 +98,7 @@
 .native-search input::-webkit-search-cancel-button {appearance:none}
 .native-search input::placeholder {color:#ffffff80;opacity:1}
 .native-search .clear {display:grid;place-items:center;color:#bbb;width:30px;flex:none}
-.native-picker {background:#000}
-.native-picker .native-status {
-  color:#0d0b18;background:linear-gradient(110deg,#e5a6f9,#abb7fe 55%,#91e6f4);
-}
-.native-picker .status-indicators {filter:brightness(0)}
-.picker-sheet {
-  position:relative;display:flex;flex:1 1 0;flex-direction:column;min-height:0;
-  border-radius:40px 40px 0 0;background:#000;
-}
-.native-picker .native-status::after {
-  position:absolute;top:100%;left:0;right:0;height:40px;content:"";
-  background:inherit;
-}
-.native-picker--ios .picker-sheet {margin-top:9px}
-.native-picker--android .native-status {color:#fff;background:#000}
-.native-picker--android .status-indicators {filter:brightness(0) invert(1)}
-.native-picker--android .picker-sheet {border-radius:0}
-.native-picker--android .picker-header {display:flex;align-items:flex-end;min-height:86px;padding:0 16px 16px}
-.picker-header {display:flex;align-items:center;height:82px;flex:none;padding:3px 16px 0}
+.picker-header {display:flex;align-items:center;height:86px;flex:none;padding:0 62px 0 16px}
 .picker-header h1 {font-size:28px;letter-spacing:-.02em}
 .friends-list {flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 0 8px}
 .picker-group + .picker-group {padding-top:20px}
@@ -127,34 +109,17 @@
 .picker-group--top h2 strong {
   background:linear-gradient(90deg,#77e8ff,#f6a9fb);background-clip:text;color:transparent;
 }
-.picker-group h2 span {color:#fff}
 .picker-row {
   display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;align-items:center;width:100%;
   min-height:62px;padding:8px 16px;text-align:left;background:#000;
 }
 .picker-row:hover,.picker-row:focus-visible {background:#1b1b1b}
-.native-picker--ios .picker-row {min-height:64px}
 .picker-row-copy,.chat-row-copy {display:grid;gap:2px;min-width:0}
 .picker-row strong,.chat-list-row strong {font-size:15px;line-height:1.25;font-family:Montserrat,Inter,sans-serif;font-weight:600;overflow-wrap:anywhere}
 .picker-row small,.chat-list-row small {font-size:13px;color:#a2a2a6;line-height:1.3}
 .picker-row .is-online {color:#a5d9ff}
-.picker-footer {position:relative;display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:10px;flex:none;padding:0 16px 17px}
-.picker-footer .native-square {height:47px;background:#ffffff1f;border:1px solid #ffffff38;color:#ffffff80}
-.picker-footer--editing,.picker-footer--error {grid-template-columns:minmax(0,1fr)}
-.picker-footer--editing::before {
-  content:"";pointer-events:none;position:absolute;inset:-18px 0 calc(-1 * var(--home-height));
-  background:radial-gradient(ellipse at 73% 100%,#ff53df9c,transparent 65%),
-    radial-gradient(ellipse at 8% 100%,#b7bb4592,transparent 62%);
-}
+.picker-footer {position:relative;display:grid;grid-template-columns:minmax(0,1fr);flex:none;padding:7px 16px 8px}
 .picker-footer .native-search {position:relative}
-.native-picker--android .picker-footer {padding-bottom:24px}
-.native-picker--android .native-search {
-  height:46px;border:1.5px solid transparent;
-  background:linear-gradient(#262626,#262626) padding-box,linear-gradient(110deg,#ffffff66,#ffffff17,#ffffff40) border-box;
-}
-.native-picker--android .picker-footer .native-square {height:46px;color:#ffffffcc}
-.picker-footer--error {padding:0 24px 22px}
-.native-picker--android .picker-footer--error {padding-bottom:22px}
 .picker-retry {
   min-height:56px;border-radius:20px;background:#fff;color:#111;
   font:700 14px Montserrat,Inter,sans-serif;text-transform:uppercase;
@@ -173,15 +138,6 @@
 .picker-empty img {margin-bottom:20px}
 .picker-empty strong {font-family:Montserrat,Inter,sans-serif;font-size:24px;line-height:1.15}
 .picker-empty p {font-size:16px;color:#878787;line-height:1.35}
-.native-picker--ios .picker-empty {
-  position:absolute;inset:max(82px,calc(50% - 49px)) 0 auto;height:auto;min-height:0;
-}
-.native-picker--ios .picker-empty p {
-  font:400 17px/1.2 system-ui,sans-serif;
-  letter-spacing:.00099em;
-}
-.native-picker--ios .picker-empty img {margin-bottom:21px}
-.native-picker--ios .picker-empty--error {top:max(82px,calc(50% - 22px))}
 
 .native-chats,.native-dialog {background:#000}
 .native-chats::before {
@@ -429,7 +385,7 @@ button.chat-list-row:hover,button.chat-list-row:focus-visible {background:#24242
 }
 
 /* iOS list nickname and the compact 46 pt avatar decoration. */
-:is(.picker-row,.chat-list-row) .friend-name[data-native-vip] {
+.chat-list-row .friend-name[data-native-vip] {
   font:600 16px/20px "Montserrat iOS",Montserrat,Inter,sans-serif;
 }
 .vip-nickname {position:relative;display:inline-block;font:inherit}
@@ -439,7 +395,6 @@ button.chat-list-row:hover,button.chat-list-row:focus-visible {background:#24242
   clip-path:inset(-4px 0);font:inherit;pointer-events:none;
 }
 .native-chats--ios .vip-row-badge {--vip-badge-size:16px}
-.native-picker--ios .vip-row-badge {--vip-badge-size:20px}
 .vip-row-badge {position:relative;flex:none;width:var(--vip-badge-size);height:var(--vip-badge-size)}
 .vip-row-badge picture.vip-star {
   position:absolute;top:50%;left:50%;width:calc(var(--vip-badge-size) + 8px);

@@ -131,7 +131,7 @@ async function run({platform, size, theme, payment, person, term, extend, renewa
     const sonya = phone.locator('.picker-row').filter({hasText:/соня лис/i}).first();
     await sonya.waitFor();
     assert.equal(await sonya.locator('.friend-name[data-vip="true"]').count(),1);
-    await checkVipRow(sonya);
+    assert.equal(await sonya.locator('.vip-particles i').count(),20);
     assert.equal(await phone.locator('.sheet-handle').count(),0);
     await shot('picker');
     await phone.getByRole('button',{name:new RegExp(person,'i')}).first().click();

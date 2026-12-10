@@ -191,27 +191,9 @@
 @keyframes card-progress {from {transform:scaleX(.17)} to {transform:scaleX(1)}}
 
 .gift-webview:has(.web-picker) {background:#000}
-.gift-webview:has(.web-picker) > .native-status--ios {
-  color:#0d0b18;background:linear-gradient(110deg,#e5a6f9,#abb7fe 55%,#91e6f4);
-}
-.gift-webview:has(.web-picker) > .native-status--ios::after {
-  content:"";position:absolute;top:100%;left:0;right:0;height:49px;background:inherit;
-}
-.gift-webview:has(.web-picker) > .native-status--ios .status-indicators {filter:brightness(0)}
 .gift-webview:has(.web-picker) .native-home {background:#000}
-.web-picker.native-screen {background:transparent;color:#fff}
-.web-picker .picker-sheet {
-  background:radial-gradient(ellipse 105px 76px at 80% 20px,#3020428c,transparent),#000;
-  margin-top:9px;border-radius:40px 40px 0 0;
-}
-.gift-theme--vip .web-picker .picker-sheet {
-  background:radial-gradient(ellipse 105px 76px at 80% 20px,#292b5c80,transparent),#000;
-}
-.web-picker.native-picker--android .picker-sheet {margin-top:0;border-radius:0}
-.web-picker .picker-header,.web-picker.native-picker--android .picker-header {
-  height:82px;min-height:82px;padding:0 62px 0 16px;display:flex;align-items:center;
-}
-.web-picker.native-picker--android .picker-header {height:86px;min-height:86px}
+.web-picker {background:radial-gradient(ellipse 105px 76px at 80% 20px,#3020428c,transparent),#000}
+.gift-theme--vip .web-picker {background:radial-gradient(ellipse 105px 76px at 80% 20px,#292b5c80,transparent),#000}
 .web-picker .picker-header h1 {font-size:clamp(23px,7.2cqw,28px);letter-spacing:-.02em}
 .web-picker .picker-group h2 {color:#a2a2a6;text-transform:none;letter-spacing:0}
 .web-picker .picker-group--top h2 strong {color:transparent;background:linear-gradient(90deg,#77e8ff,#eaa7ff);background-clip:text}
@@ -220,8 +202,7 @@
 .web-picker .picker-row small {color:#a2a2a6}
 .web-picker .picker-row .is-online {width:max-content;background:linear-gradient(90deg,#77e8ff,#eaa7ff);background-clip:text;color:transparent}
 .web-picker .picker-empty p {color:var(--gift-secondary)}
-.web-picker .picker-footer {grid-template-columns:minmax(0,1fr);padding:7px 16px 8px}
-.web-picker .native-search {background:#ffffff16;border-color:var(--gift-stroke)}
+.web-picker .native-search {height:46px;background:#ffffff16;border-color:var(--gift-stroke)}
 .web-picker .picker-retry {background:var(--gift-retry);text-transform:none}
 
 .vip-star {width:18px;height:18px;flex:none;object-fit:contain;display:inline-block;vertical-align:middle}
@@ -246,7 +227,7 @@
 .native-chats .tab-icon img,.map-screen .tab-icon img {filter:brightness(0) invert(.585)}
 .native-chats .selected .tab-icon img,.map-screen .selected .tab-icon img {filter:brightness(0) invert(1)}
 .native-chats .tab-icon.avatar-icon img,.map-screen .tab-icon.avatar-icon img {filter:none;object-fit:cover}
-.native-chats--android .chat-row-copy .vip-star,.native-picker--android .picker-row-copy .vip-star {width:17px;height:17px}
+.native-chats--android .chat-row-copy .vip-star,.web-picker .picker-row-copy .vip-star {width:17px;height:17px}
 
 .gift-plan .screen-heading {margin:10px 0 19px}
 .gift-plan .screen-heading h1 {font-size:clamp(26px,8cqw,31px);color:var(--gift-text)}

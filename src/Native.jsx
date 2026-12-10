@@ -206,10 +206,9 @@ function PickerSkeleton() {
   </div>;
 }
 
-function PickerEmpty({platform, error}) {
-  const star = platform === 'ios' ? 'image_sad_star_40-ios.png' : 'img-star-sad-android.webp';
-  return <div className={error ? 'picker-empty picker-empty--error' : 'picker-empty'} role="status">
-    {!error && <img src={'./assets/' + star} width="40" height="40" alt="" />}
+function PickerEmpty({error}) {
+  return <div className="picker-empty" role="status">
+    {!error && <img src="./assets/img-star-sad-android.webp" width="40" height="40" alt="" />}
     <strong>{error ? 'упс!' : 'ни души!'}</strong>
     <p>{error ? 'не получилось загрузить список друзей' : 'не нашли ни одного друга'}</p>
   </div>;
@@ -226,7 +225,7 @@ export function FriendPicker({platform, theme, status, ready, close, choose, vip
   const best = search || empty ? [] : friends.slice(0, 4);
   const reviewState = {empty: 'Пустой список', loading: 'Загрузка', error: 'Ошибка загрузки'}[status]
     ?? (search && results.length === 0 ? 'Пустая выдача поиска' : 'Список друзей');
-  const showSearch = !empty && !error && (!loading || platform === 'android');
+  const showSearch = !empty && !error;
   useEffect(() => {
     function escape(event) {
       if (event.key !== 'Escape' || event.defaultPrevented) return;
@@ -239,10 +238,10 @@ export function FriendPicker({platform, theme, status, ready, close, choose, vip
 
   function section(label, people, top = false) {
     return <section className={top ? 'picker-group picker-group--top' : 'picker-group'}>
-      <h2><strong>{label}</strong>{!top && platform === 'ios' && <span>{people.length}</span>}</h2>
+      <h2><strong>{label}</strong></h2>
       {people.map(friend => <button className="picker-row" key={friend.id} type="button" data-review-label={friend.name} onClick={() => choose(friend.id)}>
-        <FriendAvatar friend={friend} vip={vipIds.includes(friend.id)} platform={platform} />
-        <span className="picker-row-copy"><FriendName friend={friend} vip={vipIds.includes(friend.id)} platform={platform} />
+        <FriendAvatar friend={friend} vip={vipIds.includes(friend.id)} platform="android" />
+        <span className="picker-row-copy"><FriendName friend={friend} vip={vipIds.includes(friend.id)} platform="android" />
           <small className={isOnline(friend.id) ? 'is-online' : ''}>{friendPresence(friend.id)}</small>
         </span>
       </button>)}
@@ -250,26 +249,24 @@ export function FriendPicker({platform, theme, status, ready, close, choose, vip
   }
 
   return <WebView platform={platform} close={close} className={'gift-webview gift-theme--' + theme}>
-    <div className={'native-screen web-picker native-picker--' + platform} data-review-state={reviewState}>
-    <div className="picker-sheet">
+    <div className="native-screen web-picker" data-review-state={reviewState}>
       <header className="picker-header"><h1>кому подаришь?</h1>
         <span className="picker-ornament" aria-hidden="true">
           <img src="./assets/gift-crystal-ny.png" alt="" /><VipStar decorative /><VipParticles />
         </span>
       </header>
       <main className="friends-list" aria-label="Друзья" aria-busy={loading || undefined}>
-        {loading ? <PickerSkeleton /> : error ? <PickerEmpty platform={platform} error /> : <>
+        {loading ? <PickerSkeleton /> : error ? <PickerEmpty error /> : <>
           {best.length > 0 && section('лучшие друзья', best, true)}
-          {results.length > 0 ? section('все друзья', results) : <PickerEmpty platform={platform} />}
+          {results.length > 0 ? section('все друзья', results) : <PickerEmpty />}
         </>}
       </main>
-      {error && <footer className="picker-footer picker-footer--error">
+      {error && <footer className="picker-footer">
         <button className="picker-retry" type="button" onClick={ready}>повторить</button>
       </footer>}
       {showSearch && <footer className="picker-footer">
-        <Search platform={platform} query={query} setQuery={setQuery} placeholder="поиск" />
+        <Search platform="android" query={query} setQuery={setQuery} placeholder="поиск" />
       </footer>}
-    </div>
     </div>
   </WebView>;
 }

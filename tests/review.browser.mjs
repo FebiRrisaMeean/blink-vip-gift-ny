@@ -205,10 +205,7 @@ try {
         await button('выбрать друга').click();
         await phone.getByRole('heading',{name:'кому подаришь?'}).waitFor();
         assert.equal(await phone.locator('.gift-theme--'+theme).count(),1);
-        assert.equal(await phone.locator('.picker-group--top h2 > span').count(), 0);
-        const allFriendsCount = phone.locator('.picker-group:not(.picker-group--top) h2 > span');
-        if (platform === 'ios') assert.equal(await allFriendsCount.textContent(), '10');
-        else assert.equal(await allFriendsCount.count(), 0);
+        assert.equal(await phone.locator('.picker-group h2 > span').count(), 0);
         assert(await phone.getByText('онлайн', {exact:true}).count() > 0);
         assert.equal(await phone.locator('.picker-row .vip-star').count(),6);
         await frame(preset + '-' + theme + '-friends');
