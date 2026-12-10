@@ -1,6 +1,5 @@
 import React, {useRef, useState} from 'react';
 import BaseMap from './BaseMap.tsx';
-import giftIcon from '../public/assets/ny-gift-icon.png';
 import hexTile from '../public/assets/hex-tile.svg';
 import hexPlus from '../public/assets/hex-plus.svg';
 import eventIcon from '../public/assets/map-event.webp';
@@ -92,7 +91,7 @@ export default function Map({launch, chat, salesClosed, unread, offset, setOffse
           data-pressed={giftPointer !== null || undefined}
           onPointerDown={pressGift} onPointerMove={moveGift} onPointerUp={releaseGift}
           onPointerCancel={releaseGift} onPointerLeave={releaseGift} onLostPointerCapture={releaseGift}>
-          <img src={giftIcon} width="44" height="44" alt="" />
+          <img src="./assets/gift-crystal-ny.png" width="44" height="44" alt="" />
         </button>}
         <button className="map-hex" type="button" aria-disabled="true" aria-label="Гексы">
           <img className="hex-entry-tile" src={hexTile} width="44" height="49" alt="" />

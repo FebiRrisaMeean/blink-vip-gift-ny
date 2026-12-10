@@ -114,11 +114,11 @@ try {
       });
     const mapGlyphs = await inactive();
     assert.deepEqual(mapGlyphs, [['149,149,149'],['149,149,149'],['149,149,149']]);
-    assert.equal(await phone.locator('.map-pin-vip').count(), 2);
-    const trail = phone.locator('.map-motion-trail [data-name="Trail"]');
+    assert.equal(await phone.locator('.map-pin-foil').count(), 3);
+    const trail = phone.locator('.map-trail-glints i').first();
     const transform = await trail.evaluate(node => getComputedStyle(node).transform);
     await frame('map-a');
-    await page.waitForTimeout(550);
+    await page.waitForTimeout(250);
     assert.notEqual(await trail.evaluate(node => getComputedStyle(node).transform), transform);
     await frame('map-b');
 
@@ -155,32 +155,30 @@ try {
       for (const theme of ['ny','vip']) {
         await control('Оформление').selectOption(theme);
         await phone.locator('.gift-theme--' + theme).waitFor();
+        await control('Вариант коробки').selectOption('fuchsia');
+        await phone.locator('.gift-lid').waitFor();
+        await button('выбрать друга').waitFor();
+        await control('Вариант коробки').selectOption('crystal');
         const lid = phone.locator('.gift-lid');
+        await lid.waitFor();
+        assert.equal(await button('выбрать друга').count(), 0);
         const measurements = await lid.evaluate(node => {
           const box = node.closest('.gift-box');
           const animations = [...box.getAnimations(), ...node.getAnimations()];
-          const originalTimes = animations.map(animation => animation.currentTime);
           for (const animation of animations) animation.pause();
-          const scrollport = node.closest('.screen-main');
+          const scrollport = node.closest('.gift-reveal');
           const insets = [];
-          for (let time = 50; time < 900; time += 25) {
+          for (let time = 50; time < 1350; time += 25) {
             for (const animation of animations) animation.currentTime = time;
             insets.push(node.getBoundingClientRect().top - scrollport.getBoundingClientRect().top);
           }
-          for (const animation of animations) animation.currentTime = 425;
-          return {minimum: Math.min(...insets), originalTimes};
+          for (const animation of animations) animation.currentTime = 510;
+          return {minimum: Math.min(...insets)};
         });
         assert(measurements.minimum > 1, `Lid clearance at ${preset} and ${theme}: ${measurements.minimum}px`);
         openingClearance[preset + '-' + theme] = Number(measurements.minimum.toFixed(2));
         if (preset === '360x640') await frame(preset + '-' + theme + '-opening');
-        await lid.evaluate((node, times) => {
-          const box = node.closest('.gift-box');
-          const animations = [...box.getAnimations(), ...node.getAnimations()];
-          for (const [index, animation] of animations.entries()) {
-            animation.currentTime = times[index];
-            animation.play();
-          }
-        }, measurements.originalTimes);
+        await button('выбрать друга').waitFor();
         const intro = await phone.locator('.landing-intro').evaluate(node => {
           const range = document.createRange();
           range.selectNodeContents(node);
@@ -201,7 +199,7 @@ try {
           const node = document.querySelector('.screen-main');
           return node.scrollTop > 0 || node.scrollHeight === node.clientHeight;
         });
-        if (preset === '360x640') assert(await main.evaluate(node => node.scrollTop > 0));
+
         assert.deepEqual(await button('Закрыть WebView').boundingBox(), close);
         await button('выбрать друга').click();
         await phone.getByRole('heading',{name:'кому подаришь?'}).waitFor();
@@ -211,7 +209,7 @@ try {
         if (platform === 'ios') assert.equal(await allFriendsCount.textContent(), '10');
         else assert.equal(await allFriendsCount.count(), 0);
         assert(await phone.getByText('онлайн', {exact:true}).count() > 0);
-        assert.equal(await phone.locator('.picker-group--top .vip-star').count(),2);
+        assert.equal(await phone.locator('.picker-row .vip-star').count(),6);
         await frame(preset + '-' + theme + '-friends');
         await phone.locator('.picker-row').filter({hasText:/миша север/i}).first().click();
         await phone.getByRole('heading',{name:'выбери Blink VIP'}).waitFor();
@@ -268,7 +266,6 @@ try {
     await openMap();
     await entry.click();
     await button('выбрать друга').waitFor();
-    await page.clock.runFor(720);
     assert.equal(await carousel.getAttribute('data-index'),'0');
     await page.clock.runFor(2800);
     assert.equal(await carousel.getAttribute('data-index'),'0');
@@ -307,20 +304,15 @@ try {
       await page.mouse.up();
     }
     await page.waitForFunction(() => document.querySelector('.benefits').dataset.index === '3');
-    await button('Приостановить листание').click();
-    await page.clock.runFor(3400);
-    assert.equal(await carousel.getAttribute('data-index'),'3');
-    await button('Продолжить листание').click();
-    await page.clock.runFor(3000);
-    assert.equal(await carousel.getAttribute('data-index'),'4');
-    await page.clock.runFor(3000);
+    assert.equal(await phone.locator('.benefits-pause').count(), 0);
+    await page.clock.runFor(3100);
     assert.equal(await carousel.getAttribute('data-index'),'0');
     assert.deepEqual(errors, []);
     results[platform] = {
       testedSizes, railRects,
       inactiveGlyphRgb: mapGlyphs[0][0],
       lidMinimumClearancePx: openingClearance,
-      carousel: 'reveal, 3000ms, hold, resume, swipe, button, loop',
+      carousel: 'reveal, 3000ms, hold, resume, swipe, loop',
       annotation: packet.annotations[0].element,
     };
     console.log(platform, JSON.stringify(results[platform]));

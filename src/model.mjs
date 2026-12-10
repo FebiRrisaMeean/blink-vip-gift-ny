@@ -33,10 +33,12 @@ export const scenarios = {
   failure: {label: 'Рубли · первый платёж не прошёл', method: 'rub', failFirst: true},
 };
 
-export const EMPTY_DRAFT = {friendId: '', days: 30};
+export const GIFT_MESSAGE_LIMIT = 80;
+export const EMPTY_DRAFT = {friendId: '', days: 30, anonymous: false, message: ''};
 export const DEMO_TODAY = '2026-12-20';
 export const EXISTING_VIP = {end: '2027-01-12', charge: '2027-01-12', period: 30, rubles: 199};
 const friendVip = {
+  sonya: {end: '2027-01-24', charge: null, period: null, rubles: null},
   misha: EXISTING_VIP,
   lera: {end: '2027-01-24', charge: null, period: null, rubles: null},
 };
@@ -46,6 +48,8 @@ const formatDate = new Intl.DateTimeFormat('ru-RU', {day: 'numeric', month: 'lon
 
 export const findFriend = id => friends.find(friend => friend.id === id);
 export const findPlan = days => plans.find(plan => plan.days === days);
+export const giftSender = order => order.anonymous ? null
+  : findFriend(order.senderId ?? (order.friendId === 'sonya' ? 'misha' : 'sonya'));
 
 export function price(amount, method) {
   if (method === 'rub') return formatNumber.format(amount) + ' ₽';
@@ -109,6 +113,11 @@ export function apply(state, event, now = Date.now()) {
       return findFriend(event.friendId) ? {...state, draft: {...state.draft, friendId: event.friendId}} : state;
     case 'select-plan':
       return findPlan(event.days) ? {...state, draft: {...state.draft, days: event.days}} : state;
+    case 'select-anonymous':
+      return {...state, draft: {...state.draft, anonymous: event.checked === true}};
+    case 'select-message':
+      return typeof event.message === 'string' && event.message.length <= GIFT_MESSAGE_LIMIT
+        ? {...state, draft: {...state.draft, message: event.message}} : state;
     case 'close-sales':
       return {...state, salesClosed: true};
     case 'top-up':
@@ -117,12 +126,18 @@ export function apply(state, event, now = Date.now()) {
       if (state.salesClosed || !findFriend(state.draft.friendId) || !event.id || order) return state;
       const {friendId, days} = state.draft;
       const current = state.orders[state.activeId];
-      if (current?.status === 'unpaid' && current.friendId === friendId && current.days === days) return state;
+      const anonymous = state.draft.anonymous === true;
+      const message = state.draft.message?.trim() ?? '';
+      if (current?.status === 'unpaid' && current.friendId === friendId && current.days === days) {
+        if (anonymous === (current.anonymous ?? false) && message === (current.message ?? '')) return state;
+        return withOrder(state, {...current, anonymous, message});
+      }
       const plan = findPlan(days);
       if (!plan) return state;
       const existingVip = currentVip(state, friendId) ?? (settings.recurring ? EXISTING_VIP : null);
       return withOrder({...state, activeId: event.id}, {
         id: event.id, friendId, days, method: settings.method, amount: plan[settings.method],
+        anonymous, message, senderId: friendId === 'sonya' ? 'misha' : 'sonya',
         failFirst: Boolean(settings.failFirst), existingVip, status: 'unpaid',
         attempts: 0, charges: 0, error: null, nextAt: null,
       });

@@ -94,7 +94,7 @@ test('payment started while sales were open can settle after closing', () => {
 });
 
 test('activation wins, persists and can apply after sales close', () => {
-  const demo = trial();
+  const demo = trial('rub', 90, 'tim');
   demo.event('pay').tick().tick().event('close-sales').event('create', {id: 'blocked'}).event('activate').event('refund');
   assert.equal(demo.order.status, 'activating');
   demo.tick().event('activate').tick().event('refund');
@@ -104,7 +104,7 @@ test('activation wins, persists and can apply after sales close', () => {
 });
 
 test('new billing date appears only after confirmation, 30-day cycle and price remain', () => {
-  const demo = trial('renewal');
+  const demo = trial('renewal', 90, 'tim');
   demo.event('pay').tick().tick().event('activate');
   assert.equal(demo.order.benefit, undefined);
   assert.deepEqual(demo.order.existingVip, {end: '2027-01-12', charge: '2027-01-12', period: 30, rubles: 199});
@@ -120,4 +120,21 @@ test('choosing a friend with active VIP preserves their renewal setting in eithe
   const prepaid = trial('coins', 30, 'lera');
   prepaid.event('pay').tick().tick().event('activate').tick();
   assert.deepEqual(prepaid.order.benefit, {end:'2027-02-23', charge:null, period:null, rubles:null});
+});
+
+test('editing an unpaid gift preserves its id and snapshots delivery details at payment', () => {
+  const demo = trial('failure', 30, 'tim');
+  const message = 'я'.repeat(69) + '👨‍👩‍👧‍👦';
+  demo.event('pay').tick();
+  demo.event('select-anonymous', {checked:true})
+    .event('select-message', {message})
+    .event('select-message', {message:message + '!'})
+    .event('create', {id:'other'});
+  assert.deepEqual(Object.keys(demo.state.orders), ['sample']);
+  assert.equal(demo.order.attempts,1);
+  assert.equal(demo.order.message,message);
+  assert.equal(demo.order.anonymous,true);
+  demo.event('pay').event('select-message', {message:'другой заказ'}).tick().tick();
+  assert.equal(demo.order.message,message);
+  assert.equal(demo.order.status,'sent');
 });

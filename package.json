@@ -9,6 +9,7 @@
     "preview:pages": "node preview.mjs",
     "test:browser": "node tests/browser.mjs",
     "test:annotations": "node tests/annotations.browser.mjs",
+    "test:gift": "node tests/gift-pass.browser.mjs",
     "test:review": "node tests/review.browser.mjs"
   },
   "dependencies": {"react": "19.2.0", "react-dom": "19.2.0"},

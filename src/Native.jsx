@@ -1,5 +1,5 @@
-import React, {useEffect, useRef, useState} from 'react';
-import {findFriend, friends, friendPresence, isOnline} from './model.mjs';
+import React, {useEffect, useId, useLayoutEffect, useRef, useState} from 'react';
+import {findFriend, friends, friendPresence, giftSender, isOnline} from './model.mjs';
 
 export const giftStyles = {
   fuchsia: 'Фуксия и золото',
@@ -108,13 +108,66 @@ export function VipStar({className = '', decorative = false, animated = false}) 
 }
 
 function FriendName({friend, vip}) {
-  return <strong className="friend-name"><span>{friend.name}</span>{vip && <VipStar />}</strong>;
+  return <strong className="friend-name" data-vip={vip || undefined}>
+    <span>{friend.name}</span>{vip && <VipStar animated />}
+  </strong>;
 }
 
-function FriendAvatar({friend}) {
+const particleAngles = [9, 22, 43, 61, 89, 107, 123, 149, 173, 187, 201, 219, 231, 247, 263, 276, 289, 313, 329, 349];
+
+export function VipParticles() {
+  return <span className="vip-particles" aria-hidden="true">
+    {particleAngles.map((angle, index) => {
+      const radians = angle * Math.PI / 180;
+      const radius = 46 + (index * 7 % 17);
+      const travel = 3 + index % 7;
+      return <i key={angle} data-glint={index % 5 === 0 || undefined} style={{
+        '--particle-x': 50 + Math.cos(radians) * radius + '%',
+        '--particle-y': 50 + Math.sin(radians) * radius + '%',
+        '--particle-dx': Math.cos(radians) * travel + 'px',
+        '--particle-dy': Math.sin(radians) * travel + 'px',
+        '--particle-delay': -index * .31 + 's',
+        '--particle-duration': 1.6 + index % 6 * .17 + 's',
+        '--particle-size': (index % 5 === 0 ? 5 + index % 3 : 2 + index % 3 * .25) + 'px',
+      }} />;
+    })}
+  </span>;
+}
+
+function FriendAvatar({friend, vip}) {
   return <span className="friend-avatar" data-online={isOnline(friend.id) || undefined}>
     <Avatar friend={friend} />
+    {vip && <VipParticles />}
   </span>;
+}
+
+export function GiftSender({order}) {
+  const sender = giftSender(order);
+  return <div className="gift-sender" data-anonymous={!sender || undefined}>
+    {sender ? <><Avatar friend={sender} /><span>отправитель <strong>{sender.name.toLowerCase()}</strong></span></>
+      : <span>анонимный подарок</span>}
+  </div>;
+}
+
+export function GiftMessage({message}) {
+  const text = useRef(null);
+  const id = useId();
+  const [expanded, setExpanded] = useState(false);
+  const [overflow, setOverflow] = useState(false);
+  useLayoutEffect(() => {
+    const paragraph = text.current;
+    const measure = () => setOverflow(paragraph.scrollHeight > 2 * parseFloat(getComputedStyle(paragraph).lineHeight) + 1);
+    const observer = new ResizeObserver(measure);
+    observer.observe(paragraph);
+    measure();
+    return () => observer.disconnect();
+  }, [message]);
+  return <div className="gift-letter">
+    <p id={id} ref={text} data-expanded={expanded}>{message}</p>
+    {overflow && <button type="button" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(value => !value)}>
+      {expanded ? 'свернуть послание' : 'раскрыть послание'}
+    </button>}
+  </div>;
 }
 
 function BlinkAvatar() {
@@ -180,19 +233,21 @@ export function FriendPicker({platform, theme, status, ready, close, choose, vip
     return <section className={top ? 'picker-group picker-group--top' : 'picker-group'}>
       <h2><strong>{label}</strong>{!top && platform === 'ios' && <span>{people.length}</span>}</h2>
       {people.map(friend => <button className="picker-row" key={friend.id} type="button" data-review-label={friend.name} onClick={() => choose(friend.id)}>
-        <FriendAvatar friend={friend} /><span className="picker-row-copy"><FriendName friend={friend} vip={vipIds.includes(friend.id)} />
+        <FriendAvatar friend={friend} vip={vipIds.includes(friend.id)} /><span className="picker-row-copy"><FriendName friend={friend} vip={vipIds.includes(friend.id)} />
           <small className={isOnline(friend.id) ? 'is-online' : ''}>{friendPresence(friend.id)}</small>
         </span>
       </button>)}
     </section>;
   }
 
-  return <WebView platform={platform} close={close} className={'gift-webview gift-theme--' + theme}>
+  return <WebView platform={platform} close={close} branded className={'gift-webview gift-theme--' + theme}>
     <div className={'native-screen web-picker native-picker--' + platform} data-review-state={reviewState}>
     <div className="picker-sheet">
-      {platform === 'ios' && <button className="sheet-handle" type="button" onClick={close}
-        aria-label="Свернуть шторку выбора друга" />}
-      <header className="picker-header"><h1>кому подаришь?</h1></header>
+      <header className="picker-header"><h1>кому подаришь?</h1>
+        <span className="picker-ornament" aria-hidden="true">
+          <img src="./assets/gift-crystal-ny.png" alt="" /><VipStar decorative /><VipParticles />
+        </span>
+      </header>
       <main className="friends-list" aria-label="Друзья" aria-busy={loading || undefined}>
         {loading ? <PickerSkeleton /> : error ? <PickerEmpty platform={platform} error /> : <>
           {best.length > 0 && section('лучшие друзья', best, true)}
@@ -211,22 +266,30 @@ export function FriendPicker({platform, theme, status, ready, close, choose, vip
 }
 
 const chatContext = [
-  ['sonya', 'спасибо!', 'вчера', 2],
-  ['misha', 'скинул фото', 'вчера', 3, true],
-  ['lera', 'увидимся завтра', '18.12', 1],
-  ['dasha', 'ответ на чекин', '17.12'],
-  ['tim', 'ты: договорились', '16.12'],
-  ['alina', 'голосовое сообщение', '15.12'],
-  ['nik', 'отправил стикер', '14.12'],
-  ['mar', 'ответ на сообщение', '13.12'],
+  [101, 'sonya', 'спасибо!', 'вчера', 2],
+  [102, 'misha', 'скинул фото', 'вчера', 3, true],
+  [103, 'lera', 'увидимся завтра', '18.12', 1],
+  [104, 'dasha', 'ответ на чекин', '17.12'],
+  [105, 'tim', 'ты: договорились', '16.12'],
+  [106, 'alina', 'голосовое сообщение', '15.12'],
+  [107, 'nik', 'отправил стикер', '14.12'],
+  [108, 'mar', 'ответ на сообщение', '13.12'],
 ];
+
+function UnreadCounter({platform, count, chatId, muted}) {
+  return <b className={`chat-row-unread${muted ? ' chat-row-unread--muted' : ''}`}
+    data-tilt={platform === 'ios' ? (chatId % 2 === 0 ? 'left' : 'right') : undefined}
+    aria-label={`${muted ? 'без звука. ' : ''}непрочитанных сообщений: ${count}`}>
+    {count > 99 ? '99+' : count}
+  </b>;
+}
 
 export function ChatList({platform, latest, unread, onMap, openChat, vipIds, birthdayVisible, dismissBirthday}) {
   const [query, setQuery] = useState('');
   const search = queryText(query);
   const blinkMatches = !search || ['blink', 'блинк', 'подарок'].some(value => value.includes(search));
-  const rows = chatContext.filter(([id, preview]) => {
-    const friend = friends.find(candidate => candidate.id === id);
+  const rows = chatContext.filter(([, id, preview]) => {
+    const friend = findFriend(id);
     return (friend.name + ' ' + friend.username + ' ' + preview).toLocaleLowerCase('ru').includes(search);
   });
   const preview = latest?.status === 'refunded' ? 'подарок недоступен'
@@ -248,16 +311,13 @@ export function ChatList({platform, latest, unread, onMap, openChat, vipIds, bir
           <small className="chat-row-preview"><span>{preview}</span>
             {latest && <time dateTime="09:30"> · 09:30</time>}
           </small></span>
-        {unread > 0 && <b className="chat-row-unread" aria-label={`Непрочитанных сообщений: ${unread}`}>
-          {unread > 99 ? '99+' : unread}
-        </b>}
+        {unread > 0 && <UnreadCounter platform={platform} count={unread} chatId={100} />}
       </button>}
-      {rows.map(([id, detail, time, count, muted]) => {
+      {rows.map(([chatId, id, detail, time, count, muted]) => {
         const friend = findFriend(id);
-        return <div className="chat-list-row" key={id} data-review-label={friend.name}><FriendAvatar friend={friend} />
+        return <div className="chat-list-row" key={id} data-review-label={friend.name}><FriendAvatar friend={friend} vip={vipIds.includes(id)} />
           <span className="chat-row-copy"><FriendName friend={friend} vip={vipIds.includes(id)} /><small>{detail} · {time}</small></span>
-          {count && <b className={`chat-row-unread${muted ? ' chat-row-unread--muted' : ''}`}
-            aria-label={`${muted ? 'Без звука. ' : ''}Непрочитанных сообщений: ${count}`}>{count}</b>}
+          {count && <UnreadCounter platform={platform} count={count} muted={muted} chatId={chatId} />}
         </div>;
       })}
       {!blinkMatches && !rows.length && <p className="empty">ничего не нашли</p>}
@@ -297,10 +357,13 @@ export function SystemChat({platform, orders, selectedId, close, link}) {
               <h2>тебе подарили Blink VIP</h2>
               <p>{order.status === 'activated' ? 'подарок активирован' : `подарок действует ${order.days} дней после активации`}</p>
             </>}
+            <GiftSender order={order} />
+            {order.message && <GiftMessage message={order.message} />}
             <time>09:30</time>
           </div>
           {order.status !== 'refunded' && <a className="message-button" href={link(order.id)}>
-            открыть подарок <span aria-hidden>↗</span>
+            <span className="message-button-arrow" aria-hidden="true" />
+            открыть подарок
           </a>}
         </article>)}
       </div>

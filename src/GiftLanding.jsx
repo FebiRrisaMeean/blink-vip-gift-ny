@@ -26,29 +26,45 @@ export const giftNotes = {
 };
 
 const benefits = [
-  {id: 'winter', title: 'зима на карте', body: 'оформление карты меняется каждый сезон'},
-  {id: 'guests', title: 'смотри гостей', body: 'узнай, кто заходил в профиль или тапал по пину'},
-  {id: 'pin', title: 'выделяйся', body: 'переливающийся ник, пин со спарклами и звезда Blink VIP'},
-  {id: 'font', title: 'пиши со стилем', body: 'эксклюзивный шрифт для сообщений'},
-  {id: 'market', title: 'забирай лимитки', body: 'уникальные товары маркета каждый месяц без доплаты'},
+  {id: 'guests', title: 'смотри гостей', body: 'узнавай, кто заглядывал в профиль или тапал по пину на карте 👀'},
+  {id: 'nickname', title: 'выделяйся', body: 'с блестящим именем и значком тебя будет видно издалека', copyTop: true},
+  {id: 'font', title: 'пиши со стилем', body: 'эксклюзивный шрифт сообщений'},
+  {id: 'stickers', title: 'забирай лимитки', body: 'уникальные товары маркета каждый месяц без доплаты', copyTop: true},
 ];
 const cycle = 3000;
 
-export function Artwork({small = false, variant}) {
-  const reveal = !small && variant;
+const revealDuration = 1520;
+
+export function GiftReveal({seen, visit, variant, children}) {
+  const [opening, setOpening] = useState(() =>
+    !seen.has(visit) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    seen.add(visit);
+    if (!opening) return;
+    const timer = window.setTimeout(() => setOpening(false), revealDuration);
+    return () => window.clearTimeout(timer);
+  }, [opening, seen, visit]);
+  if (!opening) return children;
+  return <div className="gift-reveal" role="status" aria-label="подарок открывается"
+    style={{'--reveal-duration': revealDuration + 'ms'}}>
+    <Artwork variant={variant} />
+  </div>;
+}
+
+function Artwork({variant}) {
   const crystal = variant === 'crystal';
-  const source = crystal ? './assets/gift-crystal-ny.png' : variant ? `./assets/gift-${variant}.webp` : './assets/ny-gift.webp';
-  return <div className={`artwork${small ? ' artwork-small' : ''}${reveal ? ' gift-artwork' : ''}`}
+  const source = crystal ? './assets/gift-crystal-ny.png' : `./assets/gift-${variant}.webp`;
+  return <div className="artwork gift-artwork"
     data-box={variant} data-review-label="Подарочная коробка" aria-hidden="true">
     <div className="art-aura" />
-    {reveal && <div className="gift-dust">{dust.map((particle, index) =>
-      <i key={index} className={index % 6 === 0 ? 'dust-spark' : ''} style={particle} />)}</div>}
+    <div className="gift-dust">{dust.map((particle, index) =>
+      <i key={index} className={index % 6 === 0 ? 'dust-spark' : ''} style={particle} />)}</div>
     {stars.map(([left, top, size]) => <span key={left} className="spark"
       style={{left: left + '%', top: top + '%', fontSize: size, '--spark-delay': `-${left / 17}s`}}>✦</span>)}
-    <div className={crystal ? 'gift-box gift-box--crystal' : 'gift-box'}>
+    <div className="gift-box">
       <img className="gift-box-image" src={source} alt="" />
-      {crystal && <><div className="gift-opening-light" /><img className="gift-lid" src={source} alt="" />
-        <VipStar decorative className="gift-charm" /></>}
+      <div className="gift-opening-light" /><img className="gift-lid" src={source} alt="" />
+      {crystal && <VipStar decorative className="gift-charm" />}
     </div>
   </div>;
 }
@@ -56,23 +72,16 @@ export function Artwork({small = false, variant}) {
 export function GiftBenefits() {
   const review = useContext(AnnotationMode);
   const [position, setPosition] = useState(0);
-  const [revealed, setRevealed] = useState(false);
   const [held, setHeld] = useState(false);
-  const [paused, setPaused] = useState(false);
   const [drag, setDrag] = useState(0);
   const pointer = useRef(null);
   const clock = useRef({position: 0, remaining: cycle});
   const active = ((position % benefits.length) + benefits.length) % benefits.length;
-  const canPlay = !held && !paused && !review;
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setRevealed(true), 700);
-    return () => window.clearTimeout(timer);
-  }, []);
+  const canPlay = !held && !review;
 
   useEffect(() => {
     if (clock.current.position !== position) clock.current = {position, remaining: cycle};
-    if (!revealed || !canPlay) return;
+    if (!canPlay) return;
     const {remaining} = clock.current;
     const start = performance.now();
     const timer = window.setTimeout(() => setPosition(current => current + 1), remaining);
@@ -80,7 +89,7 @@ export function GiftBenefits() {
       window.clearTimeout(timer);
       clock.current.remaining = Math.max(0, remaining - (performance.now() - start));
     };
-  }, [revealed, canPlay, position]);
+  }, [canPlay, position]);
 
   function start(event) {
     if (event.button !== 0 || pointer.current || review) return;
@@ -122,21 +131,16 @@ export function GiftBenefits() {
   }
 
   return <section className="benefits" aria-label="Преимущества Blink VIP" data-review-label="Карусель преимуществ"
-    data-revealed={revealed} data-running={revealed && canPlay} data-index={active}>
+    data-running={canPlay} data-index={active}>
     <div className="benefits-window" onPointerDown={start} onPointerMove={move} onPointerUp={finish}
       onPointerCancel={finish} onLostPointerCapture={finish}>
       <div className="benefits-track" data-dragging={held} style={{'--drag': drag + 'px'}}>
-        {benefits.map(({id, title, body}, index) => {
+        {benefits.map(({id, title, body, copyTop}, index) => {
           const offset = (index - active + benefits.length) % benefits.length;
           const side = offset > benefits.length / 2 ? offset - benefits.length : offset;
-          return <article key={id} className={`benefit-card benefit-card--${id}`} style={{'--offset': side}}
-            aria-hidden={side !== 0} data-review-label={title} data-slide={id} data-side={side}>
-            <div className="benefit-art" aria-hidden="true">
-              {id === 'pin' && <VipStar decorative />}
-              {id === 'guests' && <><img src="./assets/avatars/sonya.jpg" alt="" /><img src="./assets/avatars/alina.jpg" alt="" /></>}
-              {id === 'font' && <span>аа</span>}
-              {id === 'market' && <img src="./assets/ny-gift-icon.png" alt="" />}
-            </div>
+          return <article key={id} className="benefit-card" style={{'--offset': side}}
+            aria-hidden={side !== 0} data-review-label={title} data-slide={id} data-side={side} data-copy-top={copyTop}>
+            <img className="benefit-art" src={`./assets/benefit-${id}.webp`} alt="" draggable={false} />
             <div className="benefit-copy"><h2>{title}</h2><p>{body}</p></div>
           </article>;
         })}
@@ -145,10 +149,6 @@ export function GiftBenefits() {
     <div className="benefits-nav" onKeyDown={arrows}>
       {benefits.map(({id, title}, index) => <button key={id} type="button" className="benefits-dot"
         aria-label={title} aria-current={index === active ? 'true' : undefined} onClick={() => select(index)}><span /></button>)}
-      <button type="button" className="benefits-pause" aria-pressed={paused}
-        aria-label={paused ? 'Продолжить листание' : 'Приостановить листание'} onClick={() => setPaused(value => !value)}>
-        <span aria-hidden="true">{paused ? '▶' : 'Ⅱ'}</span>
-      </button>
     </div>
   </section>;
 }

@@ -125,13 +125,15 @@ try {
     await exactBtn('Подарить Blink VIP').waitFor();
     await page.goto(baseUrl);
     await exactBtn('Подарить Blink VIP').click();
+    await page.locator('.gift-reveal[data-review-label], .gift-reveal .gift-box').waitFor();
+    assert.equal(await exactBtn('выбрать друга').count(), 0);
     await page.getByRole('heading', {name: /подари Blink VIP/}).waitFor();
     const info = await page.locator('.landing-note').boundingBox();
     const landingViewport = await page.locator('.screen-main').boundingBox();
     assert(info.y + info.height <= landingViewport.y + landingViewport.height, 'Gift details fit the opening viewport');
     await screenshot('02-landing');
-    assert.equal(await page.locator('.gift-artwork').getAttribute('data-box'), 'crystal');
-    for (const giftStyle of ['crystal', 'lime', 'fuchsia']) {
+    assert.equal(await page.locator('.gift-artwork').count(), 0);
+    for (const giftStyle of ['lime', 'fuchsia', 'crystal']) {
       await toggle();
       await demo.getByLabel('Вариант коробки').selectOption(giftStyle);
       const gift = page.locator(`.artwork[data-box="${giftStyle}"] .gift-box`);
@@ -205,7 +207,7 @@ try {
     await exactBtn('готово').click();
     await page.getByRole('button', {name: /чаты, есть непрочитанные/}).click();
     await heading('чаты');
-    await page.locator('.chat-list-row--blink').getByLabel('Непрочитанных сообщений: 1').waitFor();
+    await page.locator('.chat-list-row--blink').getByLabel('непрочитанных сообщений: 1').waitFor();
     assert.equal(await page.locator('.chat-list-row--blink .chat-row-unread').evaluate(node => node.offsetHeight), 38);
     assert.match(await page.locator('.chat-row-preview span').evaluate(node => getComputedStyle(node).backgroundImage), /linear-gradient/);
     await checkBlinkAvatar(page.locator('.chat-list-row--blink'));
@@ -227,7 +229,7 @@ try {
     await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
     await exactBtn('активировать').click();
     await heading('Blink VIP активирован');
-    await page.getByText('выключено', {exact: true}).waitFor();
+    assert.equal(await page.getByText('следующее списание', {exact: true}).count(), 0);
     await exactBtn('Закрыть WebView').click();
     await giftMessage.getByRole('heading', {name:'тебе подарили Blink VIP'}).waitFor();
     await openGift().click();
@@ -238,7 +240,7 @@ try {
     await exactBtn('Закрыть WebView').click();
     await exactBtn('Назад к чатам').click();
     await heading('чаты');
-    assert.equal(await page.locator('.chat-list-row--blink').getByLabel(/Непрочитанных сообщений/).count(), 0);
+    assert.equal(await page.locator('.chat-list-row--blink').getByLabel(/непрочитанных сообщений/).count(), 0);
     assert.equal(await page.locator('.chat-row-preview span').evaluate(node => getComputedStyle(node).backgroundImage), 'none');
     await toggle();
     await demo.getByRole('button', {name:'Заказ дарителя'}).click();
@@ -256,7 +258,7 @@ try {
     assert.equal(await page.getByText('12 апреля 2027', {exact: true}).count(), 0);
     await heading('Blink VIP продлён');
     assert.equal(await page.getByText('12 апреля 2027', {exact: true}).count(), 2);
-    for (const label of ['добавлено 90 дней', 'Blink VIP до', 'следующее списание', 'тариф']) {
+    for (const label of ['добавлено 90 дней', 'Blink VIP до', 'следующее списание', 'стоимость']) {
       await page.getByText(label, {exact: true}).waitFor();
     }
     await exactBtn('готово').waitFor();

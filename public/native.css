@@ -104,8 +104,6 @@
 .native-picker--android .status-indicators {filter:brightness(0) invert(1)}
 .native-picker--android .picker-sheet {border-radius:0}
 .native-picker--android .picker-header {display:flex;align-items:flex-end;min-height:86px;padding:0 16px 16px}
-.sheet-handle {position:absolute;inset:0 0 auto;width:64px;height:22px;margin-inline:auto}
-.sheet-handle::before {content:"";display:block;margin:8px auto auto;width:33px;height:4px;border-radius:4px;background:#808080}
 .picker-header {display:flex;align-items:center;height:82px;flex:none;padding:3px 16px 0}
 .picker-header h1 {font-size:28px;letter-spacing:-.02em}
 .friends-list {flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 0 8px}
@@ -204,16 +202,23 @@ button.chat-list-row:hover,button.chat-list-row:focus-visible {background:#24242
   background-clip:text;color:transparent;font-weight:500;
 }
 .chat-row-unread {
-  display:grid;place-items:center;min-width:38px;height:38px;padding:2px 6px 0;
-  color:#000;background:url('./assets/chat-unread-ios.svg') center/100% 100% no-repeat;
-  font:700 17px/1 Inter,sans-serif;
+  position:relative;isolation:isolate;display:grid;place-items:center;min-width:38px;height:38px;padding:4px 7px 0;
+  color:#000;font:700 17px/1 Roboto,Inter,sans-serif;
 }
+.chat-row-unread::before {
+  content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,#ff75e1 36.7%,#ff5bd1);
+  mask:url('./assets/chat-unread-ios.svg') center/100% 100% no-repeat;
+}
+.chat-row-unread--muted::before {background:#808080}
+.chat-row-unread[data-tilt="left"] {transform:rotate(-12deg)}
+.chat-row-unread[data-tilt="right"] {transform:rotate(12deg)}
 .native-chats--android .chat-list-row--unread .chat-row-preview span {
   background-image:linear-gradient(#ff75e1,#ff5bd1);
 }
 .native-chats--android .chat-row-unread {
-  min-width:36px;height:36px;padding-top:0;background-image:url('./assets/chat-unread-android.svg');
+  min-width:36px;height:36px;padding-top:0;
 }
+.native-chats--android .chat-row-unread::before {mask-image:url('./assets/chat-unread-android.svg')}
 .native-chats .tab-bar {
   left:50%;width:min(302px,calc(100% - 30px));bottom:var(--home-height);transform:translateX(-50%);
   justify-content:space-between;gap:0;border-color:#e2c8fb3b;
@@ -222,7 +227,7 @@ button.chat-list-row:hover,button.chat-list-row:focus-visible {background:#24242
 .tab-item.selected {color:#fff}
 .tab-unread {
   position:absolute;top:-8px;left:12px;display:grid;place-items:center;
-  min-width:30px;height:30px;padding:0 5px;background:url('./assets/tab-counter-ios.svg') center/100% 100% no-repeat;
+  min-width:30px;height:30px;padding:4px 7px 0;background:url('./assets/tab-counter-ios.svg') center/100% 100% no-repeat;
   color:#131013;font:700 11px/1 Inter,sans-serif;text-align:center;
 }
 :is(.map-screen--android,.native-chats--android) .tab-unread {background-image:url('./assets/ic_home_unread.webp')}
@@ -242,19 +247,20 @@ button.chat-list-row:hover,button.chat-list-row:focus-visible {background:#24242
 .dialog-messages > time {align-self:center;color:#a6a6a6;font-size:12px;font-weight:600}
 .chat-bubble {
   width:fit-content;max-width:min(302px,100%);background:#242424;
-  padding:10px 12px 7px;border-radius:16px 16px 16px 4px;
+  padding:10px 12px 7px;border-radius:16px;
 }
 .chat-bubble p {font-size:15px;line-height:1.36}
 .chat-bubble h2 {font-size:16px;font-weight:750;line-height:1.35}
 .chat-bubble h2 + p {margin-top:5px}
 .chat-bubble time {display:block;text-align:right;padding-top:4px;font-size:10px;color:#b3b3b3}
 .chat-gift {width:fit-content;max-width:min(302px,100%)}
-.chat-gift .chat-bubble {width:auto;background:#000;border:1px solid #484848}
+.chat-gift .chat-bubble {width:auto;background:#000;border:1px solid #242424}
 .chat-gift .message-button {
-  display:flex;gap:6px;align-items:center;justify-content:center;min-height:42px;background:#353535;
-  color:#fff;margin-top:4px;border-radius:12px;font-size:14px;
+  display:flex;align-items:center;justify-content:center;min-height:36px;padding-inline:10px;background:#fff;
+  color:#000;margin-top:8px;border-radius:12px;font-size:14px;font-weight:700;
 }
-.chat-gift .message-button:hover {background:#515151}
+.message-button-arrow {width:16px;height:16px;background:currentColor;mask:url('./assets/glyph_arrow_right_up_16-ios.png') center/contain no-repeat}
+.chat-gift .message-button:hover {background:#ededed}
 
 .map-screen--android [data-name="StatusBar"],.map-screen--android [data-name="HomeIndicator"] {display:none}
 .map-screen--android > .native-status {position:absolute;inset:0 0 auto;height:24px;pointer-events:none}

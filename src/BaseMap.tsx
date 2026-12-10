@@ -1,5 +1,5 @@
 import React from 'react';
-import {Avatar, VipStar} from './Native.jsx';
+import {Avatar, VipParticles} from './Native.jsx';
 import {findFriend} from './model.mjs';
 import mapPreview from './assets/map-preview.webp';
 const assetPathPrefix = "./assets";
@@ -134,6 +134,15 @@ type PinTrailProps = {
 function PinTrail({ className, size = "S" }: PinTrailProps) {
   return (
     <div className={(className || "b618 b1 b621") + " map-motion-trail"} data-node-id="104231:70578">
+      <svg className="map-trail-filter" width="0" height="0" aria-hidden="true">
+        <filter id="map-trail-ripple" x="-15%" y="-15%" width="130%" height="130%">
+          <feTurbulence type="fractalNoise" baseFrequency=".032 .073" numOctaves="2" seed="5"
+            result="ripple">
+            <animate attributeName="baseFrequency" values=".032 .073;.039 .051;.032 .073" dur="1.1s" repeatCount="indefinite"/>
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="ripple" scale="10" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
       <div className="b4 b31 b6 b32 b52" data-node-id="104231:15768" style={{ containerType: "size" }}>
         <div className="b276 b56 b543 b544 b545">
           <div className="b1 b8" data-name="Trail">
@@ -141,6 +150,9 @@ function PinTrail({ className, size = "S" }: PinTrailProps) {
           </div>
         </div>
       </div>
+      <span className="map-trail-glints" aria-hidden="true">
+        {[0,1,2,3,4,5,6].map(index => <i key={index} style={{'--trail-index': index} as React.CSSProperties} />)}
+      </span>
     </div>
   );
 }
@@ -254,7 +266,7 @@ function Button({ className }: { className?: string }) {
 function PinAvatar({id, vip}: {id: string; vip: boolean}) {
   return <>
     <Avatar friend={findFriend(id)} className="map-pin-avatar" />
-    {vip && <VipStar className="map-pin-vip" />}
+    {vip && <><span className="map-pin-foil" aria-hidden="true" /><VipParticles /></>}
   </>;
 }
 
@@ -365,7 +377,7 @@ export default function Component({artwork, vipIds = []}: {artwork?: string; vip
           <PinAvatar id="sonya" vip={vipIds.includes('sonya')} />
         </div>
       </div>
-      <div className="b4 b616 b494 b617" data-node-id="112414:18665" data-name="Pin" data-review-label="Пин М">
+      <div className="b4 b616 b494 b617 map-moving-pin" data-node-id="112414:18665" data-name="Pin" data-review-label="Пин М">
         <PinTrail className="b4 b618 b619 b620 b621" />
         <div className="b4 b6 b199" data-node-id="I112414:18665;104231:70654;104142:70443" data-name="_Pin_base">
           <div className="b4 b42 b39 b199 b606 b494 b41" data-node-id="I112414:18665;104231:70654;104142:70443;107289:2050" data-name="back" />
