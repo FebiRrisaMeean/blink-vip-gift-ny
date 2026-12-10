@@ -457,6 +457,12 @@ export default function App() {
   const reveal = (visit, children, variant = giftStyle) =>
     <GiftReveal key={visit} seen={seenReveals.current} visit={visit} variant={variant}>{children}</GiftReveal>;
   const landing = () => <WebView platform={platform} close={closeToMap} className={giftThemeClass + ' gift-webview--landing'}>
+    {theme === 'vip' && <div className="whats-new-effects" aria-hidden="true">
+      <span className="whats-new-light" />
+      <span className="whats-new-stars whats-new-stars--distant" />
+      <span className="whats-new-stars whats-new-stars--near" />
+      <span className="whats-new-stars whats-new-stars--bright" />
+    </div>}
     <GiftReveal key={giftStyle} variant={giftStyle}>
       <Landing closed={state.salesClosed} giftNote={giftNote} onChoose={() => go('friends')} />
     </GiftReveal>

@@ -53,9 +53,65 @@
   --gift-surface:#0b0829b8;
   --gift-stroke:#e2ddff50;
   --gift-footer:#080327b3;
-  background:
-    linear-gradient(180deg,#08032759,#08032799 19%,#0803278c 39%,#08032729 65%,#0803274d),
-    #080327 url('./assets/whats-new-vip-background.webp') center/cover no-repeat;
+  isolation:isolate;
+  background:#080327 url('./assets/whats-new-vip-background.webp?v=2') center/cover no-repeat;
+}
+.whats-new-effects,.whats-new-effects::after,.whats-new-light,.whats-new-stars {
+  position:absolute;
+  inset:0;
+}
+.whats-new-effects {
+  z-index:-1;
+  overflow:hidden;
+  pointer-events:none;
+}
+.whats-new-effects::after {
+  content:"";
+  background:linear-gradient(180deg,#08032759,#08032799 19%,#0803278c 39%,#08032729 65%,#0803274d);
+}
+.whats-new-light {
+  mask:url('./assets/whats-new-vip-arc.webp') center/cover no-repeat;
+}
+.whats-new-light::before {
+  content:"";
+  position:absolute;
+  inset:-12% -36%;
+  opacity:.18;
+  background:radial-gradient(ellipse at 50% 44%,#bedcffd9,#aa9bff85 28%,transparent 64%);
+}
+.whats-new-stars--distant {
+  background:url('./assets/whats-new-vip-stars-distant.webp') center/cover no-repeat;
+  opacity:.83;
+}
+.whats-new-stars--near {
+  background:url('./assets/whats-new-vip-stars-near.webp') center/cover no-repeat;
+  opacity:.8;
+}
+.whats-new-stars--bright {
+  mask:url('./assets/whats-new-vip-stars-bright.webp') center/cover no-repeat;
+  background:#faf8ff;
+  opacity:.85;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .whats-new-light::before {animation:whats-new-light-sweep 16s ease-in-out -2s infinite}
+  .whats-new-stars--distant {animation:whats-new-twinkle 9.4s ease-in-out -2.3s infinite}
+  .whats-new-stars--near {animation:whats-new-twinkle 6.7s ease-in-out -4.7s infinite}
+  .whats-new-stars--bright {animation:whats-new-bright-twinkle 8.2s ease-in-out -1.6s infinite}
+}
+@keyframes whats-new-light-sweep {
+  0%,100% {opacity:.24;transform:translate(-28%,-5%)}
+  50% {opacity:.74;transform:translate(28%,5%)}
+}
+@keyframes whats-new-twinkle {
+  0%,100% {opacity:.62}
+  34% {opacity:1}
+  64% {opacity:.46}
+  82% {opacity:.81}
+}
+@keyframes whats-new-bright-twinkle {
+  0%,100% {opacity:.75;background-color:#faf8ff}
+  32% {opacity:1;background-color:#c1e0ff}
+  67% {opacity:.49;background-color:#e8e6ff}
 }
 .gift-webview .screen-header {height:45px}
 .gift-webview .header-brand {height:26px;width:82px;padding:5px 9px}
