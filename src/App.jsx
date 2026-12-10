@@ -96,40 +96,35 @@ function Coin({amount}) {
   </span>;
 }
 
-function CoinTopUp({back, purchase}) {
-  return <div className="coin-catalog-shell">
-    <section className="coin-catalog" aria-labelledby="coin-catalog-title">
-      <header className="coin-catalog-header">
-        <div className="coin-catalog-heading">
-          <h1 id="coin-catalog-title">купить блинкоины</h1>
-          <button type="button" className="coin-catalog-about" aria-label="для чего эти монетки?"
-            aria-describedby="coin-catalog-info" onClick={event => event.currentTarget.focus()}>
-            <img src="./assets/market-coins-about.svg" width="16" height="16" alt="" />
-          </button>
-          <p id="coin-catalog-info" className="coin-catalog-info" role="tooltip">
-            блинкоины нужны, чтобы покупать цифровые плюшки в Blink. помни: они живут только тут, вернуть или обналичить их нельзя
-          </p>
-        </div>
-        <p className="coin-catalog-subtitle">монеты для покупки предметов</p>
-        <button type="button" className="coin-catalog-close" aria-label="Закрыть каталог" onClick={back}>
-          <img src="./assets/market-coins-close.svg" width="20" height="20" alt="" />
+function CoinTopUp({purchase}) {
+  return <section className="coin-catalog" aria-labelledby="coin-catalog-title">
+    <header className="coin-catalog-header">
+      <div className="coin-catalog-heading">
+        <h1 id="coin-catalog-title">купить блинкоины</h1>
+        <button type="button" className="coin-catalog-about" aria-label="для чего эти монетки?"
+          aria-describedby="coin-catalog-info" onClick={event => event.currentTarget.focus()}>
+          <img src="./assets/market-coins-about.svg" width="16" height="16" alt="" />
         </button>
-      </header>
-      <ul className="coin-packs" aria-label="Паки Блинкоинов">
-        {coinPacks.map(pack => <li key={pack.coins} className="coin-pack">
-          <img src="./assets/market-coins-pack.png" width="80" height="80" alt="" />
-          <div className="coin-pack-amount">
-            {monthPrice.format(pack.coins)}
-            {pack.bonus && <small>{pack.bonus}% бонус</small>}
-          </div>
-          <button type="button" className="coin-pack-price" onClick={() => purchase(pack.coins)}
-            aria-label={price(pack.coins, 'coins') + ' за ' + price(pack.rubles, 'rub')}>
-            {price(pack.rubles, 'rub')}
-          </button>
-        </li>)}
-      </ul>
-    </section>
-  </div>;
+        <p id="coin-catalog-info" className="coin-catalog-info" role="tooltip">
+          блинкоины нужны, чтобы покупать цифровые плюшки в Blink. помни: они живут только тут, вернуть или обналичить их нельзя
+        </p>
+      </div>
+      <p className="coin-catalog-subtitle">монеты для покупки предметов</p>
+    </header>
+    <ul className="coin-packs" aria-label="Паки Блинкоинов">
+      {coinPacks.map(pack => <li key={pack.coins} className="coin-pack">
+        <img src="./assets/market-coins-pack.png" width="80" height="80" alt="" />
+        <div className="coin-pack-amount">
+          {monthPrice.format(pack.coins)}
+          {pack.bonus && <small>{pack.bonus}% бонус</small>}
+        </div>
+        <button type="button" className="coin-pack-price" onClick={() => purchase(pack.coins)}
+          aria-label={price(pack.coins, 'coins') + ' за ' + price(pack.rubles, 'rub')}>
+          {price(pack.rubles, 'rub')}
+        </button>
+      </li>)}
+    </ul>
+  </section>;
 }
 
 function PlanPicker({friend, vip, draft, method, select, details, checkout, closed, theme}) {
@@ -600,10 +595,12 @@ export default function App() {
           select={days => update({type: 'select-plan', days})} details={update} checkout={checkout} />
       </>) : landing();
       break;
-    case 'coins': {
-      content = giftWebView(<CoinTopUp back={() => backFromCoins(coinCheckout?.id)} purchase={openPackPayment} />);
+    case 'coins':
+      content = <WebView platform={platform} close={closeToMap} back={() => backFromCoins(coinCheckout?.id)}
+        className={giftThemeClass}>
+        <CoinTopUp purchase={openPackPayment} />
+      </WebView>;
       break;
-    }
     case 'pack-payment': {
       if (!pack) content = landing();
       else if (packGift && state.salesClosed) content = webview(<ClosedCheckout order={packGift} />);

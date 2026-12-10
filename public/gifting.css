@@ -360,30 +360,26 @@
 .gift-plan .plan-month {font-size:14px;font-weight:600;display:flex;align-items:center;gap:3px;white-space:nowrap;color:var(--gift-secondary)}
 .coin-price {display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
 .coin-price img {width:16px;height:16px}
-.gift-webview:has(.coin-catalog),.gift-webview:has(.coin-catalog) .native-home {background:#121213}
-.coin-catalog-shell {
-  display:grid;grid-template-rows:minmax(0,1fr);place-items:center;flex:1 1 0;min-height:0;padding:16px;
-  padding-top:calc(var(--webview-control-top-gap) + var(--webview-control-size));
-}
+.gift-webview:has(.coin-catalog),.gift-webview:has(.coin-catalog) .native-home {background:#1b1b1b}
 .coin-catalog {
-  display:flex;flex-direction:column;width:min(100%,588px);height:603px;max-height:100%;
-  overflow:hidden;border:1px solid #fff3;border-radius:20px;background:#1b1b1b;color:#fff;
+  display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow:hidden;color:#fff;
 }
-.coin-catalog-header {position:relative;z-index:1;flex:none;padding:14px 52px 16px 15px}
+.coin-catalog-header {
+  position:relative;z-index:1;flex:none;
+  padding:calc(var(--webview-control-top-gap) + var(--webview-control-size) + 12px) 15px 16px;
+}
 .coin-catalog-heading {display:flex;align-items:center;gap:8px}
 .coin-catalog-heading h1 {min-width:0;font:600 26px/32px Montserrat,sans-serif;letter-spacing:normal;overflow-wrap:normal}
-.coin-catalog-about,.coin-catalog-close {display:grid;place-items:center;flex:none}
-.coin-catalog-about {width:16px;height:24px}
-.coin-catalog-close {position:absolute;top:9px;right:5px;width:40px;height:40px}
+.coin-catalog-about {display:grid;place-items:center;flex:none;width:16px;height:24px}
 .coin-catalog-subtitle,.coin-catalog-info {font:400 15px/20px 'Roboto Regular',Arial,sans-serif}
 .coin-catalog-subtitle {margin-top:4px;color:#808080}
 .coin-catalog-info {
-  display:none;position:absolute;top:46px;right:15px;width:280px;max-width:calc(100% - 30px);
+  display:none;position:absolute;top:100%;right:15px;width:280px;max-width:calc(100% - 30px);
   padding:8px 12px;border:1px solid #494949;border-radius:12px;background:#1b1b1b;
 }
 .coin-catalog-about:is(:hover,:focus) + .coin-catalog-info {display:block}
 .coin-packs {
-  display:grid;grid-auto-rows:max-content;gap:8px;margin:0;padding:0 15px 15px;list-style:none;
+  display:grid;flex:1 1 0;min-height:0;grid-auto-rows:max-content;gap:8px;margin:0;padding:0 15px 15px;list-style:none;
   overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
 }
 .coin-pack {
