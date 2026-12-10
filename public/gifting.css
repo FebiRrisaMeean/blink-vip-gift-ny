@@ -48,7 +48,7 @@
     linear-gradient(154deg,#100c26,#151a3b 48%,#100e21 79%,#20182d);
 }
 /* Background layers from the What’s New VIP frame in Vera (11888:15851). */
-.gift-theme--vip.gift-webview--landing {
+.gift-theme--vip:is(.gift-webview--landing,:has(.gift-plan)) {
   --gift-text:#fff;
   --gift-secondary:#eeeaff;
   --gift-surface:#0b0829b8;
@@ -56,6 +56,16 @@
   --gift-footer:#080327b3;
   isolation:isolate;
   background:#080327 var(--vip-background-image) center/cover no-repeat;
+}
+.gift-theme--vip:has(.gift-plan) {
+  --gift-surface:#111d3dba;
+  --gift-selected:#2b4074db;
+  --gift-stroke:#cee2ff5c;
+  --gift-footer:#09122be6;
+  background:
+    radial-gradient(ellipse 75% 38% at 90% 6%,#3a78ba66,transparent),
+    linear-gradient(155deg,#12255038,#08132a99),
+    #0b1733 var(--vip-background-image) 62% center/cover no-repeat;
 }
 .whats-new-effects,.whats-new-effects::after,.whats-new-light,.whats-new-stars {
   position:absolute;
@@ -72,6 +82,12 @@
 }
 .whats-new-light {
   mask:url('./assets/whats-new-vip-arc.webp') center/cover no-repeat;
+}
+.gift-theme--vip:has(.gift-plan) .whats-new-effects::after {
+  background:linear-gradient(180deg,#101c3a35,#09142e66 32%,#08102699);
+}
+.gift-theme--vip:has(.gift-plan) .whats-new-light {
+  transform:translate(9%,-4%) scale(1.12);
 }
 .whats-new-light::before {
   content:"";
@@ -207,7 +223,7 @@
 
 .gift-webview .landing h1 {font-size:clamp(30px,10cqw,40px);line-height:.94;letter-spacing:-.07em}
 .gift-webview .landing h1 em {margin-top:3px;color:var(--gift-accent);font-size:1.28em}
-.gift-webview .landing h1.landing-vip-title {
+.landing-vip-title {
   font-weight:700;text-shadow:none;
 }
 .landing-vip-title-line {position:relative;display:block;color:transparent;white-space:nowrap;letter-spacing:-.05em}
@@ -284,6 +300,7 @@
 
 .gift-plan .screen-heading {margin:10px 0 19px}
 .gift-plan .screen-heading h1 {font-size:clamp(26px,8cqw,31px);color:var(--gift-text)}
+.gift-plan .screen-heading .landing-vip-title {font-size:clamp(20px,7.5cqw,30px)}
 .gift-plan .plan-recipient {color:var(--gift-text);border:1px solid var(--gift-stroke);border-radius:18px;background:var(--gift-surface);padding:9px 10px}
 .gift-plan .plan-recipient div strong {display:flex;align-items:center;gap:4px;font-size:14px;overflow-wrap:anywhere}
 .gift-plan .plan-recipient div span {display:block;color:var(--gift-secondary);margin-top:4px;font-size:12px}
@@ -298,6 +315,7 @@
   padding:12px 15px;min-height:66px;border-radius:20px;color:var(--gift-text);
   background:linear-gradient(180deg,var(--gift-surface),#100a19d9);border:1px solid var(--gift-stroke);
 }
+.gift-theme--vip .gift-plan .plan-row {background:var(--gift-surface)}
 .gift-plan .plan-row:has(input:checked) {background:var(--gift-selected);box-shadow:inset 0 0 0 1px var(--gift-accent);border-color:var(--gift-accent)}
 .gift-plan .plan-row input {width:23px;height:23px;appearance:none;border:2px solid #ffffff70;border-radius:50%;cursor:pointer}
 .gift-plan .plan-row input:checked {border:7px solid var(--gift-accent)}

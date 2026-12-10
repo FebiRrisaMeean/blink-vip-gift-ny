@@ -37,14 +37,17 @@ function Button({children, onClick, kind = '', disabled = false, reviewLabel}) {
     disabled={disabled && !reviewDisabled} aria-disabled={reviewDisabled || undefined} data-review-label={reviewLabel}>{children}</button>;
 }
 
-function Panel({children, title, subtitle, back, action, variant = ''}) {
+function Panel({children, title, subtitle, back, action, variant = '', vipTitle = false}) {
   return <>
     <header className={'screen-header ' + variant}>
       {back && <button type="button" onClick={back} className="back" aria-label="Назад">‹</button>}
       <img className="header-brand" src="./assets/f548a.svg" alt="Blink" />
     </header>
     <main className={'screen-main ' + variant}>
-      {title && <div className="screen-heading"><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</div>}
+      {title && <div className="screen-heading">
+        {vipTitle ? <GiftVipTitle lines={[title]} /> : <h1>{title}</h1>}
+        {subtitle && <p>{subtitle}</p>}
+      </div>}
       {children}
     </main>
     {action && <footer className={'screen-footer ' + variant}>{action}</footer>}
@@ -93,9 +96,9 @@ function Coin({amount}) {
   </span>;
 }
 
-function PlanPicker({friend, vip, draft, method, select, details, checkout, closed}) {
+function PlanPicker({friend, vip, draft, method, select, details, checkout, closed, theme}) {
   const selected = findPlan(draft.days);
-  return <Panel title="выбери Blink VIP" variant="gift-plan"
+  return <Panel title="выбери Blink VIP" variant="gift-plan" vipTitle={theme === 'vip'}
     action={<>
       <Button onClick={checkout} disabled={closed} kind="price-button" reviewLabel="К оплате">
         к оплате {method === 'rub' ? <span>{price(selected.rub, 'rub')}</span> : <Coin amount={selected.coins} />}
@@ -492,9 +495,12 @@ export default function App() {
       }} />;
       break;
     case 'plan':
-      content = friend ? giftWebView(<PlanPicker friend={friend} vip={vipIds.includes(friend.id)} draft={state.draft}
-        method={method} closed={state.salesClosed}
-        select={days => update({type: 'select-plan', days})} details={update} checkout={checkout} />, () => go('friends')) : landing();
+      content = friend ? giftWebView(<>
+        {theme === 'vip' && <VipBackgroundEffects />}
+        <PlanPicker friend={friend} vip={vipIds.includes(friend.id)} draft={state.draft}
+          method={method} closed={state.salesClosed} theme={theme}
+          select={days => update({type: 'select-plan', days})} details={update} checkout={checkout} />
+      </>, () => go('friends')) : landing();
       break;
     case 'rules':
       content = webview(<Panel title="условия дарения" back={() => order ? go('order', order.id) : go(orderId === 'plan' ? 'plan' : 'landing')}><Rules /></Panel>);

@@ -41,10 +41,10 @@ const revealDuration = 1520;
 
 const vipTitleLines = ['подари', 'Blink VIP'];
 
-export function GiftVipTitle() {
+export function GiftVipTitle({lines = vipTitleLines}) {
   const reduced = useReducedMotion();
-  return <h1 className="landing-vip-title">
-    {vipTitleLines.map(line => <span key={line} className="landing-vip-title-line">
+  return <h1 className="landing-vip-title" data-review-label={lines.join(' ')}>
+    {lines.map(line => <span key={line} className="landing-vip-title-line">
       {line}
       <VipNicknameText x="50%" y="50%" animate={!reduced}>{line}</VipNicknameText>
     </span>)}
