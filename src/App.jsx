@@ -358,7 +358,6 @@ export default function App() {
   const [route, setRoute] = useState(readRoute);
   const [controlsOpen, setControlsOpen] = useState(false);
   const seenReveals = useRef(new Set());
-  const [boxPreview, setBoxPreview] = useState(0);
   const phone = useRef(null);
   const storage = useRef(null);
   const prefsKey = 'blink-vip-gift-ny-view';
@@ -377,10 +376,6 @@ export default function App() {
     const next = {...viewPrefs, ...changes};
     try { localStorage.setItem(prefsKey, JSON.stringify(next)); } catch {}
     setViewPrefs(next);
-    if (changes.giftStyle) {
-      seenReveals.current.delete('landing');
-      setBoxPreview(count => count + 1);
-    }
   }
 
   const update = useCallback(async (event) => {
@@ -458,9 +453,10 @@ export default function App() {
   }
 
   const reveal = (visit, children, variant = giftStyle) =>
-    <GiftReveal key={visit === 'landing' ? 'landing/' + boxPreview : visit}
-      seen={seenReveals.current} visit={visit} variant={variant}>{children}</GiftReveal>;
-  const landing = () => reveal('landing', <Landing closed={state.salesClosed} giftNote={giftNote} onChoose={() => go('friends')} />);
+    <GiftReveal key={visit} seen={seenReveals.current} visit={visit} variant={variant}>{children}</GiftReveal>;
+  const landing = () => <GiftReveal key={giftStyle} variant={giftStyle}>
+    <Landing closed={state.salesClosed} giftNote={giftNote} onChoose={() => go('friends')} />
+  </GiftReveal>;
   const checkoutError = order?.method === 'coins'
     ? order.error === 'low' && order.amount > state.balance : order?.error;
   const reviewStates = {

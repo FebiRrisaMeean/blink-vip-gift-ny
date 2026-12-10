@@ -39,9 +39,9 @@ const revealDuration = 1520;
 
 export function GiftReveal({seen, visit, variant, children}) {
   const [opening, setOpening] = useState(() =>
-    !seen.has(visit) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    !seen?.has(visit) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   useEffect(() => {
-    seen.add(visit);
+    seen?.add(visit);
     if (!opening) return;
     const timer = window.setTimeout(() => setOpening(false), revealDuration);
     return () => window.clearTimeout(timer);

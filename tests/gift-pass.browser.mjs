@@ -117,8 +117,7 @@ async function run({platform, size, theme, payment, person, term, extend, renewa
     await checkReveal('landing',choose,'crystal');
     await close.click();
     await entry.click();
-    await choose.waitFor();
-    assert.equal(await reveal.count(),0);
+    await checkReveal('landing-reentry',choose,'crystal');
     const carousel = phone.locator('.benefits');
     await btn('выделяйся',carousel).click();
     assert.equal(await carousel.locator('[data-side="0"]').getAttribute('data-slide'),'nickname');
