@@ -24,7 +24,7 @@
     </div>
   </div>
   <main class="shell">
-    <section class="drafts" aria-label="Черновики экранов">
+    <section class="drafts" aria-label="Черновики экранов" hidden>
       <button type="button" class="new-draft"><span aria-hidden="true">+</span> Новый экран</button>
       <div id="draft-list"></div>
       <p id="review-status" class="review-status" role="status"></p>
@@ -734,6 +734,7 @@
       <div class="review-actions">
         <button type="submit" class="review-button action-primary">Сохранить</button>
         <button type="button" class="review-button" data-close>Отмена</button>
+        <button type="button" class="review-button" id="delete-note" hidden>Удалить замечание</button>
       </div>
       <p class="storage-status" role="status"></p>
     </form>

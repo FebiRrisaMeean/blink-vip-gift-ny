@@ -6,7 +6,7 @@ import eventIcon from '../public/assets/map-event.webp';
 import {GiftBox} from './GiftLanding.jsx';
 import {HomeIndicator, StatusBar, TabBar} from './Native.jsx';
 
-export default function Map({launch, chat, salesClosed, unread, offset, setOffset, platform, vipIds, pinCourse}) {
+export default function Map({launch, chat, unread, offset, setOffset, platform, vipIds, pinCourse}) {
   const host = useRef(null);
   const [{scale, frameHeight}, setFrame] = useState({scale: 1, frameHeight: 844});
   const [giftPointer, setGiftPointer] = useState(null);
@@ -88,12 +88,12 @@ export default function Map({launch, chat, salesClosed, unread, offset, setOffse
           onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end} onKeyDown={key}>
           <BaseMap vipIds={vipIds} pinCourse={pinCourse} />
         </div>
-        {!salesClosed && <button className="map-entry" type="button" onClick={launch} aria-label="Подарить Blink VIP"
+        <button className="map-entry" type="button" onClick={launch} aria-label="Подарить Blink VIP"
           data-pressed={giftPointer !== null || undefined}
           onPointerDown={pressGift} onPointerMove={moveGift} onPointerUp={releaseGift}
           onPointerCancel={releaseGift} onPointerLeave={releaseGift} onLostPointerCapture={releaseGift}>
           <GiftBox variant="crystal" />
-        </button>}
+        </button>
         <button className="map-hex" type="button" aria-disabled="true" aria-label="Гексы">
           <img className="hex-entry-tile" src={hexTile} width="44" height="49" alt="" />
           <img className="hex-entry-plus" src={hexPlus} width="16" height="16" alt="" />

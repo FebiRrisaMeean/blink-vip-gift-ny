@@ -19,6 +19,7 @@ export function initReview(cards, zoom) {
   const editor = document.querySelector('#note-editor');
   const form = editor.querySelector('form');
   const text = document.querySelector('#note-text');
+  const deleteButton = document.querySelector('#delete-note');
   const status = editor.querySelector('.storage-status');
   const zoomImage = zoom.querySelector('img');
   const zoomNote = zoom.querySelector('.zoom-note');
@@ -85,6 +86,13 @@ export function initReview(cards, zoom) {
     alignMarkers(preview);
   }
 
+  function removeNote(id, feedback) {
+    if (!store.change(records => records.filter(note => note.id !== id), feedback)) return false;
+    render();
+    resetCopy(listDialog);
+    return true;
+  }
+
   function render() {
     const notes = store.read();
     const byFrame = new Map();
@@ -129,9 +137,7 @@ export function initReview(cards, zoom) {
       const remove = makeButton('Удалить');
       remove.addEventListener('click', () => {
         const copyStatus = listDialog.querySelector('.copy-status');
-        if (!store.change(records => records.filter(entry => entry.id !== note.id), copyStatus)) return;
-        render();
-        resetCopy(listDialog);
+        if (!removeNote(note.id, copyStatus)) return;
         (list.querySelector('a') ?? listDialog.querySelector('[data-close]')).focus();
       });
       actions.append(change, remove);
@@ -162,6 +168,7 @@ export function initReview(cards, zoom) {
     document.querySelector('#note-title').textContent = note.id ? 'Изменить замечание' : 'Новое замечание';
     document.querySelector('#note-location').textContent = `${note.title} · ${positionLabel(note)}`;
     text.value = note.text ?? '';
+    deleteButton.hidden = !note.id;
     status.textContent = '';
     editor.showModal();
     text.focus();
@@ -211,6 +218,10 @@ export function initReview(cards, zoom) {
     render();
     resetCopy(listDialog);
     editor.close();
+  });
+
+  deleteButton.addEventListener('click', () => {
+    if (selectedNote?.id && removeNote(selectedNote.id, status)) editor.close();
   });
 
   editor.addEventListener('close', () => {

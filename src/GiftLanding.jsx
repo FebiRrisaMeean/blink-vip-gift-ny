@@ -51,19 +51,22 @@ export function GiftVipTitle({lines = vipTitleLines}) {
   </h1>;
 }
 
-export function GiftReveal({seen, visit, variant, children}) {
+export function GiftReveal({seen, visit, variant, ready = true, children}) {
   const [opening, setOpening] = useState(() =>
     !seen?.has(visit) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   useEffect(() => {
-    seen?.add(visit);
     if (!opening) return;
-    const timer = window.setTimeout(() => setOpening(false), revealDuration);
+    const timer = window.setTimeout(() => {
+      seen?.add(visit);
+      setOpening(false);
+    }, revealDuration);
     return () => window.clearTimeout(timer);
   }, [opening, seen, visit]);
-  if (!opening) return children;
-  return <div className="gift-reveal" role="status" aria-label="подарок открывается"
+  if (!opening && ready) return children;
+  return <div className={'gift-reveal' + (opening ? '' : ' gift-reveal--waiting')}
+    role="status" aria-label={opening ? 'подарок открывается' : 'отправляем подарок'}
     style={{'--reveal-duration': revealDuration + 'ms'}}>
-    <Artwork variant={variant} />
+    {opening ? <Artwork variant={variant} /> : <GiftBox variant={variant} />}
   </div>;
 }
 

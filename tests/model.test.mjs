@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {apply, dateText, initialState, plans, price, scenarios} from '../src/model.mjs';
+import {apply, dateText, delivered, initialState, plans, price, scenarios} from '../src/model.mjs';
 import {tailFrameAt, tailPlacement} from '../src/map-tail.mjs';
 
 function trial(scenario = 'rub', days = 90, friendId = 'sonya') {
@@ -78,18 +78,15 @@ test('native top up changes only the balance and payment requires an explicit co
   assert.equal(demo.order.status, 'sent');
 });
 
-test('coin confirmation recovers from a failed payment without charging twice', () => {
-  const demo = trial('coinFailure', 90);
-  demo.event('pay').event('pay').tick();
-  assert.equal(demo.order.status, 'unpaid');
-  assert.equal(demo.order.error, 'payment');
-  assert.equal(demo.state.balance, 240);
-  assert.equal(demo.order.charges, 0);
-  demo.event('pay').event('pay').tick().tick();
-  assert.equal(demo.order.status, 'sent');
-  assert.equal(demo.order.attempts, 2);
-  assert.equal(demo.order.charges, 1);
-  assert.equal(demo.state.balance, 175);
+test('a saved coin order ignores the retired failure simulation', () => {
+  const demo = trial('coins');
+  const saved = {...demo.state, orders: {sample: {...demo.order, failFirst: true, error: 'payment'}}};
+  const paying = apply(saved, {type: 'pay', id: 'sample'}, 1000);
+  const sending = apply(paying, {type: 'advance', id: 'sample'}, 2200);
+  assert.equal(sending.orders.sample.status, 'sending');
+  assert.equal(sending.orders.sample.error, null);
+  assert.equal(sending.orders.sample.charges, 1);
+  assert.equal(sending.balance, 175);
 });
 
 test('duplicate checkout opens one unpaid coin order and preserves its gift details', () => {
@@ -113,43 +110,23 @@ test('a lower balance during confirmation keeps the order unpaid', () => {
   assert.equal(demo.state.balance, 1);
 });
 
-test('refund wins before activation and returns coins only once', () => {
+test('saved refund records stay out of the gift inbox', () => {
+  assert.equal(delivered({status: 'refunding'}), false);
+  assert.equal(delivered({status: 'refunded'}), false);
+  assert.equal(delivered({status: 'sent'}), true);
+});
+
+test('a saved sales-closed flag does not block payment', () => {
   const demo = trial('coins');
-  demo.event('pay').tick().tick().event('refund').event('activate');
-  assert.equal(demo.order.status, 'refunding');
-  assert.equal(demo.state.balance, 175);
-  demo.tick();
-  assert.equal(demo.order.status, 'refunding');
-  demo.tick().event('activate').event('refund').tick();
-  assert.equal(demo.order.status, 'refunded');
-  assert.equal(demo.state.balance, 240);
-  assert.equal(demo.order.benefit, undefined);
+  const paying = apply({...demo.state, salesClosed: true}, {type: 'pay', id: 'sample'}, 1000);
+  assert.equal(paying.orders.sample.status, 'pending');
 });
 
-test('closing sales blocks unpaid orders regardless of payment method', () => {
-  for (const scenario of ['rub', 'coins', 'failure', 'low']) {
-    const demo = trial(scenario);
-    demo.event('close-sales').event('pay').tick();
-    assert.equal(demo.order.status, 'unpaid');
-    assert.equal(demo.order.attempts, 0);
-    assert.equal(demo.order.charges, 0);
-    assert.equal(demo.state.balance, scenario === 'low' ? 10 : 240);
-  }
-});
-
-test('payment started while sales were open can settle after closing', () => {
-  const demo = trial('coins');
-  demo.event('pay').event('close-sales').tick().tick();
-  assert.equal(demo.order.status, 'sent');
-  assert.equal(demo.order.charges, 1);
-  assert.equal(demo.state.balance, 175);
-});
-
-test('activation wins, persists and can apply after sales close', () => {
+test('activation persists and repeated requests apply the gift once', () => {
   const demo = trial('rub', 90, 'tim');
-  demo.event('pay').tick().tick().event('close-sales').event('create', {id: 'blocked'}).event('activate').event('refund');
+  demo.event('pay').tick().tick().event('activate');
   assert.equal(demo.order.status, 'activating');
-  demo.tick().event('activate').tick().event('refund');
+  demo.tick().event('activate').tick();
   assert.deepEqual(Object.keys(demo.state.orders), ['sample']);
   assert.equal(demo.order.status, 'activated');
   assert.deepEqual(demo.order.benefit, {end: '2027-03-20', charge: null, period: null, rubles: null});

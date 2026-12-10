@@ -31,7 +31,7 @@ async function run(width,height,shared) {
   const checkout = ()=>phone.locator('.price-button').click();
   const fallback = sheet.getByRole('link',{name:'пополнить',exact:true});
   const confirm = btn('подтвердить оплату',sheet);
-  const close = btn('Закрыть подтверждение',sheet);
+  const close = btn('Назад',sheet);
   const prefix = `${width}x${height}-${shared?'share':'demo'}`;
 
   async function shot(label) {
@@ -74,7 +74,7 @@ async function run(width,height,shared) {
 
   await pick('3 месяца');
   await checkout();
-  await heading('Не хватает блинкоинов',sheet).waitFor();
+  await heading('не хватает блинкоинов',sheet).waitFor();
   assert.equal(await fallback.getAttribute('href'),'blink:///market/coins');
   assert.equal(await confirm.count(),0);
   const id = (await order()).id;
@@ -90,9 +90,12 @@ async function run(width,height,shared) {
   await checkout();
   await sheet.waitFor();
   assert.equal((await order()).id,id);
-  await sheet.getByRole('link',{name:'условия дарения'}).click();
+  assert.equal(await sheet.getByRole('link',{name:'условия дарения'}).count(),0);
+  await btn('Свернуть шторку',sheet).click();
+  await page.getByRole('link',{name:'условия дарения'}).click();
   await heading('условия дарения').waitFor();
   await btn('Назад').click();
+  await checkout();
   await sheet.waitFor();
   assert.equal((await order()).id,id);
   await page.reload();
@@ -111,7 +114,7 @@ async function run(width,height,shared) {
   });
   await fallback.click();
   assert.equal(await page.evaluate(()=>window.outgoingBlinkURL),'blink:///market/coins');
-  await sheet.getByText('Если Блинк не открылся', {exact:false}).waitFor();
+  await sheet.getByText('если блинк не открылся', {exact:false}).waitFor();
   assert.equal((await order()).status,'unpaid');
   assert.equal((await read()).balance,10);
   await shot('launch-denied');
@@ -127,7 +130,7 @@ async function run(width,height,shared) {
     },key);
   } else await demoBalance(65);
   await entry.click();
-  await heading('Подтверди оплату',sheet).waitFor();
+  await heading('подтверди оплату',sheet).waitFor();
   assert.equal((await order()).id,id);
   assert.equal((await order()).status,'unpaid');
   assert.equal((await order()).charges,0);
@@ -145,27 +148,13 @@ async function run(width,height,shared) {
     await scenario('coins');
     await pick('3 месяца');
     await checkout();
-    await heading('Подтверди оплату',sheet).waitFor();
+    await heading('подтверди оплату',sheet).waitFor();
     assert.equal(await sheet.locator('.market-balance').innerText(),'240');
     await shot('enough');
     await close.click();
     await checkout();
     await confirm.click();
     await settled();
-    assert.equal((await read()).balance,175);
-    await scenario('coinFailure');
-    await pick('3 месяца');
-    await checkout();
-    await confirm.click();
-    await sheet.getByRole('alert').waitFor();
-    assert.equal((await read()).balance,240);
-    assert.equal((await order()).charges,0);
-    await shot('payment-failed');
-    await page.reload();
-    await sheet.getByRole('alert').waitFor();
-    await btn('попробовать ещё раз',sheet).click();
-    await settled();
-    assert.equal((await order()).attempts,2);
     assert.equal((await read()).balance,175);
     await scenario('rub');
     await pick('12 месяцев');
@@ -176,7 +165,7 @@ async function run(width,height,shared) {
     await shot('cloudpayments-12-months');
     await btn('Назад').click();
     assert.equal(await page.getByRole('radio',{name:'12 месяцев',exact:true}).isChecked(),true);
-    checks.push(`${prefix}: достаток, ошибка и повтор после reload, 12 месяцев CloudPayments, возврат к сроку`);
+    checks.push(`${prefix}: достаток, 12 месяцев CloudPayments, возврат к сроку`);
   } else {
     await page.goto(url + '?view=share#/map');
     await pick('12 месяцев');

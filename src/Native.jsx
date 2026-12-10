@@ -195,22 +195,24 @@ export function GiftSender({order}) {
   </div>;
 }
 
-export function GiftMessage({message}) {
+export function GiftMessage({message, alwaysVisible = false}) {
   const text = useRef(null);
   const id = useId();
   const [expanded, setExpanded] = useState(false);
   const [overflow, setOverflow] = useState(false);
   useLayoutEffect(() => {
+    if (alwaysVisible) return;
     const paragraph = text.current;
     const measure = () => setOverflow(paragraph.scrollHeight > 2 * parseFloat(getComputedStyle(paragraph).lineHeight) + 1);
     const observer = new ResizeObserver(measure);
     observer.observe(paragraph);
     measure();
     return () => observer.disconnect();
-  }, [message]);
+  }, [alwaysVisible, message]);
   return <div className="gift-letter">
-    <p id={id} ref={text} data-expanded={expanded}>{message}</p>
-    {overflow && <button type="button" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(value => !value)}>
+    <p id={id} ref={text} data-expanded={alwaysVisible || expanded}>{message}</p>
+    {!alwaysVisible && overflow && <button type="button" aria-expanded={expanded} aria-controls={id}
+      onClick={() => setExpanded(value => !value)}>
       {expanded ? 'свернуть послание' : 'раскрыть послание'}
     </button>}
   </div>;
@@ -343,8 +345,8 @@ export function ChatList({platform, latest, unread, onMap, openChat, vipIds, bir
     const friend = findFriend(id);
     return (friend.name + ' ' + friend.username + ' ' + preview).toLocaleLowerCase('ru').includes(search);
   });
-  const preview = latest?.status === 'refunded' ? 'подарок недоступен'
-    : latest?.status === 'activated' ? 'подарок активирован' : latest ? 'тебе подарили Blink VIP' : 'сообщения от блинка';
+  const preview = latest?.status === 'activated' ? 'подарок активирован'
+    : latest ? 'тебе подарили Blink VIP' : 'сообщения от блинка';
   return <div className={`native-screen native-chats native-chats--${platform}`}>
     <StatusBar platform={platform} />
     <header className="chats-header"><h1>чаты</h1><Glyph platform={platform} name="compose" size={24} /></header>
@@ -405,20 +407,18 @@ export function SystemChat({platform, orders, selectedId, giftChatDetails = true
         <article className="chat-bubble"><p>привет! здесь появляются важные сообщения от блинка</p><time>09:00</time></article>
         {orders.map(order => <article className="chat-gift" key={order.id} data-selected={order.id === selectedId}>
           <div className="chat-bubble">
-            {order.status === 'refunded' ? <h2>подарок недоступен</h2> : <>
-              <h2>тебе подарили Blink VIP</h2>
-              <p>{order.status === 'activated' ? 'подарок активирован' : `подарок действует ${order.days} дней после активации`}</p>
-            </>}
+            <h2>тебе подарили Blink VIP</h2>
+            <p>{order.status === 'activated' ? 'подарок активирован' : `подарок действует ${order.days} дней после активации`}</p>
             {giftChatDetails && <>
               <GiftSender order={order} />
               {order.message && <GiftMessage message={order.message} />}
             </>}
             <time>09:30</time>
           </div>
-          {order.status !== 'refunded' && <a className="message-button" href={link(order.id)}>
+          <a className="message-button" href={link(order.id)}>
             <span className="message-button-arrow" aria-hidden="true" />
             <span className="message-button-label">открыть подарок</span>
-          </a>}
+          </a>
         </article>)}
       </div>
     </ScrollArea>

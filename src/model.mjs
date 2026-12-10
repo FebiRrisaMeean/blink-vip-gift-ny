@@ -23,14 +23,13 @@ const presence = {
 };
 export const friendPresence = id => presence[id] ?? 'был недавно';
 export const isOnline = id => presence[id] === 'онлайн';
-export const delivered = order => Boolean(order && !['unpaid', 'pending', 'sending'].includes(order.status));
+export const delivered = order => ['sent', 'activating', 'activated'].includes(order?.status);
 
 export const scenarios = {
   rub: {label: 'CloudPayments · рубли · новый VIP', cloudPayments: true},
   renewal: {label: 'CloudPayments · рубли · продление VIP', cloudPayments: true, recurring: true},
   coins: {label: 'Блинкоины', cloudPayments: false},
   low: {label: 'Блинкоины · мало на балансе', cloudPayments: false, low: true},
-  coinFailure: {label: 'Блинкоины · первый платёж не прошёл', cloudPayments: false, failFirst: true},
   failure: {label: 'CloudPayments · рубли · первый платёж не прошёл', cloudPayments: true, failFirst: true},
 };
 
@@ -75,7 +74,7 @@ const startingBalance = scenario => scenarios[scenario].low ? 10 : 240;
 export function initialState(scenario = 'rub') {
   return {
     scenario, draft: {...EMPTY_DRAFT}, balance: startingBalance(scenario),
-    salesClosed: false, activeId: null, orders: {}, readMessages: {},
+    activeId: null, orders: {}, readMessages: {},
   };
 }
 
@@ -113,7 +112,7 @@ export function apply(state, event, now = Date.now()) {
       if (!Object.hasOwn(scenarios, event.scenario)) return state;
       return {
         ...state, scenario: event.scenario, balance: startingBalance(event.scenario),
-        draft: {...EMPTY_DRAFT}, activeId: null, salesClosed: false,
+        draft: {...EMPTY_DRAFT}, activeId: null,
       };
     case 'read-messages': {
       const unread = Object.values(state.orders).filter(candidate => delivered(candidate) && candidate.friendId === event.friendId && !state.readMessages?.[candidate.id]);
@@ -133,16 +132,14 @@ export function apply(state, event, now = Date.now()) {
     case 'select-message':
       return typeof event.message === 'string' && event.message.length <= GIFT_MESSAGE_LIMIT
         ? {...state, draft: {...state.draft, message: event.message}} : state;
-    case 'close-sales':
-      return {...state, salesClosed: true};
     case 'set-demo-balance':
       return method === 'coins' && Number.isSafeInteger(event.balance) && event.balance >= 0
         && event.balance !== state.balance ? {...state, balance: event.balance} : state;
     case 'retry-payment':
-      return order?.status === 'unpaid' && order.error === 'payment'
+      return order?.method === 'rub' && order.status === 'unpaid' && order.error === 'payment'
         ? withOrder(state, {...order, error: null}) : state;
     case 'resume-coins': {
-      if (order?.method !== 'coins' || !['unpaid', 'pending'].includes(order.status) || state.salesClosed) return state;
+      if (order?.method !== 'coins' || !['unpaid', 'pending'].includes(order.status)) return state;
       const {friendId, days, anonymous, message} = state.draft;
       if (state.activeId === order.id && method === 'coins' && friendId === order.friendId && days === order.days
           && (anonymous ?? false) === (order.anonymous ?? false) && (message ?? '').trim() === (order.message ?? '')) return state;
@@ -157,7 +154,7 @@ export function apply(state, event, now = Date.now()) {
     case 'create': {
       const {friendId, days} = state.draft;
       const plan = findPlan(days);
-      if (state.salesClosed || !findFriend(friendId) || !plan || !event.id || order) return state;
+      if (!findFriend(friendId) || !plan || !event.id || order) return state;
       const current = state.orders[state.activeId];
       const anonymous = state.draft.anonymous === true;
       const message = state.draft.message?.trim() ?? '';
@@ -179,7 +176,7 @@ export function apply(state, event, now = Date.now()) {
       return withOrder(next, gift);
     }
     case 'pay':
-      if (state.salesClosed || order?.status !== 'unpaid') return state;
+      if (order?.status !== 'unpaid') return state;
       if (order.method === 'coins' && state.balance < order.amount) {
         return withOrder(state, {...order, error: 'low'});
       }
@@ -190,14 +187,11 @@ export function apply(state, event, now = Date.now()) {
     case 'activate':
       if (order?.status !== 'sent') return state;
       return withOrder(state, {...order, status: 'activating', nextAt: now + (order.existingVip?.charge ? 1100 : 700)});
-    case 'refund':
-      if (order?.status !== 'sent') return state;
-      return withOrder(state, {...order, status: 'refunding', nextAt: now + 2200});
     case 'advance': {
       if (!order?.nextAt || now < order.nextAt) return state;
       switch (order.status) {
         case 'pending':
-          if (order.failFirst && order.attempts === 1) {
+          if (order.method === 'rub' && order.failFirst && order.attempts === 1) {
             return withOrder(state, {...order, status: 'unpaid', error: 'payment', nextAt: null});
           }
           if (order.method === 'coins' && state.balance < order.amount) {
@@ -213,10 +207,6 @@ export function apply(state, event, now = Date.now()) {
           const benefit = {end, charge, period: vip?.period ?? null, rubles: vip?.rubles ?? null};
           return withOrder(state, {...order, status: 'activated', benefit, nextAt: null});
         }
-        case 'refunding':
-          return withOrder({...state, balance: state.balance + (order.method === 'coins' ? order.amount : 0)}, {
-            ...order, status: 'refunded', nextAt: null,
-          });
         default:
           return state;
       }

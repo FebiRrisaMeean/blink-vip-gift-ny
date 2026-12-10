@@ -155,7 +155,7 @@ try {
       const box = document.querySelector('.screen-main');
       return box.scrollTop + box.clientHeight >= box.scrollHeight - 2;
     });
-    await heading('оплата и возврат');
+    await heading('оплата');
     await screenshot('32-rules-scrolled');
     assert.deepEqual(await exactBtn('Закрыть WebView').boundingBox(), closeBounds);
     await exactBtn('Назад').click();
@@ -201,7 +201,7 @@ try {
     await page.getByRole('button', {name: /^подтвердить оплату/}).click();
     await heading('ждём подтверждения оплаты');
     await page.reload();
-    await heading('оплачено, отправляем');
+    await page.getByLabel('подарок открывается', {exact:true}).waitFor();
     await heading('подарок отправлен');
     await screenshot('06-sent');
     await exactBtn('готово').click();
@@ -223,10 +223,6 @@ try {
     await exactBtn('активировать').waitFor();
     const giftLink = page.url();
     await screenshot('08-gift');
-    await toggle();
-    await demo.getByRole('button', {name: 'Завершить продажи'}).click();
-    await demo.getByRole('button', {name: 'Продажи завершены'}).waitFor();
-    await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
     await exactBtn('активировать').click();
     await heading('Blink VIP активирован');
     assert.equal(await page.getByText('следующее списание', {exact: true}).count(), 0);
@@ -244,7 +240,7 @@ try {
     assert.equal(await page.locator('.chat-row-preview span').evaluate(node => getComputedStyle(node).backgroundImage), 'none');
     await toggle();
     await demo.getByRole('button', {name:'Заказ дарителя'}).click();
-    await heading('подарок активирован');
+    await heading('подарок отправлен');
 
     await chooseScenario('rub');
     await pick(/миша север/i, /3 месяца/);
@@ -254,7 +250,7 @@ try {
     await chat();
     await openGift().click();
     await exactBtn('активировать').click();
-    await heading('активируем Blink VIP');
+    await page.locator('.outcome[aria-busy=true]').waitFor();
     assert.equal(await page.getByText('12 апреля 2027', {exact: true}).count(), 0);
     await heading('Blink VIP продлён');
     assert.equal(await page.getByText('12 апреля 2027', {exact: true}).count(), 2);
@@ -283,11 +279,7 @@ try {
     assert.equal(page.url(), failed);
     await toggle();
     assert.equal(await demo.locator('dd').last().innerText(), '1');
-    await demo.getByRole('button', {name: 'Возврат через поддержку'}).click();
-    await demo.getByText('Подтвердить возврат 1 499 ₽?', {exact:true}).waitFor();
-    await demo.getByRole('button', {name: 'Подтвердить возврат'}).click();
-    await heading('подарок недоступен');
-    assert.equal(await openGift().count(), 0);
+    await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
 
     await chooseScenario('low');
     await toggle();
@@ -300,47 +292,25 @@ try {
     await giftComment.fill('с новым годом');
     await anonymousGift.click();
     await payCoins.click();
-    await heading('Не хватает блинкоинов');
+    await heading('не хватает блинкоинов');
     const coinOrder = page.url();
-    const popup = page.getByRole('dialog',{name:'Не хватает блинкоинов'});
+    const popup = page.getByRole('dialog',{name:'не хватает блинкоинов'});
     assert.equal(await popup.getByRole('link',{name:'пополнить'}).getAttribute('href'),'blink:///market/coins');
     await screenshot('11-coins-low');
     await toggle();
     await demo.getByLabel('Демо-баланс').selectOption('110');
     await demo.getByRole('button',{name:'Свернуть сценарии'}).click();
-    await heading('Подтверди оплату');
+    await heading('подтверди оплату');
     await page.getByRole('dialog').getByRole('button',{name:'подтвердить оплату'}).click();
     await heading('подарок отправлен');
     assert.equal(page.url(), coinOrder);
     await chat();
     assert.equal(await giftMessage.getByText('с новым годом', {exact: true}).count(), 1);
     assert.equal(await giftMessage.getByText('анонимный подарок', {exact: true}).count(), 1);
-    const oldLink = await openGift().getAttribute('href');
-    const stale = await context.newPage();
-    await stale.goto(new URL(oldLink, baseUrl).href);
-    await stale.getByRole('button', {name: 'активировать', exact: true}).waitFor();
-    await toggle();
-    await demo.getByRole('button', {name: 'Возврат через поддержку'}).click();
-    await demo.getByRole('button', {name: 'Подтвердить возврат'}).click();
-    await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
-    await stale.getByText('возврат ещё выполняется', {exact: true}).waitFor();
-    await openGift().waitFor();
-    assert.equal(await stale.getByRole('button', {name:'активировать', exact: true}).count(), 0);
-    await screenshot('15-refund-pending-chat');
-    await heading('подарок недоступен');
-    assert.equal(await openGift().count(), 0);
-    await heading('подарок недоступен', stale);
-    assert.equal(await stale.getByRole('button', {name:'активировать', exact: true}).count(), 0);
-    await stale.close();
-    await screenshot('12-refunded-message');
-    await toggle();
-    await demo.getByText('110 Блинкоинов', {exact:true}).waitFor();
-    await demo.getByRole('button', {name:'Открыть старую ссылку'}).click();
-    await heading('подарок недоступен');
-    await page.reload();
-    await heading('подарок недоступен');
-    assert.equal(await exactBtn('активировать').count(), 0);
-    await screenshot('13-refunded-link');
+    await openGift().click();
+    await exactBtn('активировать').waitFor();
+    await page.getByLabel('Как действует подарок', {exact:true}).click();
+    await page.getByText(/подаренные дни добавятся к сроку/).waitFor();
 
     await chooseScenario('coins');
     await pick(/Тим Вьюгин/, /1 месяц/);
@@ -349,36 +319,6 @@ try {
     await heading('подарок отправлен');
     assert.equal(await page.getByRole('heading', {name: 'оплата блинкоинами'}).count(), 0);
     await screenshot('14-coins-order');
-    for (const scenario of ['low', 'rub']) {
-      await chooseScenario(scenario);
-      await pick(/Тим Вьюгин/, /1 месяц/);
-      if (scenario === 'rub') await checkout();
-      else {
-        await payCoins.click();
-        await heading('Не хватает блинкоинов');
-      }
-      const unpaidCheckout = page.url();
-      const secondCheckout = await context.newPage();
-      await secondCheckout.goto(unpaidCheckout);
-      await heading(scenario === 'rub' ? 'оплата подарка' : 'Не хватает блинкоинов', secondCheckout);
-      await toggle();
-      await demo.getByRole('button', {name: 'Завершить продажи'}).click();
-      await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
-      await heading('продажи завершены');
-      await heading('продажи завершены', secondCheckout);
-      assert.equal(await secondCheckout.getByRole('button', {name: /^(подтвердить оплату|оплатить)/}).count(), 0);
-      await secondCheckout.close();
-      await page.reload();
-      await heading('продажи завершены');
-      await screenshot('16-closed-checkout-' + scenario);
-      await toggle();
-      await demo.getByText('Списаний', {exact:true}).waitFor();
-      assert.equal(await demo.getByText('Списаний', {exact:true}).locator('..').locator('dd').innerText(), '0');
-      await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
-      await exactBtn('на карту').click();
-      await page.getByLabel(/Карта, перетащите/).waitFor();
-      assert.equal(await exactBtn('Подарить Blink VIP').count(), 0);
-    }
     await page.goto(baseUrl + '?view=product&platform=android#/landing');
     await page.locator('.webview--android').waitFor();
     const androidBounds = await exactBtn('Закрыть WebView').boundingBox();
@@ -387,12 +327,12 @@ try {
     await heading('условия дарения');
     await page.locator('.screen-main').hover();
     await page.mouse.wheel(0, 1000);
-    await page.waitForFunction(() => document.querySelector('.screen-main').scrollTop > 0);
+    await exactBtn('Назад').waitFor();
     assert.deepEqual(await exactBtn('Закрыть WebView').boundingBox(), androidBounds);
     await exactBtn('Закрыть WebView').click();
     await exactBtn('Гексы').waitFor();
     assert.deepEqual(errors, [], 'Browser errors');
-    console.log(`${viewport.width}×${viewport.height} · map entries, chat tab and unread, friend picker, fixed iOS and Android close, three animated boxes, terms, four terms, rubles, coins, retries, reload, activation, renewal, closed sales, refund and stale link`);
+    console.log(`${viewport.width}×${viewport.height} · map entries, chat tab and unread, friend picker, fixed iOS and Android close, three animated boxes, terms, four terms, rubles, coins, retries, reload, activation, renewal and the gift help`);
     await context.close();
   }
 } finally {

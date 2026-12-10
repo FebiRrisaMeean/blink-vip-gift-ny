@@ -17,10 +17,12 @@ await build({
   define: {__BLINK_REVISION__: JSON.stringify(revision)},
   loader: {'.png': 'dataurl', '.webp': 'dataurl', '.svg': 'dataurl'}, outfile: 'dist/app.js',
 });
-const index = await readFile('public/index.html', 'utf8');
-const versionedIndex = index.replace(
-  /((?:href|src)="\.\/[^"?]+\.(?:css|js))"/g,
-  `$1?v=${encodeURIComponent(revision)}"`,
-);
-await writeFile('dist/index.html', versionedIndex);
+for (const entry of ['index.html', 'scenario-overview/index.html']) {
+  const index = await readFile(`public/${entry}`, 'utf8');
+  const versionedIndex = index.replace(
+    /((?:href|src)="\.\/[^"?]+\.(?:css|js))(?:\?[^"]*)?"/g,
+    `$1?v=${encodeURIComponent(revision)}"`,
+  );
+  await writeFile(`dist/${entry}`, versionedIndex);
+}
 await writeFile('dist/version.json', JSON.stringify({commit: revision}, null, 2) + '\n');

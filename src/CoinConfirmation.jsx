@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {Avatar} from './Native.jsx';
+import {Avatar, GiftFooterBack} from './Native.jsx';
 import {findFriend, findPlan, price} from './model.mjs';
 
 const nativeTopUp = 'blink:///market/coins';
@@ -8,16 +8,18 @@ const coinIcon = './assets/market-coin.png';
 
 export function CoinConfirmation({order, balance, onClose, onConfirm, onTopUp}) {
   const dialog = useRef(null);
+  const grabStart = useRef(null);
+  const swiped = useRef(false);
   const [openingNative, setOpeningNative] = useState(false);
   const previousBalance = useRef(balance);
   const recipient = findFriend(order.friendId);
   const busy = order.status === 'pending';
   const shortfall = Math.max(0, order.amount - balance);
-  const title = shortfall ? 'Не хватает блинкоинов' : 'Подтверди оплату';
+  const title = shortfall ? 'не хватает блинкоинов' : 'подтверди оплату';
 
   useEffect(() => {
     const trigger = dialog.current.closest('.webview').querySelector('.gift-plan .price-button');
-    dialog.current.querySelector('button').focus({preventScroll: true});
+    dialog.current.querySelector('.coin-sheet-top button').focus({preventScroll: true});
     return () => {
       if (trigger?.isConnected && !trigger.closest('[inert]')) trigger.focus({preventScroll: true});
     };
@@ -46,24 +48,52 @@ export function CoinConfirmation({order, balance, onClose, onConfirm, onTopUp}) 
     }
   }
 
+  function startDrag(event) {
+    if (!event.isPrimary || event.button !== 0) return;
+    grabStart.current = event.clientY;
+    swiped.current = false;
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function moveDrag(event) {
+    if (grabStart.current === null || !event.isPrimary) return;
+    const travel = Math.max(0, event.clientY - grabStart.current);
+    dialog.current.style.translate = `0 ${travel}px`;
+  }
+
+  function endDrag(event) {
+    if (grabStart.current === null || !event.isPrimary) return;
+    const close = event.type === 'pointerup' && event.clientY - grabStart.current >= 28;
+    grabStart.current = null;
+    dialog.current.style.removeProperty('translate');
+    if (close) {
+      swiped.current = true;
+      onClose();
+    }
+  }
+
   return <div className="coin-sheet-layer" onClick={event => {
     if (event.target === event.currentTarget) onClose();
   }}>
     <section className="coin-sheet" ref={dialog} role="dialog" aria-modal="true" aria-labelledby="coin-sheet-title"
       onKeyDown={handleKey}>
+      <button type="button" className="coin-sheet-grabber" aria-label="Свернуть шторку"
+        onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}
+        onClick={event => {
+          if (!swiped.current || event.detail === 0) onClose();
+          swiped.current = false;
+        }} />
       <header className="coin-sheet-top">
+        <GiftFooterBack onClick={onClose} />
         <span className="market-balance" role="img" aria-label={'Баланс: ' + price(balance, 'coins')}>
           <img src={coinIcon} alt="" width="28" height="28" />
           {format.format(balance)}
         </span>
-        <button type="button" className="coin-sheet-close" onClick={onClose} aria-label="Закрыть подтверждение">
-          <span aria-hidden="true">×</span>
-        </button>
       </header>
       <h2 id="coin-sheet-title">{title}</h2>
       <p className="coin-sheet-description">{shortfall
-        ? <>Не хватает {price(shortfall, 'coins').toLowerCase()}. Пополни баланс в Блинке, затем вернись и подтверди оплату</>
-        : <>Спишем {price(order.amount, 'coins').toLowerCase()}. Подарок появится у друга в чате с Блинком</>}</p>
+        ? <>не хватает {price(shortfall, 'coins').toLowerCase()}. пополни баланс в блинке, затем вернись и подтверди оплату</>
+        : <>спишем {price(order.amount, 'coins').toLowerCase()}. подарок появится у друга в чате с блинком</>}</p>
       <div className="coin-sheet-order">
         <Avatar friend={recipient} />
         <div><strong>@{recipient.username}</strong><span>Blink VIP · {findPlan(order.days).label}</span></div>
@@ -71,11 +101,8 @@ export function CoinConfirmation({order, balance, onClose, onConfirm, onTopUp}) 
           {format.format(order.amount)}<img src={coinIcon} width="20" height="20" alt="" />
         </strong>
       </div>
-      {order.error === 'payment' && <p role="alert" className="coin-sheet-message">
-        Оплата не прошла. Блинкоины не списаны
-      </p>}
       {openingNative && shortfall > 0 && <p role="status" className="coin-sheet-message">
-        Если Блинк не открылся, попробуй ещё раз. Заказ ждёт оплаты
+        если блинк не открылся, попробуй ещё раз. заказ ждёт оплаты
       </p>}
       <div className="coin-sheet-actions">
         {shortfall > 0 && !busy
@@ -84,9 +111,8 @@ export function CoinConfirmation({order, balance, onClose, onConfirm, onTopUp}) 
             onTopUp(order.id);
           }}>пополнить</a>
           : <button type="button" className="button" disabled={busy} onClick={onConfirm}>
-            {busy ? 'подтверждаем оплату…' : order.error === 'payment' ? 'попробовать ещё раз' : 'подтвердить оплату'}
+            {busy ? 'подтверждаем оплату…' : 'подтвердить оплату'}
           </button>}
-        <a className="subtle-link" href={'#/rules/' + order.id}>условия дарения</a>
       </div>
     </section>
   </div>;

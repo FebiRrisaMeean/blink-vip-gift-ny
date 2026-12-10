@@ -12,13 +12,13 @@ const cases = [
   {platform:'ios', size:'360x640', theme:'ny', payment:'rub', person:'Тим Вьюгин', term:'1 месяц', anonymous:true},
   {platform:'android', size:'390x844', theme:'ny', payment:'coins', person:'Лера Мирная', term:'6 месяцев', extend:true, anonymous:true},
   {platform:'android', size:'360x780', theme:'vip', payment:'coins', person:'Тим Вьюгин', term:'1 месяц', empty:true},
-  {platform:'ios', size:'360x780', theme:'vip', payment:'coins', person:'Миша Север', term:'3 месяца', extend:true, anonymous:true, refund:true},
+  {platform:'ios', size:'360x780', theme:'vip', payment:'coins', person:'Миша Север', term:'3 месяца', extend:true, renewal:true, anonymous:true},
 ];
 
 if (output) await mkdir(output, {recursive:true});
 const browser = await chromium.launch();
 
-async function run({platform, size, theme, payment, person, term, extend, renewal, anonymous, empty, refund}) {
+async function run({platform, size, theme, payment, person, term, extend, renewal, anonymous, empty}) {
   const context = await browser.newContext({
     viewport:{width:1440,height:940},
     hasTouch:platform === 'android',
@@ -39,7 +39,7 @@ async function run({platform, size, theme, payment, person, term, extend, renewa
   const activate = btn('активировать');
   const close = btn('Закрыть WebView');
   const entry = btn('Подарить Blink VIP');
-  const prefix = [platform,size,theme,payment, ...(refund ? ['refund'] : [])].join('-');
+  const prefix = [platform,size,theme,payment].join('-');
   const version = await (await context.request.get(new URL('version.json',url).href)).json();
 
   async function shot(name) {
@@ -219,58 +219,36 @@ async function run({platform, size, theme, payment, person, term, extend, renewa
     await open.click();
     await checkReveal('recipient',activate,theme === 'vip' ? 'crystal' : 'fuchsia');
     await checkSender(phone.locator('.outcome'));
-    if (extend) await phone.getByText(/подарок добавится к действующей подписке Blink VIP/).waitFor();
-    else await phone.getByText('подписка начнётся после активации',{exact:true}).waitFor();
-    const expand = btn('раскрыть послание');
-    if (await expand.count()) {
-      await expand.click();
-      assert.equal(await phone.locator('.gift-letter p').getAttribute('data-expanded'),'true');
-      await shot('recipient-letter');
-      await btn('свернуть послание').click();
-    }
-    if (size === '360x640' && !empty) assert.equal(await expand.count(),1);
+    const hint = phone.getByLabel('Как действует подарок', {exact:true});
+    await hint.click();
+    await phone.getByText(/подаренные дни добавятся к сроку твоей подписки/).waitFor();
+    await hint.click();
+    assert.equal(await btn('раскрыть послание').count(),0);
+    if (!empty) assert.equal(await phone.locator('.gift-letter p').getAttribute('data-expanded'),'true');
     await close.click();
     await open.click();
     await activate.waitFor();
     assert.equal(await reveal.count(),0);
-    if (refund) {
-      await btn('Возврат через поддержку',demo).click();
-      await btn('Подтвердить возврат',demo).click();
-      await phone.getByText('возврат ещё выполняется',{exact:true}).waitFor();
-      await checkSender(phone.locator('.outcome'));
-      await shot('refund-pending');
-      await phone.getByText('оплату за этот подарок вернули',{exact:true}).waitFor();
-      await checkSender(phone.locator('.outcome'));
-      await shot('refund-complete');
-      assert.equal(await activate.count(),0);
-      await close.click();
-      await bubble.getByRole('heading',{name:'подарок недоступен',exact:true}).waitFor();
-      await checkSender(bubble);
-      assert.equal(await open.count(),0);
+    await activate.click();
+    await ready.waitFor();
+    await checkSender(phone.locator('.outcome'));
+    if (renewal) {
+      await phone.getByText('12 апреля 2027',{exact:true}).last().waitFor();
+      await phone.getByText('199 ₽ за 30 дней',{exact:true}).waitFor();
     } else {
-      await activate.click();
-      await btn('подтверждаем активацию…').waitFor();
-      await checkSender(phone.locator('.outcome'));
-      await ready.waitFor();
-      await checkSender(phone.locator('.outcome'));
-      if (renewal) {
-        await phone.getByText('12 апреля 2027',{exact:true}).last().waitFor();
-        await phone.getByText('199 ₽ за 30 дней',{exact:true}).waitFor();
-      } else {
-        assert.equal(await phone.getByText('следующее списание',{exact:true}).count(),0);
-        if (extend) await phone.getByText('выключено',{exact:true}).waitFor();
-      }
-      await shot('recipient-activated');
-      await ready.click();
-      await open.click();
-      await ready.waitFor();
+      assert.equal(await phone.getByText('следующее списание',{exact:true}).count(),0);
+      if (extend) await phone.getByText('выключено',{exact:true}).waitFor();
     }
+    await shot('recipient-activated');
+    await ready.click();
+    await open.click();
+    await ready.waitFor();
     assert.equal(await activate.count(),0);
     assert.equal(await reveal.count(),0);
     assert.deepEqual(errors,[]);
     return {prefix,commit:version.commit,platform,size,theme,payment,person,term,anonymous:Boolean(anonymous),
       message:empty ? 'empty' : 'present',limit:{typing:80,paste:80,smile:2,family:11},
-      extend:Boolean(extend),renewal:Boolean(renewal),refund:Boolean(refund),reopening:'landing, order, recipient',errors};
+      extend:Boolean(extend),renewal:Boolean(renewal),reopening:'landing, order, recipient',errors};
   } finally {
     await context.close();
   }

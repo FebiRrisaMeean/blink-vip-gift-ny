@@ -172,6 +172,8 @@
   width:min(100%,364px);height:clamp(235px,45cqh,350px);
   margin:0;overflow:visible;isolation:isolate;
 }
+.gift-reveal--waiting {animation:none}
+.gift-reveal--waiting > .gift-box {width:min(60%,220px)}
 .gift-artwork .art-aura {
   inset:0;background:radial-gradient(ellipse,#ee83c65c 5%,#9d73e84d 35%,transparent 70%);
 }
@@ -395,8 +397,21 @@
 .phone:has(.coin-sheet-layer) > .native-logo {filter:brightness(.54)}
 .coin-sheet {
   position:relative;width:100%;max-height:calc(100% - var(--status-height));overflow:auto;overscroll-behavior:contain;
-  border-radius:28px 28px 0 0;background:linear-gradient(155deg,#25345b,#151e36 75%);
-  padding:18px 20px calc(var(--home-height) + 14px);box-shadow:0 -12px 36px #0005;color:#fff;
+  border-radius:28px 28px 0 0;background:#171717;
+  padding:0 20px calc(var(--home-height) + 14px);box-shadow:0 -12px 36px #0005;color:#fff;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .coin-sheet-layer {animation:coin-sheet-dim 300ms ease-out both}
+  .coin-sheet {animation:coin-sheet-enter 320ms cubic-bezier(.2,.75,.3,1)}
+}
+@keyframes coin-sheet-dim {from {background-color:#0000}}
+@keyframes coin-sheet-enter {from {transform:translateY(100%)}}
+.coin-sheet-grabber {
+  display:grid;place-items:center;width:100%;height:24px;touch-action:none;cursor:grab;
+}
+.coin-sheet-grabber:active {cursor:grabbing}
+.coin-sheet-grabber::after {
+  content:"";width:36px;height:4px;border-radius:4px;background:#626262;
 }
 .coin-sheet-layer::after {
   content:"";position:absolute;bottom:6px;left:50%;translate:-50% 0;
@@ -404,32 +419,30 @@
 }
 .webview--android .coin-sheet-layer::after {width:108px;height:4px}
 .coin-sheet-top {display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px}
+.coin-sheet-top .gift-footer-back {
+  width:44px;border:1.5px solid #424242;border-radius:12px;background:#242424;color:#e5e5e5;
+}
+.coin-sheet-top .gift-footer-back:is(:hover,:focus-visible) {background:#343434}
 .market-balance {
   display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 6px;
   border-radius:16px;background:#ffffff1a;font:600 20px/1 "Montserrat iOS",Montserrat,system-ui,sans-serif;
   font-variant-numeric:tabular-nums;
 }
 .market-balance img {width:28px;height:28px}
-.coin-sheet-close {
-  width:44px;height:44px;display:grid;place-items:center;border-radius:10px;
-  background:#0b183b75;color:#fff;font:500 24px/1 system-ui,sans-serif;
-}
 .coin-sheet h2 {margin:14px 0 10px;font:700 26px/1.16 Montserrat,system-ui,sans-serif}
-.coin-sheet-description,.coin-sheet-message {font-size:15px;line-height:1.4;color:#e7eaff}
+.coin-sheet-description,.coin-sheet-message {font-size:15px;line-height:1.4;color:#e5e5e5}
 .coin-sheet-message {margin:0 0 12px}
-.coin-sheet-message[role="alert"] {color:#ffb9be}
 .coin-sheet-order {
   display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:10px;
-  margin:16px 0 12px;padding:10px;border:1px solid #d6dfff3d;border-radius:16px;background:#0e172855;
+  margin:16px 0 12px;padding:10px;border:1px solid #3a3a3a;border-radius:16px;background:#242424;
 }
 .coin-sheet-order .avatar {width:42px;height:42px;border-radius:13px}
 .coin-sheet-order div {min-width:0;overflow-wrap:anywhere}
-.coin-sheet-order div span {display:block;margin-top:3px;font-size:13px;color:#e7eaff}
+.coin-sheet-order div span {display:block;margin-top:3px;font-size:13px;color:#e5e5e5}
 .coin-sheet-price {display:flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
-.coin-sheet-actions {display:grid;gap:4px;margin-top:16px}
-.coin-sheet-actions .button {min-height:52px;color:#11192d;background:#fff;border-radius:18px}
-.coin-sheet-actions .button:disabled {background:#ffffff29;color:#e7eaff}
-.coin-sheet-actions .subtle-link {color:#e7eaff}
+.coin-sheet-actions {display:grid;margin-top:16px}
+.coin-sheet-actions .button {min-height:52px;color:#151515;background:#fff;border-radius:18px}
+.coin-sheet-actions .button:disabled {background:#ffffff29;color:#e5e5e5}
 .gift-plan .plan-discount {
   position:absolute;top:-8px;right:11px;rotate:4deg;background:#b4fb69;color:#151b0f;
   padding:4px 6px;border-radius:5px;font-weight:850;font-size:13px;line-height:1;
@@ -580,6 +593,18 @@
 .gift-webview .outcome h1 {font-size:clamp(25px,8cqw,34px)}
 .gift-webview .outcome h1 + p {margin-top:7px;color:var(--gift-secondary)}
 .gift-webview .outcome-star {display:block;width:70px;height:70px;margin:0 auto 15px}
+.gift-webview .outcome-star img {width:100%;height:100%;object-fit:contain}
+.gift-webview .sad-star {filter:drop-shadow(0 0 16px #aaa3ff72)}
+.gift-help summary {list-style:none;cursor:pointer}
+.gift-help summary::-webkit-details-marker {display:none}
+.gift-help summary > span {position:relative;font:700 19px/1 Montserrat,Inter,sans-serif}
+.gift-help-popover {
+  position:absolute;z-index:6;top:calc(var(--status-height) + var(--webview-control-top-gap) + var(--webview-control-size));
+  left:14px;max-width:min(310px,calc(100% - 28px));padding:12px 14px;border-radius:16px;
+  border:1px solid var(--gift-stroke);background:var(--gift-footer);color:var(--gift-text);
+  box-shadow:0 10px 32px #0007;font-size:14px;line-height:1.4;
+}
+.gift-help-popover p + p {margin-top:8px}
 .gift-sender {display:flex;gap:9px;align-items:center;text-align:left;font-size:13px;line-height:1.25}
 .gift-sender .avatar {width:30px;height:30px;flex:none;border-radius:10px}
 .gift-sender span strong {display:block;font-size:14px;margin-top:1px}
@@ -587,7 +612,7 @@
   max-width:315px;margin:12px auto 0;padding:9px 12px;border:1px solid var(--gift-stroke);
   border-radius:16px;background:var(--gift-surface);
 }
-.outcome .gift-sender {width:max-content;max-width:100%;color:var(--gift-secondary)}
+.outcome .gift-sender {color:var(--gift-secondary)}
 .outcome .gift-sender strong {color:var(--gift-text)}
 .gift-letter {text-align:left}
 .gift-letter p {font:400 14px/20px Inter,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -596,7 +621,6 @@
 .chat-bubble .gift-sender {margin-top:10px;color:#e8e8e8}
 .chat-bubble .gift-letter {margin-top:8px;padding:6px 9px;background:#343434;border-radius:10px}
 .chat-bubble .gift-letter p {font-size:14px;line-height:20px}
-.gift-webview .outcome .recipient-note {margin-top:12px;padding:10px 12px;font-size:14px}
 .gift-webview .recipient-details {margin:15px 0 0}
 @container (max-height:690px) {
   .gift-webview .outcome-star {width:54px;height:54px;margin-bottom:10px}

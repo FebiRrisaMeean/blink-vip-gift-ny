@@ -29,6 +29,7 @@ function readState() {
   try {
     const state = JSON.parse(localStorage.getItem(storageKey));
     if (state?.scenario === 'lowFailure') return {...state, scenario: 'low'};
+    if (state?.scenario === 'coinFailure') return {...state, scenario: 'coins'};
     if (Object.hasOwn(scenarios, state?.scenario)) return state;
   } catch {}
   return initialState(shareScenario);
@@ -73,17 +74,13 @@ function Button({children, onClick, kind = '', disabled = false, reviewLabel}) {
     disabled={disabled && !reviewDisabled} aria-disabled={reviewDisabled || undefined} data-review-label={reviewLabel}>{children}</button>;
 }
 
-function Panel({children, title, subtitle, back, action, variant = '', headerTitle}) {
+function Panel({children, title, action, variant = '', headerTitle}) {
   return <>
     <header className={'screen-header ' + variant}>
-      {back && <button type="button" onClick={back} className="back" aria-label="Назад">‹</button>}
       {headerTitle ?? <img className="header-brand" src="./assets/f548a.svg" alt="Blink" />}
     </header>
     <ScrollArea className={'screen-main ' + variant}>
-      {title && <div className="screen-heading">
-        <h1>{title}</h1>
-        {subtitle && <p>{subtitle}</p>}
-      </div>}
+      {title && <div className="screen-heading"><h1>{title}</h1></div>}
       {children}
     </ScrollArea>
     {action && <footer className={'screen-footer ' + variant}>{action}</footer>}
@@ -93,23 +90,22 @@ function Panel({children, title, subtitle, back, action, variant = '', headerTit
 function Rules() {
   return <article className="rules-list">
     <section><h2>кому и на какой срок</h2><p>подарок можно отправить другу в блинке. выбери 30, 90, 180 или 360 дней Blink VIP</p></section>
-    <section><h2>как открыть подарок</h2><p>друг получит сообщение от блинка. он сможет открыть подарок и активировать его в любое время, даже после окончания продаж</p></section>
-    <section><h2>если у друга уже есть Blink VIP</h2><p>подаренные дни добавятся к действующей подписке. если включено автопродление, ближайшее списание сдвинется на срок подарка. цена и период оплаты сохранятся</p></section>
+    <section><h2>как открыть подарок</h2><p>друг получит сообщение от блинка. он сможет открыть подарок и активировать его в любое время</p></section>
+    <section><h2>если у друга уже есть Blink VIP</h2><p>подаренные дни добавятся к действующей подписке. сначала расходуются бонусные дни. если включено автопродление, ближайшее списание сдвинется на срок подарка. цена и период оплаты сохранятся</p></section>
     <section><h2>если у друга ещё нет Blink VIP</h2><p>подписка начнёт действовать после активации. подарок сам по себе не включает автопродление</p></section>
-    <section><h2>оплата и возврат</h2><p>подарок оплачивается один раз. до активации даритель может обратиться в поддержку за возвратом. после подтверждения возврата подарок станет недоступен</p></section>
+    <section><h2>оплата</h2><p>подарок оплачивается один раз. доступный способ оплаты и полную стоимость покажем при оформлении</p></section>
   </article>;
 }
 
-function Landing({closed, onChoose, giftNote, theme}) {
+function Landing({onChoose, giftNote, theme}) {
   const [note, detail] = giftNotes[giftNote];
   return <Panel variant="landing-panel" action={<>
-    <Button onClick={onChoose} disabled={closed}>{closed ? 'продажи завершены' : 'выбрать друга'}</Button>
+    <Button onClick={onChoose}>выбрать друга</Button>
     <a className="subtle-link" href="#/rules/landing">условия дарения</a>
   </>}>
     <div className="landing">
       {theme === 'vip' ? <GiftVipTitle /> : <h1>подари <em>Blink VIP</em></h1>}
-      <p className="landing-intro">{closed ? 'оплаченные подарки по-прежнему можно активировать'
-        : <>сделай другу новогодний подарок,<br />который будет радовать и после{'\u00a0'}праздников</>}</p>
+      <p className="landing-intro">сделай другу новогодний подарок,<br />который будет радовать и после{'\u00a0'}праздников</p>
       <div className="landing-note" data-review-label="Плашка о подарке" tabIndex={0}>
         <VipStar decorative animated className="landing-note-star gift-star-motion" />
         <div><b>{note}</b><span>{detail}</span></div>
@@ -132,7 +128,7 @@ function Coin({amount}) {
   </span>;
 }
 
-function PlanPicker({friend, vip, draft, method, select, details, checkout, closed, theme}) {
+function PlanPicker({friend, vip, draft, method, select, details, checkout, theme}) {
   const selected = findPlan(draft.days);
   const anonymous = draft.anonymous ?? false;
   const message = draft.message ?? '';
@@ -141,7 +137,7 @@ function PlanPicker({friend, vip, draft, method, select, details, checkout, clos
     action={<>
       <div className="gift-footer-actions">
         <GiftFooterBack onClick={() => go('friends')} />
-        <Button onClick={checkout} disabled={closed} kind="price-button" reviewLabel={method === 'coins' ? 'Оплатить' : 'К оплате'}>
+        <Button onClick={checkout} kind="price-button" reviewLabel={method === 'coins' ? 'Оплатить' : 'К оплате'}>
           {method === 'coins' ? <>оплатить <Coin amount={selected.coins} /></> : <>к оплате <span>{price(selected.rub, 'rub')}</span></>}
         </Button>
       </div>
@@ -190,17 +186,10 @@ function PlanPicker({friend, vip, draft, method, select, details, checkout, clos
   </Panel>;
 }
 
-function ClosedCheckout({order}) {
-  return <Panel title="продажи завершены" subtitle="этот подарок уже нельзя оплатить" back={() => go('map')}
-    action={<Button onClick={() => go('map')} reviewLabel="На карту">на карту</Button>}>
-    <Summary friend={findFriend(order.friendId)} days={order.days} />
-  </Panel>;
-}
-
 function Checkout({order, pay, closeFailure}) {
   const amount = price(order.amount, 'rub');
   const waiting = order?.status === 'pending';
-  return <Panel title="оплата подарка" back={closeFailure} variant="cloud"
+  return <Panel title="оплата подарка" variant="cloud"
     action={closeFailure ? <Button onClick={closeFailure}>закрыть</Button> : <>
       <Button onClick={pay} disabled={waiting} kind="price-button" reviewLabel="Подтвердить оплату">
         подтвердить оплату <span>{amount}</span>
@@ -218,81 +207,69 @@ function Checkout({order, pay, closeFailure}) {
   </Panel>;
 }
 
-function PaymentOutcome({order, retry}) {
+function PaymentOutcome({order, retry, platform}) {
   return <Panel variant="festive" action={<Button onClick={retry}>попробовать ещё раз</Button>}>
     <div className="outcome" role="alert">
+      <img className="outcome-star sad-star" src={platform === 'ios'
+        ? './assets/image_sad_star_40-ios.png' : './assets/img-star-sad-android.webp'} alt="" />
       <h1>оплата не прошла</h1>
+      <p>попробуй оплатить подарок ещё раз</p>
       <Summary friend={findFriend(order.friendId)} days={order.days} />
     </div>
   </Panel>;
 }
-
-const statusCopy = {
-  pending: ['Ждём подтверждения оплаты', 'обновим статус, когда получим подтверждение'],
-  sending: ['Оплачено, отправляем', 'подарок появится в чате друга с блинком'],
-  sent: ['Подарок отправлен', 'ждёт активации'],
-  activating: ['Подарок отправлен', 'друг активирует подарок'],
-  activated: ['Подарок активирован', 'подаренный срок добавлен к подписке Blink VIP друга'],
-  refunding: ['Возврат выполняется', 'подарок уже недоступен для активации'],
-  refunded: ['Оплата возвращена', 'подарок больше недоступен'],
-};
 
 function DonorStatus({order}) {
-  const [title, subtitle] = statusCopy[order.status];
-  const done = !['pending', 'sending'].includes(order.status);
-  return <Panel variant="festive" action={done && <Button onClick={() => go('map')} reviewLabel="Готово">готово</Button>}>
+  return <Panel variant="festive" action={<Button onClick={() => go('map')} reviewLabel="Готово">готово</Button>}>
     <div className="outcome" role="status">
-      {done && <VipStar decorative animated={order.status === 'sent'}
-        className={order.status === 'sent' ? 'outcome-star gift-star-motion' : 'outcome-star'} />}
-      <h1>{title.toLowerCase()}</h1><p>{subtitle}</p>
+      <VipStar decorative animated className="outcome-star gift-star-motion" />
+      <h1>подарок отправлен</h1>
+      <p>подарок в чате друга с блинком</p>
       <Summary friend={findFriend(order.friendId)} days={order.days} />
     </div>
   </Panel>;
 }
 
-function Recipient({order, vip, activate, onBack}) {
-  const state = order?.status;
-  const available = ['sent', 'activating', 'activated'].includes(state);
-  if (!available) return <Panel variant="festive">
-    <div className="outcome"><div className="unavailable" aria-hidden>×</div><h1>подарок недоступен</h1>
-      <p>{state === 'refunding' ? 'возврат ещё выполняется' : state === 'refunded' ? 'оплату за этот подарок вернули' : 'по этой ссылке нельзя активировать подарок'}</p>
-      {delivered(order) && <><GiftSender order={order} />{order.message && <GiftMessage message={order.message} />}</>}
-    </div>
-  </Panel>;
-  const activated = state === 'activated';
-  const busy = state === 'activating';
+function Recipient({order, activate, onBack}) {
+  const activated = order.status === 'activated';
+  const busy = order.status === 'activating';
   const effect = order.benefit;
-  const renewal = vip?.charge;
   const title = activated ? (order.existingVip ? 'Blink VIP продлён' : 'Blink VIP активирован')
-    : busy ? 'активируем Blink VIP' : 'тебе подарили Blink VIP';
-  return <Panel variant="festive" action={
-    activated ? <Button onClick={onBack} reviewLabel="Готово">готово</Button>
-      : <Button onClick={activate} disabled={busy} reviewLabel={busy ? 'Подтверждаем активацию…' : 'Активировать'}>{busy ? 'подтверждаем активацию…' : 'активировать'}</Button>
-  }>
-    <div className="outcome" aria-live="polite"><VipStar decorative className="outcome-star" />
-      <h1>{title}</h1>
-      <p>{activated ? `добавлено ${order.days} дней` : `Blink VIP · ${order.days} дней`}</p>
-      <GiftSender order={order} />
-      {order.message && <GiftMessage message={order.message} />}
-      {activated ? <dl className="payment-details recipient-details" data-review-label="Детали VIP">
-        <div><dt>Blink VIP до</dt><dd>{dateText(effect.end)}</dd></div>
-        {effect.charge ? <>
-          <div><dt>следующее списание</dt><dd>{dateText(effect.charge)}</dd></div>
-          <div><dt>стоимость</dt><dd>{price(effect.rubles, 'rub')} за {effect.period} дней</dd></div>
-        </> : <div><dt>автопродление</dt><dd>выключено</dd></div>}
-      </dl> : <p className="recipient-note">{renewal
-        ? (busy ? 'подтверждаем новую дату списания' : `подарок добавится к действующей подписке Blink VIP и сдвинет ближайшее списание на ${order.days} дней. цена и цикл оплаты сохранятся`)
-        : vip ? `подарок добавится к действующей подписке Blink VIP и продлит её на ${order.days} дней` : 'подписка начнётся после активации'}</p>}
-    </div>
-  </Panel>;
+    : 'тебе подарили Blink VIP';
+  return <>
+    {!activated && <details className="gift-help">
+      <summary className="webview-control webview-back" aria-label="Как действует подарок"><span aria-hidden>?</span></summary>
+      <div className="gift-help-popover">
+        <p>подаренные дни добавятся к сроку твоей подписки Blink VIP. если подписки нет, она начнётся после активации</p>
+        <p>если включено автопродление, ближайшее списание сдвинется на срок подарка</p>
+      </div>
+    </details>}
+    <Panel variant="festive" action={
+      activated ? <Button onClick={onBack} reviewLabel="Готово">готово</Button>
+        : <Button onClick={activate} disabled={busy} reviewLabel="Активировать">активировать</Button>
+    }>
+      <div className="outcome" aria-live="polite" aria-busy={busy}>
+        <VipStar decorative animated className="outcome-star gift-star-motion" />
+        <h1>{title}</h1>
+        <p>{activated ? `добавлено ${order.days} дней` : `Blink VIP · ${order.days} дней`}</p>
+        <GiftSender order={order} />
+        {order.message && <GiftMessage message={order.message} alwaysVisible />}
+        {activated && <dl className="payment-details recipient-details" data-review-label="Детали VIP">
+          <div><dt>Blink VIP до</dt><dd>{dateText(effect.end)}</dd></div>
+          {effect.charge ? <>
+            <div><dt>следующее списание</dt><dd>{dateText(effect.charge)}</dd></div>
+            <div><dt>стоимость</dt><dd>{price(effect.rubles, 'rub')} за {effect.period} дней</dd></div>
+          </> : <div><dt>автопродление</dt><dd>выключено</dd></div>}
+        </dl>}
+      </div>
+    </Panel>
+  </>;
 }
 
 function DemoControls({state, order, latestMessage, update, open, close, platform, giftStyle, friendList,
   theme, phoneSize, giftNote, pinCourse, giftChatDetails, preferences}) {
-  const [confirmRefund, setConfirmRefund] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const usable = delivered(order);
-  const canRefund = order?.status === 'sent';
   const chatOrder = usable ? order : latestMessage;
 
   function jump(screen, id) {
@@ -301,7 +278,6 @@ function DemoControls({state, order, latestMessage, update, open, close, platfor
   }
 
   async function changeScenario(event) {
-    setConfirmRefund(false);
     await update({type: 'scenario', scenario: event.target.value});
     jump('map');
   }
@@ -394,15 +370,7 @@ function DemoControls({state, order, latestMessage, update, open, close, platfor
     <div className="demo-actions">
       {order && <button type="button" onClick={() => jump('order', order.id)}>Заказ дарителя</button>}
       <button type="button" disabled={!chatOrder} onClick={() => jump('chat', chatOrder.id)}>Чат получателя</button>
-      {usable && <button type="button" onClick={() => jump('gift', order.id)}>Открыть старую ссылку</button>}
-      {canRefund && <button type="button" onClick={() => setConfirmRefund(value => !value)}>Возврат через поддержку</button>}
-      {confirmRefund && canRefund && <div className="demo-confirm"><p>Подтвердить возврат {price(order.amount, order.method)}?</p>
-        <button type="button" onClick={async () => {
-          await update({type: 'refund', id: order.id});
-          setConfirmRefund(false);
-          if (!['chat', 'gift'].includes(readRoute().screen)) jump('chat', order.id);
-        }}>Подтвердить возврат</button></div>}
-      <button type="button" disabled={state.salesClosed} onClick={() => update({type: 'close-sales'})}>{state.salesClosed ? 'Продажи завершены' : 'Завершить продажи'}</button>
+      {usable && <button type="button" onClick={() => jump('gift', order.id)}>Открыть подарок</button>}
       <button type="button" onClick={() => setConfirmReset(value => !value)}>Начать заново</button>
       {confirmReset && <div className="demo-confirm"><p>Очистить заказы и настройки в этом браузере?</p>
         <button type="button" onClick={async () => {
@@ -478,7 +446,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const timers = Object.values(state.orders).filter(order => order.nextAt)
+    const timers = Object.values(state.orders).filter(order => order.nextAt && ['pending', 'sending', 'activating'].includes(order.status))
       .map(order => window.setTimeout(() => update({type: 'advance', id: order.id}), Math.max(20, order.nextAt - Date.now())));
     return () => timers.forEach(window.clearTimeout);
   }, [state.orders, update]);
@@ -490,9 +458,10 @@ export default function App() {
   const orderId = removedPackOrder ?? routeId;
   const active = state.orders[state.activeId];
   const order = Object.hasOwn(state.orders, orderId) ? state.orders[orderId] : null;
-  const coinCheckout = (routeScreen === 'order' || removedPackOrder) && !state.salesClosed
+  const coinCheckout = (routeScreen === 'order' || removedPackOrder)
     && order?.method === 'coins' && ['unpaid', 'pending'].includes(order.status) ? order : null;
-  const screen = coinCheckout ? 'plan' : removedPackOrder ? 'order' : routeScreen;
+  const screen = coinCheckout ? 'plan' : removedPackOrder ? 'order'
+    : routeScreen === 'gift' && !delivered(order) ? 'chats' : routeScreen;
   const draft = coinCheckout ?? state.draft;
   const friend = findFriend(draft.friendId);
   const method = coinCheckout ? 'coins' : giftPaymentMethod(state.scenario);
@@ -514,7 +483,7 @@ export default function App() {
   const [width, height] = sizes[phoneSize] ?? sizes['390x844'];
   const vipIds = friends.filter(person => currentVip(state, person.id)).map(person => person.id);
   const closeToMap = () => go('map');
-  const closeGift = () => delivered(order) ? go('chat', order.id) : go('chats');
+  const closeGift = () => go('chat', order.id);
   const webview = (children, close = closeToMap, back) =>
     <WebView platform={platform} close={close} back={back}>{children}</WebView>;
   const giftThemeClass = `gift-webview gift-theme--${theme}`;
@@ -541,7 +510,7 @@ export default function App() {
     if (id) {
       const next = await update({type: 'resume-coins', id});
       const resumed = next.orders[id];
-      if (!next.salesClosed && next.activeId === id && resumed?.method === 'coins' && resumed.status === 'unpaid') {
+      if (next.activeId === id && resumed?.method === 'coins' && resumed.status === 'unpaid') {
         setState(next);
         go('order', id);
         return;
@@ -553,7 +522,7 @@ export default function App() {
 
   async function checkout() {
     const next = await update({type: 'checkout', id: crypto.randomUUID()});
-    if (!next.salesClosed && next.activeId && readRoute().screen === 'plan') go('order', next.activeId);
+    if (next.activeId && readRoute().screen === 'plan') go('order', next.activeId);
   }
 
   async function confirmCoins() {
@@ -569,27 +538,26 @@ export default function App() {
 
   const closeFailedPayment = () => location.replace(goLink('payment-failed', orderId));
 
-  const reveal = (visit, children, variant = giftStyle) =>
-    <GiftReveal key={visit} seen={seenReveals.current} visit={visit} variant={variant}>{children}</GiftReveal>;
+  const reveal = (visit, children, {variant = giftStyle, ready = true} = {}) =>
+    <GiftReveal key={visit} seen={seenReveals.current} visit={visit} variant={variant} ready={ready}>{children}</GiftReveal>;
   const landing = () => giftWebView(
     <GiftReveal key={giftStyle} variant={giftStyle}>
-      <Landing closed={state.salesClosed} giftNote={giftNote} theme={theme} onChoose={() => go('friends')} />
+      <Landing giftNote={giftNote} theme={theme} onChoose={() => go('friends')} />
     </GiftReveal>, closeToMap, true);
   const reviewStates = {
-    map: state.salesClosed ? 'Продажи завершены' : 'Продажи открыты',
+    map: 'Дарение Blink VIP',
     landing: [giftStyles[giftStyle], themes[theme], giftNotes[giftNote][0]].join(' · '),
     friends: themes[theme],
     plan: coinCheckout ? (coinCheckout.status === 'pending' ? 'Подтверждаем оплату'
-      : coinCheckout.error === 'payment' ? 'Ошибка оплаты коинами'
       : state.balance < coinCheckout.amount ? 'Не хватает блинкоинов' : 'Подтверждение оплаты коинами')
       : `Выбор срока · ${themes[theme]} · ${method === 'rub' ? 'рубли' : 'коины'}`,
     'payment-failed': 'Ошибка оплаты в Blink',
-    order: order?.status === 'unpaid'
-      ? state.salesClosed ? 'Продажи завершены' : order.error ? 'Ошибка оплаты' : 'Ожидает оплаты'
-      : statusCopy[order?.status]?.[0],
+    order: {unpaid: order?.error ? 'Ошибка оплаты' : 'Ожидает оплаты',
+      pending: 'Ждём подтверждения оплаты', sending: 'Анимация отправки'}[order?.status] ??
+      (delivered(order) ? 'Подарок отправлен' : undefined),
     chats: unread ? 'Есть непрочитанные сообщения' : 'Без непрочитанных сообщений',
     chat: dialog.length ? 'Подарок в диалоге' : 'Сервисный диалог',
-    gift: {sent: 'Ожидает активации', activating: 'Активируется', activated: 'Активирован', refunding: 'Возврат выполняется', refunded: 'Возвращён'}[order?.status] ?? 'Подарок недоступен',
+    gift: order?.status === 'activated' ? 'Активирован' : 'Ожидает активации',
     event: orderId === 'main' ? 'Задания' : 'Вступление',
   };
   const reviewState = [platform === 'ios' ? 'iOS' : 'Android', reviewStates[screen]].filter(Boolean).join(' · ');
@@ -610,7 +578,7 @@ export default function App() {
       content = friend ? giftWebView(<>
         {theme === 'vip' && <VipBackgroundEffects />}
         <PlanPicker friend={friend} vip={vipIds.includes(friend.id)} draft={draft}
-          method={method} closed={state.salesClosed} theme={theme}
+          method={method} theme={theme}
           select={days => update({type: 'select-plan', days})} details={update} checkout={checkout} />
       </>, closeToMap, false, coinCheckout && <CoinConfirmation key={coinCheckout.id} order={coinCheckout}
         balance={state.balance} onConfirm={confirmCoins} onClose={closeCoinConfirmation}
@@ -621,26 +589,24 @@ export default function App() {
       content = landing();
       break;
     case 'payment-failed':
-      if (order && state.salesClosed) content = webview(<ClosedCheckout order={order} />);
-      else if (order?.error === 'payment') content = giftWebView(<PaymentOutcome order={order} retry={retryPayment} />);
-      else content = landing();
+      if (order?.method === 'rub' && order.error === 'payment') {
+        content = giftWebView(<PaymentOutcome order={order} retry={retryPayment} platform={platform} />, closeToMap, true);
+      } else content = landing();
       break;
-    case 'rules':
-      content = webview(<Panel title="условия дарения" back={() => order ? go('order', order.id) : go(orderId === 'plan' ? 'plan' : 'landing')}><Rules /></Panel>);
+    case 'rules': {
+      const back = () => order ? go('order', order.id) : go(orderId === 'plan' ? 'plan' : 'landing');
+      content = webview(<Panel title="условия дарения"><Rules /></Panel>, closeToMap, back);
       break;
+    }
     case 'order':
-      if (!order) content = landing();
-      else if (order.status === 'unpaid' && state.salesClosed) content = webview(<ClosedCheckout order={order} />);
-      else if (order.status === 'unpaid' || (order.status === 'pending' && order.method === 'rub')) {
+      if (order?.method === 'rub' && ['unpaid', 'pending'].includes(order.status)) {
         const closeFailure = order.error === 'payment' ? closeFailedPayment : undefined;
         content = webview(<Checkout order={order} closeFailure={closeFailure}
-          pay={() => update({type: 'pay', id: order.id})} />, closeFailure,
-          closeFailure ? undefined : () => go('plan'));
-      } else {
-        const status = <DonorStatus order={order} />;
-        content = giftWebView(order.status === 'sent' ? reveal('order/' + order.id, status) : status,
-          closeToMap, order.status === 'sent' || order.status === 'activating');
-      }
+          pay={() => update({type: 'pay', id: order.id})} />, closeFailure, closeFailure ?? (() => go('plan')));
+      } else if (order?.status === 'sending' || delivered(order)) {
+        content = giftWebView(reveal('order/' + order.id, <DonorStatus order={order} />, {ready: delivered(order)}),
+          closeToMap, true);
+      } else content = landing();
       break;
     case 'chats':
       content = <ChatList platform={platform} latest={latestMessage} unread={unread} onMap={closeToMap} vipIds={vipIds}
@@ -652,11 +618,9 @@ export default function App() {
         selectedId={orderId} giftChatDetails={giftChatDetails} close={() => go('chats')} link={id => goLink('gift', id)} />;
       break;
     case 'gift': {
-      const vip = order && (currentVip(state, order.friendId) ?? order.existingVip);
-      const recipient = <Recipient order={order} vip={vip} onBack={closeGift} activate={() => update({type: 'activate', id: order.id})} />;
-      content = giftWebView(order?.status === 'sent'
-        ? reveal('gift/' + order.id, recipient, theme === 'vip' ? 'crystal' : 'fuchsia')
-        : recipient, closeGift, ['sent', 'activating', 'activated'].includes(order?.status));
+      const recipient = <Recipient order={order} onBack={closeGift} activate={() => update({type: 'activate', id: order.id})} />;
+      content = giftWebView(order.status === 'sent' ? reveal('gift/' + order.id, recipient,
+        {variant: theme === 'vip' ? 'crystal' : 'fuchsia'}) : recipient, closeGift, true);
       break;
     }
     case 'hex':
@@ -669,7 +633,7 @@ export default function App() {
       }} />;
       break;
     default:
-      content = <Map platform={platform} unread={unread} offset={mapOffset} setOffset={setMapOffset} salesClosed={state.salesClosed}
+      content = <Map platform={platform} unread={unread} offset={mapOffset} setOffset={setMapOffset}
         launch={launchGift} chat={() => go('chats')} vipIds={vipIds} pinCourse={pinCourse} />;
   }
 

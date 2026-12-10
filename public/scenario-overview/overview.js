@@ -1,6 +1,3 @@
-import './drafts.js';
-import {initReview} from './review.js';
-
 const cards = [...document.querySelectorAll('[data-frame]')];
 const sectionLinks = [...document.querySelectorAll('a[href^="#"]')];
 const dialog = document.querySelector('#zoom');
@@ -13,11 +10,20 @@ for (const link of sectionLinks) {
   link.href = new URL(link.hash, location.href).href;
 }
 
-const review = initReview(cards, dialog);
+let review;
+if (new URLSearchParams(location.search).get('view') !== 'share') {
+  const revision = new URL(import.meta.url).search;
+  const [{initReview}] = await Promise.all([
+    import('./review.js' + revision),
+    import('./drafts.js' + revision),
+  ]);
+  review = initReview(cards, dialog);
+  document.querySelector('.drafts').hidden = false;
+}
 for (const card of cards) {
   card.querySelector('.frame-image').addEventListener('click', event => {
     const original = card.querySelector('img');
-    if (review.active && event.detail > 0) {
+    if (review?.active && event.detail > 0) {
       if (event.target === original) review.place(card, original, event);
       return;
     }
@@ -25,7 +31,7 @@ for (const card of cards) {
     dialogImage.src = original.src;
     dialogImage.alt = original.alt;
     dialogCaption.textContent = card.querySelector('.frame-caption p').textContent;
-    review.showZoom(card);
+    review?.showZoom(card);
     dialog.showModal();
   });
 }
