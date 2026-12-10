@@ -73,6 +73,7 @@ export function GiftBox({variant, opening = false}) {
   return <span className="gift-box">
     <img className="gift-box-image" src={source} alt="" />
     {opening && <>
+      {crystal && <span className="gift-crystal-interior" />}
       <span className="gift-opening-light" />
       <img className="gift-lid" src={source} alt="" />
     </>}
