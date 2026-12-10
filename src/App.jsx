@@ -97,43 +97,22 @@ function Coin({amount}) {
 }
 
 function CoinTopUp({balance, missing, back, purchase}) {
-  const [selected, setSelected] = useState(null);
-  const purchasing = useRef(false);
-
-  async function confirm() {
-    if (purchasing.current) return;
-    purchasing.current = true;
-    try {
-      await purchase(selected.coins);
-    } finally {
-      purchasing.current = false;
-    }
-  }
-
-  return <Panel variant="coin-shop" headerTitle={<h1>блинкоины</h1>} back={selected ? () => setSelected(null) : back}
-    action={selected && <Button onClick={confirm} kind="price-button" reviewLabel="Подтвердить пополнение">
-      пополнить баланс <span>{price(selected.rubles, 'rub')}</span>
-    </Button>}>
+  return <Panel variant="coin-shop" headerTitle={<h1>блинкоины</h1>} back={back}>
     <div className="coin-balance" role="group" aria-label={'Баланс ' + productPrice(balance, 'coins')}
       data-review-label="Баланс Блинкоинов">
       <img src="./assets/market-coin.png" width="28" height="28" alt="" />{monthPrice.format(balance)}
     </div>
-    {selected ? <div className="coin-shop-confirm">
-      <h2>{productPrice(selected.coins, 'coins')}</h2>
-      <p>демо-пополнение</p>
-    </div> : <>
-      {missing > 0 && <p className="coin-shop-hint">для подарка нужно ещё {productPrice(missing, 'coins')}</p>}
-      <ul className="coin-packs" aria-label="Паки Блинкоинов">
-        {coinPacks.map(pack => <li key={pack.coins}>
-          <button type="button" className="coin-pack" onClick={() => setSelected(pack)}
-            aria-label={price(pack.coins, 'coins') + ' за ' + price(pack.rubles, 'rub')}>
-            <img src="./assets/market-coin.png" width="48" height="48" alt="" />
-            <span><b>{monthPrice.format(pack.coins)}</b>{pack.bonus && <small>{pack.bonus}% бонус</small>}</span>
-            <strong>{price(pack.rubles, 'rub')}</strong>
-          </button>
-        </li>)}
-      </ul>
-    </>}
+    {missing > 0 && <p className="coin-shop-hint">для подарка нужно ещё {productPrice(missing, 'coins')}</p>}
+    <ul className="coin-packs" aria-label="Паки Блинкоинов">
+      {coinPacks.map(pack => <li key={pack.coins}>
+        <button type="button" className="coin-pack" onClick={() => purchase(pack.coins)}
+          aria-label={price(pack.coins, 'coins') + ' за ' + price(pack.rubles, 'rub')}>
+          <img src="./assets/market-coin.png" width="48" height="48" alt="" />
+          <span><b>{monthPrice.format(pack.coins)}</b>{pack.bonus && <small>{pack.bonus}% бонус</small>}</span>
+          <strong>{price(pack.rubles, 'rub')}</strong>
+        </button>
+      </li>)}
+    </ul>
   </Panel>;
 }
 
@@ -195,27 +174,43 @@ function PlanPicker({friend, vip, draft, method, select, details, checkout, clos
   </Panel>;
 }
 
-function Checkout({order, pay, closed, error}) {
-  const amount = productPrice(order.amount, order.method);
-  const friend = findFriend(order.friendId);
-  if (closed) {
-    return <Panel title="продажи завершены" subtitle="этот подарок уже нельзя оплатить" back={() => go('map')}
-      action={<Button onClick={() => go('map')} reviewLabel="На карту">на карту</Button>}>
-      <Summary friend={friend} days={order.days} />
-    </Panel>;
-  }
-  return <Panel title="оплата подарка" back={() => go('plan')} variant="cloud"
-    action={<>
-      <Button onClick={pay} kind="price-button" reviewLabel={error ? 'Повторить оплату' : 'Подтвердить оплату'}>{error ? 'повторить оплату' : 'подтвердить оплату'} <span>{amount}</span></Button>
-      <a href={goLink('rules', order.id)} className="subtle-link" data-review-label="Условия дарения">условия дарения</a>
+function ClosedCheckout({order}) {
+  return <Panel title="продажи завершены" subtitle="этот подарок уже нельзя оплатить" back={() => go('map')}
+    action={<Button onClick={() => go('map')} reviewLabel="На карту">на карту</Button>}>
+    <Summary friend={findFriend(order.friendId)} days={order.days} />
+  </Panel>;
+}
+
+function Checkout({order, pack, pay, back, closeFailure}) {
+  const amount = price(pack?.rubles ?? order.amount, 'rub');
+  const waiting = order?.status === 'pending';
+  return <Panel title={pack ? 'покупка блинкоинов' : 'оплата подарка'} back={closeFailure ?? back} variant="cloud"
+    action={closeFailure ? <Button onClick={closeFailure}>закрыть</Button> : <>
+      <Button onClick={pay} disabled={waiting} kind="price-button" reviewLabel="Подтвердить оплату">
+        подтвердить оплату <span>{amount}</span>
+      </Button>
+      {order && <a href={goLink('rules', order.id)} className="subtle-link" data-review-label="Условия дарения">условия дарения</a>}
     </>}>
     <div className="cloud-card">
       <div className="cloud-brand"><span aria-hidden>◒</span> CloudPayments</div>
-      <Summary friend={friend} days={order.days} />
+      {pack ? <strong>{productPrice(pack.coins, 'coins')}</strong> : <Summary friend={findFriend(order.friendId)} days={order.days} />}
       <div className="cloud-total" data-review-label="Разовый платёж"><span>разовый платёж</span><b>{amount}</b></div>
       <p>демо-оплата. подтверждение не спишет деньги</p>
     </div>
-    {error && <p className="error" role="alert" data-review-label="Оплата не прошла"><b>оплата не прошла</b><br />попробуй оплатить этот же заказ ещё раз</p>}
+    {waiting && <div className="screen-heading" role="status"><h2>ждём подтверждения оплаты</h2></div>}
+    {closeFailure && <p className="error" role="alert" data-review-label="Оплата не прошла">оплата не прошла</p>}
+  </Panel>;
+}
+
+function PaymentOutcome({order, pack, retry, done}) {
+  return <Panel variant="festive" action={retry
+    ? <Button onClick={retry}>попробовать ещё раз</Button>
+    : <Button onClick={done}>готово</Button>}>
+    <div className="outcome" role={retry ? 'alert' : 'status'}>
+      <h1>{retry ? 'оплата не прошла' : 'баланс пополнен'}</h1>
+      {order && <Summary friend={findFriend(order.friendId)} days={order.days} />}
+      {pack && <p>{productPrice(pack.coins, 'coins')} · {price(pack.rubles, 'rub')}</p>}
+    </div>
   </Panel>;
 }
 
@@ -279,7 +274,7 @@ function Recipient({order, vip, activate, onBack}) {
 }
 
 function DemoControls({state, order, latestMessage, update, open, close, platform, giftStyle, friendList,
-  theme, phoneSize, giftNote, pinCourse, preferences}) {
+  theme, phoneSize, giftNote, pinCourse, giftChatDetails, preferences}) {
   const [confirmRefund, setConfirmRefund] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const usable = delivered(order);
@@ -353,6 +348,13 @@ function DemoControls({state, order, latestMessage, update, open, close, platfor
         <option value="loading">Загрузка</option><option value="error">Ошибка загрузки</option>
       </select>
     </label>
+    <label className="demo-select">Подарок в чате
+      <select value={giftChatDetails ? 'full' : 'compact'}
+        onChange={event => preferences({giftChatDetails: event.target.value === 'full'})}>
+        <option value="full">С аватаром и посланием</option>
+        <option value="compact">Без аватара и послания</option>
+      </select>
+    </label>
     <label className="demo-select">Движение пина М
       <select value={pinCourse} onChange={event => {
         preferences({pinCourse: event.target.value});
@@ -385,7 +387,7 @@ function DemoControls({state, order, latestMessage, update, open, close, platfor
         <button type="button" onClick={async () => {
           await update({type: 'reset'});
           setConfirmReset(false);
-          preferences({platform: null, giftStyle: null, friendList: 'ready', eventSeen: false,
+          preferences({platform: null, giftStyle: null, friendList: 'ready', eventSeen: false, giftChatDetails: true,
             theme: null, phoneSize: null, giftNote: null, pinCourse: 'east', birthdayDismissed: false});
           jump('map');
         }}>Очистить демо</button></div>}
@@ -457,12 +459,18 @@ export default function App() {
     return () => timers.forEach(window.clearTimeout);
   }, [state.orders, update]);
 
-  const {screen: routeScreen, orderId} = route;
+  const {screen: routeScreen, orderId: routeId} = route;
+  const packPayment = state.packPayments?.[routeId];
+  const pack = packPayment && coinPacks.find(candidate => candidate.coins === packPayment.coins);
+  const packGift = packPayment?.giftId ? state.orders[packPayment.giftId] : null;
+  const completedPackGift = (routeScreen === 'pack-payment' || routeScreen === 'payment-failed') && packGift
+    && (packPayment.status === 'paid' || packGift.status !== 'unpaid') ? packGift.id : null;
+  const orderId = completedPackGift ?? routeId;
   const active = state.orders[state.activeId];
   const order = Object.hasOwn(state.orders, orderId) ? state.orders[orderId] : null;
-  const coinCheckout = routeScreen === 'order' && order?.method === 'coins' && order.status === 'unpaid' && !state.salesClosed
+  const coinCheckout = (completedPackGift || routeScreen === 'order') && order?.method === 'coins' && order.status === 'unpaid' && !state.salesClosed
     ? order : null;
-  const screen = coinCheckout ? 'coins' : routeScreen;
+  const screen = coinCheckout ? 'coins' : completedPackGift ? 'order' : routeScreen;
   const friend = findFriend(state.draft.friendId);
   const method = scenarios[state.scenario].method;
   const messages = Object.values(state.orders).filter(delivered);
@@ -475,6 +483,7 @@ export default function App() {
   const platform = viewPrefs.platform ?? defaultPlatform;
   const pinCourse = viewPrefs.pinCourse ?? 'east';
   const friendList = viewPrefs.friendList ?? 'ready';
+  const giftChatDetails = viewPrefs.giftChatDetails ?? true;
   const giftStyle = viewPrefs.giftStyle ?? 'crystal';
   const theme = Object.hasOwn(themes, viewPrefs.theme) ? viewPrefs.theme : 'ny';
   const phoneSize = Object.hasOwn(sizes, viewPrefs.phoneSize) ? viewPrefs.phoneSize : 'auto';
@@ -485,8 +494,11 @@ export default function App() {
   const closeGift = () => delivered(order) ? go('chat', order.id) : go('chats');
   const webview = (children, close = closeToMap) => <WebView platform={platform} close={close}>{children}</WebView>;
   const giftThemeClass = `gift-webview gift-theme--${theme}`;
-  const giftWebView = (children, close = closeToMap) => <WebView platform={platform} close={close}
-    className={giftThemeClass}>{children}</WebView>;
+  const giftWebView = (children, close = closeToMap, landingStyle = false) => <WebView platform={platform} close={close}
+    className={giftThemeClass + (landingStyle ? ' gift-webview--landing' : '')}>
+    {landingStyle && theme === 'vip' && <VipBackgroundEffects />}
+    {children}
+  </WebView>;
 
   useEffect(() => {
     if (screen === 'chat' && dialogUnread) update({type: 'read-messages', friendId: dialogFriend});
@@ -500,30 +512,48 @@ export default function App() {
     if (stillHere()) go('plan');
   }, [update]);
 
-  const fundedCoinOrder = coinCheckout && state.balance >= coinCheckout.amount ? coinCheckout.id : null;
   useEffect(() => {
-    if (fundedCoinOrder) backFromCoins(fundedCoinOrder);
-  }, [fundedCoinOrder, backFromCoins]);
+    const currentRoute = readRoute();
+    if (completedPackGift && currentRoute.orderId === routeId && currentRoute.screen === routeScreen) {
+      location.replace(goLink('order', completedPackGift));
+    }
+  }, [completedPackGift, routeId, routeScreen]);
 
   async function checkout() {
     const next = await update({type: 'checkout', id: crypto.randomUUID()});
     if (!next.salesClosed && next.activeId && readRoute().screen === 'plan') go('order', next.activeId);
   }
 
+  async function openPackPayment(coins) {
+    const from = location.hash;
+    const id = crypto.randomUUID();
+    const next = await update({type: 'open-pack-payment', id, coins, giftId: coinCheckout?.id});
+    if (next.packPayments?.[id] && location.hash === from) go('pack-payment', id);
+  }
+
+  async function retryPayment() {
+    const from = location.hash;
+    await update({type: 'retry-payment', id: orderId});
+    if (location.hash === from) location.replace(goLink(packPayment ? 'pack-payment' : 'order', orderId));
+  }
+
+  const backToPacks = () => packGift ? go('order', packGift.id) : go('coins');
+  const closeFailedPayment = () => location.replace(goLink('payment-failed', orderId));
+
   const reveal = (visit, children, variant = giftStyle) =>
     <GiftReveal key={visit} seen={seenReveals.current} visit={visit} variant={variant}>{children}</GiftReveal>;
-  const landing = () => <WebView platform={platform} close={closeToMap} className={giftThemeClass + ' gift-webview--landing'}>
-    {theme === 'vip' && <VipBackgroundEffects />}
+  const landing = () => giftWebView(
     <GiftReveal key={giftStyle} variant={giftStyle}>
       <Landing closed={state.salesClosed} giftNote={giftNote} theme={theme} onChoose={() => go('friends')} />
-    </GiftReveal>
-  </WebView>;
+    </GiftReveal>, closeToMap, true);
   const reviewStates = {
     map: state.salesClosed ? 'Продажи завершены' : 'Продажи открыты',
     landing: [giftStyles[giftStyle], themes[theme], giftNotes[giftNote][0]].join(' · '),
     friends: themes[theme],
     plan: `Выбор срока · ${themes[theme]} · ${method === 'rub' ? 'рубли' : 'коины'}`,
     coins: coinCheckout ? 'Пополнение для подарка' : 'Пополнение баланса',
+    'pack-payment': packPayment?.status === 'failed' ? 'Ошибка пополнения' : 'Оплата пака',
+    'payment-failed': 'Ошибка оплаты в Blink',
     order: order?.status === 'unpaid'
       ? state.salesClosed ? 'Продажи завершены' : order.error ? 'Ошибка оплаты' : 'Ожидает оплаты'
       : statusCopy[order?.status]?.[0],
@@ -555,25 +585,42 @@ export default function App() {
       </>) : landing();
       break;
     case 'coins': {
-      const amount = coinCheckout?.amount ?? findPlan(state.draft.days).coins;
+      const amount = coinCheckout?.amount ?? 0;
       content = giftWebView(<CoinTopUp balance={state.balance} missing={Math.max(0, amount - state.balance)}
-        back={() => backFromCoins(coinCheckout?.id)} purchase={async coins => {
-          await update({type: 'top-up', coins});
-          await backFromCoins(coinCheckout?.id);
-        }} />);
+        back={() => backFromCoins(coinCheckout?.id)} purchase={openPackPayment} />);
       break;
     }
+    case 'pack-payment': {
+      if (!pack) content = landing();
+      else if (packGift && state.salesClosed) content = webview(<ClosedCheckout order={packGift} />);
+      else if (packPayment.status === 'paid') content = giftWebView(<PaymentOutcome pack={pack} done={backToPacks} />, backToPacks);
+      else {
+        const closeFailure = packPayment.status === 'failed' ? closeFailedPayment : undefined;
+        content = webview(<Checkout pack={pack} back={backToPacks} closeFailure={closeFailure}
+          pay={() => update({type: 'pay-pack', id: packPayment.id})} />, closeFailure ?? backToPacks);
+      }
+      break;
+    }
+    case 'payment-failed':
+      if ((packGift || order) && state.salesClosed) content = webview(<ClosedCheckout order={packGift ?? order} />);
+      else if (packPayment?.status === 'failed' || order?.error === 'payment') {
+        content = giftWebView(<PaymentOutcome order={order} pack={pack} retry={retryPayment} />);
+      } else content = landing();
+      break;
     case 'rules':
       content = webview(<Panel title="условия дарения" back={() => order ? go('order', order.id) : go(orderId === 'plan' ? 'plan' : 'landing')}><Rules /></Panel>);
       break;
     case 'order':
       if (!order) content = landing();
-      else if (order.status === 'unpaid') content = webview(
-        <Checkout order={order} closed={state.salesClosed} error={order.error}
-          pay={() => update({type: 'pay', id: order.id})} />);
-      else {
+      else if (order.status === 'unpaid' && state.salesClosed) content = webview(<ClosedCheckout order={order} />);
+      else if (order.status === 'unpaid' || (order.status === 'pending' && order.method === 'rub')) {
+        const closeFailure = order.error === 'payment' ? closeFailedPayment : undefined;
+        content = webview(<Checkout order={order} back={() => go('plan')} closeFailure={closeFailure}
+          pay={() => update({type: 'pay', id: order.id})} />, closeFailure);
+      } else {
         const status = <DonorStatus order={order} />;
-        content = giftWebView(order.status === 'sent' ? reveal('order/' + order.id, status) : status);
+        content = giftWebView(order.status === 'sent' ? reveal('order/' + order.id, status) : status,
+          closeToMap, order.status === 'sent' || order.status === 'activating');
       }
       break;
     case 'chats':
@@ -583,14 +630,14 @@ export default function App() {
       break;
     case 'chat':
       content = <SystemChat platform={platform} orders={dialog}
-        selectedId={orderId} close={() => go('chats')} link={id => goLink('gift', id)} />;
+        selectedId={orderId} giftChatDetails={giftChatDetails} close={() => go('chats')} link={id => goLink('gift', id)} />;
       break;
     case 'gift': {
       const vip = order && (currentVip(state, order.friendId) ?? order.existingVip);
       const recipient = <Recipient order={order} vip={vip} onBack={closeGift} activate={() => update({type: 'activate', id: order.id})} />;
       content = giftWebView(order?.status === 'sent'
         ? reveal('gift/' + order.id, recipient, theme === 'vip' ? 'crystal' : 'fuchsia')
-        : recipient, closeGift);
+        : recipient, closeGift, ['sent', 'activating', 'activated'].includes(order?.status));
       break;
     }
     case 'hex':
@@ -622,8 +669,8 @@ export default function App() {
         </div>
         {!hideControls && <>
           {controlsOpen && <button className="demo-scrim" type="button" aria-label="Закрыть сценарии" onClick={() => setControlsOpen(false)} />}
-          <DemoControls state={state} order={order ?? active} latestMessage={latestMessage} update={update}
-            platform={platform} giftStyle={giftStyle} friendList={friendList} preferences={preferences}
+          <DemoControls state={state} order={order ?? packGift ?? active} latestMessage={latestMessage} update={update}
+            platform={platform} giftStyle={giftStyle} friendList={friendList} giftChatDetails={giftChatDetails} preferences={preferences}
             theme={theme} phoneSize={phoneSize} giftNote={giftNote} pinCourse={pinCourse}
             open={controlsOpen} close={() => setControlsOpen(false)} />
         </>}

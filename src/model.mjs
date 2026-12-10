@@ -40,6 +40,7 @@ export const scenarios = {
   renewal: {label: 'Рубли · продление VIP', method: 'rub', recurring: true},
   coins: {label: 'Блинкоины', method: 'coins'},
   low: {label: 'Блинкоины · мало на балансе', method: 'coins', low: true},
+  lowFailure: {label: 'Блинкоины · первое пополнение не прошло', method: 'coins', low: true, failPackFirst: true},
   failure: {label: 'Рубли · первый платёж не прошёл', method: 'rub', failFirst: true},
 };
 
@@ -80,12 +81,28 @@ function addDays(date, days) {
 export function initialState() {
   return {
     scenario: 'rub', draft: {...EMPTY_DRAFT}, balance: 240,
-    salesClosed: false, activeId: null, orders: {}, readMessages: {},
+    salesClosed: false, activeId: null, orders: {}, packPayments: {}, readMessages: {},
   };
 }
 
 function withOrder(state, order) {
   return {...state, orders: {...state.orders, [order.id]: order}};
+}
+
+function withPackPayment(state, payment) {
+  return {...state, packPayments: {...state.packPayments, [payment.id]: payment}};
+}
+
+function settleGift(state, order, nextAt = null) {
+  const balance = state.balance - (order.method === 'coins' ? order.amount : 0);
+  return withOrder({...state, balance}, {
+    ...order, status: nextAt === null ? 'sent' : 'sending', charges: 1, error: null, nextAt,
+  });
+}
+
+function payCoinGift(state, order) {
+  if (state.balance < order.amount) return withOrder(state, {...order, error: 'low'});
+  return settleGift(state, {...order, attempts: order.attempts + 1});
 }
 
 function activatedVip(state, friendId) {
@@ -101,6 +118,8 @@ export function currentVip(state, friendId) {
 
 export function apply(state, event, now = Date.now()) {
   const order = Object.hasOwn(state.orders, event.id) ? state.orders[event.id] : null;
+  const packPayments = state.packPayments ?? {};
+  const packPayment = Object.hasOwn(packPayments, event.id) ? packPayments[event.id] : null;
   const settings = scenarios[state.scenario];
 
   switch (event.type) {
@@ -120,7 +139,9 @@ export function apply(state, event, now = Date.now()) {
       return {...state, readMessages};
     }
     case 'select-friend':
-      return findFriend(event.friendId) ? {...state, draft: {...state.draft, friendId: event.friendId}} : state;
+      if (!findFriend(event.friendId)) return state;
+      return {...state, activeId: delivered(state.orders[state.activeId]) ? null : state.activeId,
+        draft: {...state.draft, friendId: event.friendId}};
     case 'select-plan':
       return findPlan(event.days) ? {...state, draft: {...state.draft, days: event.days}} : state;
     case 'select-anonymous':
@@ -135,6 +156,30 @@ export function apply(state, event, now = Date.now()) {
       const balance = state.balance + (event.coins ?? 240);
       return Number.isSafeInteger(balance) ? {...state, balance} : state;
     }
+    case 'open-pack-payment': {
+      if (!event.id || packPayment || order || !coinPacks.some(pack => pack.coins === event.coins)) return state;
+      const gift = Object.hasOwn(state.orders, event.giftId) ? state.orders[event.giftId] : null;
+      if (event.giftId && (state.salesClosed || gift?.method !== 'coins' || gift.status !== 'unpaid')) return state;
+      return withPackPayment(state, {id: event.id, giftId: gift?.id ?? null, coins: event.coins,
+        failFirst: Boolean(settings.failPackFirst), status: 'unpaid', attempts: 0});
+    }
+    case 'pay-pack': {
+      if (packPayment?.status !== 'unpaid') return state;
+      const gift = state.orders[packPayment.giftId];
+      if (packPayment.giftId && (state.salesClosed || gift?.status !== 'unpaid')) return state;
+      const attempted = {...packPayment, attempts: packPayment.attempts + 1};
+      if (attempted.failFirst && attempted.attempts === 1) {
+        return withPackPayment(state, {...attempted, status: 'failed'});
+      }
+      const credited = apply(state, {type: 'top-up', coins: attempted.coins}, now);
+      if (credited === state) return state;
+      const paid = withPackPayment(credited, {...attempted, status: 'paid'});
+      return gift ? payCoinGift(paid, gift) : paid;
+    }
+    case 'retry-payment':
+      if (packPayment?.status === 'failed') return withPackPayment(state, {...packPayment, status: 'unpaid'});
+      return order?.status === 'unpaid' && order.error === 'payment'
+        ? withOrder(state, {...order, error: null}) : state;
     case 'resume-coins': {
       if (order?.method !== 'coins' || order.status !== 'unpaid' || state.salesClosed) return state;
       const {friendId, days, anonymous, message} = state.draft;
@@ -151,7 +196,7 @@ export function apply(state, event, now = Date.now()) {
     case 'create': {
       const {friendId, days} = state.draft;
       const plan = findPlan(days);
-      if (state.salesClosed || !findFriend(friendId) || !plan || !event.id || order) return state;
+      if (state.salesClosed || !findFriend(friendId) || !plan || !event.id || order || packPayment) return state;
       const current = state.orders[state.activeId];
       const anonymous = state.draft.anonymous === true;
       const message = state.draft.message?.trim() ?? '';
@@ -159,18 +204,20 @@ export function apply(state, event, now = Date.now()) {
       const sameGift = current?.friendId === friendId && current.days === days && current.method === settings.method;
       const sameDetails = sameGift && anonymous === (current.anonymous ?? false) && message === (current.message ?? '');
       if (sameGift && current.status === 'unpaid') {
-        const next = sameDetails ? state : withOrder(state, {...current, anonymous, message});
-        return autoPay ? apply(next, {type: 'pay', id: current.id}, now) : next;
+        const gift = sameDetails ? current : {...current, anonymous, message};
+        if (autoPay) return payCoinGift(state, gift);
+        return sameDetails ? state : withOrder(state, gift);
       }
-      if (autoPay && sameDetails && ['pending', 'sending'].includes(current.status)) return state;
+      if (autoPay && sameDetails) return state;
       const existingVip = currentVip(state, friendId) ?? (settings.recurring ? EXISTING_VIP : null);
-      const next = withOrder({...state, activeId: event.id}, {
+      const next = {...state, activeId: event.id};
+      const gift = {
         id: event.id, friendId, days, method: settings.method, amount: plan[settings.method],
         anonymous, message, senderId: friendId === 'sonya' ? 'misha' : 'sonya',
         failFirst: Boolean(settings.failFirst), existingVip, status: 'unpaid',
         attempts: 0, charges: 0, error: null, nextAt: null,
-      });
-      return autoPay ? apply(next, {type: 'pay', id: event.id}, now) : next;
+      };
+      return autoPay ? payCoinGift(next, gift) : withOrder(next, gift);
     }
     case 'pay':
       if (state.salesClosed || order?.status !== 'unpaid') return state;
@@ -197,9 +244,7 @@ export function apply(state, event, now = Date.now()) {
           if (order.method === 'coins' && state.balance < order.amount) {
             return withOrder(state, {...order, status: 'unpaid', error: 'low', nextAt: null});
           }
-          return withOrder({...state, balance: state.balance - (order.method === 'coins' ? order.amount : 0)}, {
-            ...order, status: 'sending', charges: 1, nextAt: now + 900,
-          });
+          return settleGift(state, order, now + 900);
         case 'sending':
           return withOrder(state, {...order, status: 'sent', nextAt: null});
         case 'activating': {

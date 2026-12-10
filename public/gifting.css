@@ -384,11 +384,6 @@
 .coin-pack strong {
   padding:9px 12px;border-radius:12px;background:#fff;color:#161616;font-size:14px;white-space:nowrap;
 }
-.coin-shop-confirm {
-  display:grid;gap:6px;margin-top:16px;padding:18px;border-radius:18px;background:var(--gift-surface);
-}
-.coin-shop-confirm h2 {margin:0;font-size:22px}
-.coin-shop-confirm p {color:var(--gift-secondary);font-size:14px}
 .gift-plan .plan-discount {
   position:absolute;top:-8px;right:11px;rotate:4deg;background:#b4fb69;color:#151b0f;
   padding:4px 6px;border-radius:5px;font-weight:850;font-size:13px;line-height:1;

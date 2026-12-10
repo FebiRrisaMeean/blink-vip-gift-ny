@@ -50,36 +50,55 @@ test('failed payment retries one order and charges once', () => {
   assert.equal(demo.order.charges, 1);
 });
 
-test('insufficient balance and same-order coin payment', () => {
-  const demo = trial('low', 180);
+test('pack retry credits coins once and completes the same gift only once', () => {
+  const demo = trial('lowFailure', 180);
   demo.event('checkout', {id: 'first-tap'});
   assert.equal(demo.order.status, 'unpaid');
   assert.equal(demo.order.error, 'low');
   assert.equal(demo.state.balance, 10);
   demo.event('top-up', {coins: 20});
   assert.equal(demo.state.balance, 10);
-  demo.event('top-up', {coins: 100}).event('checkout', {id: 'second-tap'});
-  assert.equal(demo.order.status, 'pending');
-  demo.event('checkout', {id: 'repeated-tap'}).tick().tick().event('pay');
+  const payment = {id: 'pack', giftId: 'sample', coins: 100};
+  demo.event('open-pack-payment', payment).event('pay-pack', payment).event('pay-pack', payment);
+  assert.equal(demo.state.packPayments.pack.status, 'failed');
+  assert.equal(demo.state.balance, 10);
+  assert.equal(demo.order.charges, 0);
+  demo.event('retry-payment', payment).event('pay-pack', payment).event('pay-pack', payment)
+    .event('checkout', {id: 'repeated-tap'});
   assert.deepEqual(Object.keys(demo.state.orders), ['sample']);
+  assert.equal(demo.state.packPayments.pack.status, 'paid');
+  assert.equal(demo.state.packPayments.pack.attempts, 2);
   assert.equal(demo.order.charges, 1);
   assert.equal(demo.state.balance, 0);
   assert.equal(demo.order.status, 'sent');
 });
 
-test('coin checkout creates and starts paying a new gift in one action', () => {
+test('a pack smaller than the shortfall leaves its coins on the balance', () => {
+  const demo = trial('low', 180);
+  const payment = {id: 'small', giftId: 'sample', coins: 10};
+  demo.event('open-pack-payment', payment).event('pay-pack', payment).event('pay-pack', payment);
+  assert.equal(demo.state.packPayments.small.status, 'paid');
+  assert.equal(demo.state.balance, 20);
+  assert.equal(demo.order.status, 'unpaid');
+  assert.equal(demo.order.charges, 0);
+});
+
+test('coin checkout creates and delivers a funded gift in one action', () => {
   let state = apply(initialState(), {type: 'scenario', scenario: 'coins'});
   state = apply(state, {type: 'select-friend', friendId: 'sonya'});
   state = apply(state, {type: 'select-message', message: 'с новым годом'});
   state = apply(state, {type: 'checkout', id: 'gift'}, 1000);
   assert.equal(state.activeId, 'gift');
   assert.equal(state.orders.gift.message, 'с новым годом');
-  assert.equal(state.orders.gift.status, 'pending');
+  assert.equal(state.orders.gift.status, 'sent');
   assert.equal(apply(state, {type: 'checkout', id: 'duplicate'}, 1001), state);
-  state = apply(state, {type: 'advance', id: 'gift'}, 2200);
   assert.equal(state.orders.gift.charges, 1);
   assert.equal(state.balance, 215);
   assert.equal(apply(state, {type: 'checkout', id: 'duplicate'}, 2201), state);
+  state = apply(state, {type: 'select-friend', friendId: 'sonya'});
+  state = apply(state, {type: 'checkout', id: 'another-gift'}, 2202);
+  assert.equal(state.orders['another-gift'].status, 'sent');
+  assert.equal(state.balance, 190);
 });
 
 test('refund wins before activation and returns coins only once', () => {

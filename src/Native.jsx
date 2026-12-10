@@ -379,13 +379,13 @@ export function ChatList({platform, latest, unread, onMap, openChat, vipIds, bir
   </div>;
 }
 
-export function SystemChat({platform, orders, selectedId, close, link}) {
+export function SystemChat({platform, orders, selectedId, giftChatDetails = true, close, link}) {
   const history = useRef(null);
   useEffect(() => {
     const target = history.current.querySelector('[data-selected="true"]');
     if (target) target.scrollIntoView({block: 'nearest'});
     else history.current.scrollTop = history.current.scrollHeight;
-  }, [selectedId]);
+  }, [selectedId, giftChatDetails]);
 
   return <div className={`native-screen native-dialog native-dialog--${platform}`}>
     <StatusBar platform={platform} />
@@ -408,8 +408,10 @@ export function SystemChat({platform, orders, selectedId, close, link}) {
               <h2>тебе подарили Blink VIP</h2>
               <p>{order.status === 'activated' ? 'подарок активирован' : `подарок действует ${order.days} дней после активации`}</p>
             </>}
-            <GiftSender order={order} />
-            {order.message && <GiftMessage message={order.message} />}
+            {giftChatDetails && <>
+              <GiftSender order={order} />
+              {order.message && <GiftMessage message={order.message} />}
+            </>}
             <time>09:30</time>
           </div>
           {order.status !== 'refunded' && <a className="message-button" href={link(order.id)}>
