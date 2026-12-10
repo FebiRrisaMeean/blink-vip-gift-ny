@@ -125,6 +125,7 @@ function PlanPicker({friend, vip, draft, method, select, details, checkout, clos
         </label>
       ))}
     </fieldset>
+    <p className="plan-extension">если у друга уже есть Blink VIP, подарок продлит подписку</p>
     <fieldset className="gift-details" disabled={closed}>
       <legend className="sr-only">настройки подарка</legend>
       <label className="gift-anonymous">
@@ -138,7 +139,6 @@ function PlanPicker({friend, vip, draft, method, select, details, checkout, clos
           onChange={event => details({type: 'select-message', message: event.target.value})} />
       </label>
     </fieldset>
-    <p className="plan-extension">если у друга уже есть Blink VIP, подарок продлит подписку</p>
   </Panel>;
 }
 
