@@ -174,10 +174,15 @@ export function initReview(cards, zoom) {
     const y = event ? (event.clientY - rect.top) / rect.height : 0.5;
     if (x < 0 || x > 1 || y < 0 || y > 1) return;
     const frame = card.dataset.frame;
-    sources ??= fetch(new URL('./catalog.json', document.baseURI))
-      .then(response => response.ok ? response.json() : {frames: []})
+    sources ??= fetch(new URL('./catalog.json', document.baseURI), {cache: 'no-cache'})
+      .then(response => {
+        if (!response.ok) throw new Error(`Catalog unavailable: HTTP ${response.status}`);
+        return response.json();
+      })
       .then(catalog => new Map(catalog.frames.map(entry => [entry.id, entry.source])))
-      .catch(() => new Map());
+      .catch(() => {
+        sources = undefined;
+      });
     edit({
       frame,
       anchor: card.id,
