@@ -199,6 +199,7 @@ h1 {font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:29px;lette
 .map-entry::before {
   content:"";position:absolute;inset:-11px;pointer-events:none;
   background:url("./assets/map-entry-quest-glow.png") center / contain no-repeat;
+  filter:hue-rotate(192deg);
 }
 
 .demo-area {
