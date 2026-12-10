@@ -486,7 +486,7 @@ export default function App() {
       break;
     case 'friends':
       content = <FriendPicker platform={platform} theme={theme} vipIds={vipIds} status={friendList} ready={() => preferences({friendList: 'ready'})}
-        close={() => go('landing')} choose={async id => {
+        close={closeToMap} choose={async id => {
         await update({type: 'select-friend', friendId: id});
         go('plan');
       }} />;

@@ -151,9 +151,9 @@ try {
     for (const [preset, width, height] of [['390x844',390,844],['360x780',360,780],['360x640',360,640]]) {
       await control('Размер экрана').selectOption(preset);
       assert.deepEqual(await widthAndHeight(phone), [width,height]);
-      await entry.click();
-      await button('выбрать друга').waitFor();
       for (const theme of ['ny','vip']) {
+        await entry.click();
+        await button('выбрать друга').waitFor();
         await control('Оформление').selectOption(theme);
         await phone.locator('.gift-theme--' + theme).waitFor();
         await control('Вариант коробки').selectOption('fuchsia');
@@ -222,10 +222,9 @@ try {
         await button('Назад').click();
         await phone.getByRole('heading',{name:'кому подаришь?'}).waitFor();
         await button('Закрыть WebView').click();
-        await button('выбрать друга').waitFor();
+        await entry.waitFor();
+        assert.equal(new URL(page.url()).hash, '#/map');
       }
-      await button('Закрыть WebView').click();
-      await entry.waitFor();
       testedSizes.push(preset);
     }
 
