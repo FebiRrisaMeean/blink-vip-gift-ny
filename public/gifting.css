@@ -445,29 +445,20 @@
 .map-screen .map-entry img {filter:drop-shadow(0 2px 2px #27227d85)}
 
 .gift-details {
-  display:grid;gap:8px;min-width:0;margin:auto 0 0;padding:10px 12px;
-  border:1px solid var(--gift-stroke);border-radius:18px;background:var(--gift-surface);
+  display:grid;gap:8px;min-width:0;margin:auto 0 0;padding:0;border:0;
 }
-.gift-anonymous {
-  display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;
-  border-radius:8px;text-align:left;font-size:14px;font-weight:650;
+.gift-message-field {
+  display:grid;gap:4px;min-width:0;padding:10px 14px 12px;
+  border:1px solid var(--gift-stroke);border-radius:12px;background:var(--gift-footer);
 }
-.gift-anonymous-switch {
-  display:flex;align-items:center;flex:none;width:53px;height:30px;
-  padding:4px;border-radius:100px;background:#333;
+.gift-message-label {
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  color:var(--gift-secondary);font-size:14px;font-weight:650;line-height:18px;
 }
-.gift-anonymous-switch::before {content:"";width:22px;height:22px;border-radius:50%;background:#000}
-.gift-anonymous[aria-checked="true"] .gift-anonymous-switch {
-  justify-content:flex-end;background:linear-gradient(210.03deg,#aa94ed 12.734%,#66faff 92.437%);
-}
-.gift-message-field {display:grid;gap:7px;font-size:14px;font-weight:650}
-.gift-message-label {display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.gift-message-label small {color:var(--gift-secondary);font-size:12px;font-weight:400}
-.gift-message-label label small {margin-left:4px}
-#gift-message-count {font-variant-numeric:tabular-nums;white-space:nowrap}
+#gift-message-count {font-size:12px;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gift-message-input {display:grid;grid-template-columns:minmax(0,1fr)}
 .gift-message-input::after,.gift-message-input textarea {
-  grid-area:1 / 1;min-width:0;padding:9px 10px;border:1px solid transparent;
+  grid-area:1 / 1;min-width:0;padding:0;border:0;
   font:400 16px/21px Inter,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;
 }
 .gift-message-input::after {
@@ -475,10 +466,30 @@
   content:attr(data-message) "\200b";visibility:hidden;
 }
 .gift-message-input textarea {
-  width:100%;min-height:62px;resize:none;overflow:hidden;border-color:var(--gift-stroke);
-  border-radius:12px;background:var(--gift-footer);color:var(--gift-text);
+  width:100%;min-height:52px;resize:none;overflow:hidden;
+  background:transparent;color:var(--gift-text);
 }
-.gift-anonymous:focus-visible,.gift-message-input textarea:focus {
+.gift-message-input textarea:focus {outline:none}
+.gift-anonymous {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;
+  padding:0 14px;border-radius:12px;background:var(--gift-surface);
+  text-align:left;font-size:14px;font-weight:650;
+}
+.gift-anonymous-switch {
+  display:flex;align-items:center;flex:none;width:44px;height:25px;padding:3px;
+  border-radius:100px;background:var(--gift-selected);box-shadow:inset 0 0 0 1px var(--gift-stroke);
+}
+.gift-anonymous-switch::before {
+  content:"";width:19px;height:19px;border-radius:50%;background:var(--gift-secondary);
+}
+.gift-anonymous[aria-checked="true"] .gift-anonymous-switch {
+  justify-content:flex-end;background:var(--gift-accent);box-shadow:none;
+}
+.gift-theme--vip .gift-anonymous[aria-checked="true"] .gift-anonymous-switch {
+  background:linear-gradient(110deg,var(--gift-accent),#bbd6ff);
+}
+.gift-anonymous[aria-checked="true"] .gift-anonymous-switch::before {background:var(--gift-footer)}
+.gift-anonymous:focus-visible,.gift-message-field:focus-within {
   outline:1px solid var(--gift-secondary);outline-offset:-1px;
 }
 
