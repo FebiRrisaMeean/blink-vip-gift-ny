@@ -37,15 +37,15 @@ function Button({children, onClick, kind = '', disabled = false, reviewLabel}) {
     disabled={disabled && !reviewDisabled} aria-disabled={reviewDisabled || undefined} data-review-label={reviewLabel}>{children}</button>;
 }
 
-function Panel({children, title, subtitle, back, action, variant = '', vipTitle = false}) {
+function Panel({children, title, subtitle, back, action, variant = '', headerTitle}) {
   return <>
     <header className={'screen-header ' + variant}>
       {back && <button type="button" onClick={back} className="back" aria-label="Назад">‹</button>}
-      <img className="header-brand" src="./assets/f548a.svg" alt="Blink" />
+      {headerTitle ?? <img className="header-brand" src="./assets/f548a.svg" alt="Blink" />}
     </header>
     <main className={'screen-main ' + variant}>
       {title && <div className="screen-heading">
-        {vipTitle ? <GiftVipTitle lines={[title]} /> : <h1>{title}</h1>}
+        <h1>{title}</h1>
         {subtitle && <p>{subtitle}</p>}
       </div>}
       {children}
@@ -98,7 +98,8 @@ function Coin({amount}) {
 
 function PlanPicker({friend, vip, draft, method, select, details, checkout, closed, theme}) {
   const selected = findPlan(draft.days);
-  return <Panel title="выбери Blink VIP" variant="gift-plan" vipTitle={theme === 'vip'}
+  const title = 'выбери Blink VIP';
+  return <Panel variant="gift-plan" headerTitle={theme === 'vip' ? <GiftVipTitle lines={[title]} /> : <h1>{title}</h1>}
     action={<>
       <div className="gift-footer-actions">
         <button type="button" className="gift-footer-back" aria-label="Назад" onClick={() => go('friends')}>

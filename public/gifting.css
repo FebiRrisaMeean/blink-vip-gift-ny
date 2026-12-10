@@ -298,11 +298,15 @@
 .native-chats .tab-icon.avatar-icon img,.map-screen .tab-icon.avatar-icon img {filter:none;object-fit:cover}
 .native-chats--android .chat-row-copy .vip-star,.web-picker .picker-row-copy .vip-star {width:17px;height:17px}
 
+.gift-webview .screen-header.gift-plan {
+  height:calc(var(--webview-control-size) + 2 * var(--webview-control-top-gap));
+  justify-content:flex-start;
+  padding:0 calc(var(--webview-control-size) + 18px) 0 23px;
+}
+.screen-header.gift-plan h1 {font-size:clamp(26px,8cqw,31px);color:var(--gift-text)}
+.screen-header.gift-plan .landing-vip-title {font-size:clamp(20px,7.5cqw,30px)}
 .gift-webview .screen-main.gift-plan {display:flex;flex-direction:column;padding-block:0 6px}
 .screen-main.gift-plan > * {flex-shrink:0}
-.gift-plan .screen-heading {display:flex;align-items:center;margin:0 0 16px}
-.gift-plan .screen-heading h1 {font-size:clamp(26px,8cqw,31px);color:var(--gift-text)}
-.gift-plan .screen-heading .landing-vip-title {font-size:clamp(20px,7.5cqw,30px)}
 .gift-footer-actions {
   display:grid;grid-template-columns:var(--webview-control-size) minmax(0,1fr);align-items:center;gap:8px;
 }
@@ -400,6 +404,7 @@
 }
 @container (max-width:375px) {
   .gift-webview .screen-main,.gift-webview .screen-footer {padding-inline:17px}
+  .gift-webview .screen-header.gift-plan {padding-left:17px}
 }
 @media(prefers-reduced-motion:reduce) {
   .gift-reveal,.gift-artwork .gift-box,.gift-artwork .gift-lid,.gift-dust i,.gift-opening-light {animation:none}
