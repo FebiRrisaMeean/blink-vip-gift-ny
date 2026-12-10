@@ -37,13 +37,12 @@ function Button({children, onClick, kind = '', disabled = false, reviewLabel}) {
     disabled={disabled && !reviewDisabled} aria-disabled={reviewDisabled || undefined} data-review-label={reviewLabel}>{children}</button>;
 }
 
-function Panel({children, title, subtitle, back, action, variant = '', headerTitle, headerContent}) {
+function Panel({children, title, subtitle, back, action, variant = '', headerTitle}) {
   return <>
     <header className={'screen-header ' + variant}>
       {back && <button type="button" onClick={back} className="back" aria-label="Назад">‹</button>}
       {headerTitle ?? <img className="header-brand" src="./assets/f548a.svg" alt="Blink" />}
     </header>
-    {headerContent}
     <ScrollArea className={'screen-main ' + variant}>
       {title && <div className="screen-heading">
         <h1>{title}</h1>
@@ -97,15 +96,6 @@ function Coin({amount}) {
   </span>;
 }
 
-function CoinBalance({balance, onTopUp}) {
-  const label = 'Баланс ' + productPrice(balance, 'coins');
-  const value = <><img src="./assets/market-coin.png" width="28" height="28" alt="" />{monthPrice.format(balance)}</>;
-  return onTopUp ? <button type="button" className="coin-balance" aria-label={label + '. Пополнить баланс'}
-    data-review-label="Баланс Блинкоинов" onClick={onTopUp}>
-    {value}<span aria-hidden="true">+</span>
-  </button> : <div className="coin-balance" role="group" aria-label={label} data-review-label="Баланс Блинкоинов">{value}</div>;
-}
-
 function CoinTopUp({balance, missing, back, purchase}) {
   const [selected, setSelected] = useState(null);
   const purchasing = useRef(false);
@@ -124,7 +114,10 @@ function CoinTopUp({balance, missing, back, purchase}) {
     action={selected && <Button onClick={confirm} kind="price-button" reviewLabel="Подтвердить пополнение">
       пополнить баланс <span>{price(selected.rubles, 'rub')}</span>
     </Button>}>
-    <CoinBalance balance={balance} />
+    <div className="coin-balance" role="group" aria-label={'Баланс ' + productPrice(balance, 'coins')}
+      data-review-label="Баланс Блинкоинов">
+      <img src="./assets/market-coin.png" width="28" height="28" alt="" />{monthPrice.format(balance)}
+    </div>
     {selected ? <div className="coin-shop-confirm">
       <h2>{productPrice(selected.coins, 'coins')}</h2>
       <p>демо-пополнение</p>
@@ -144,15 +137,12 @@ function CoinTopUp({balance, missing, back, purchase}) {
   </Panel>;
 }
 
-function PlanPicker({friend, vip, draft, method, balance, select, details, checkout, closed, theme}) {
+function PlanPicker({friend, vip, draft, method, select, details, checkout, closed, theme}) {
   const selected = findPlan(draft.days);
   const anonymous = draft.anonymous ?? false;
   const message = draft.message ?? '';
   const title = 'выбери Blink VIP';
   return <Panel variant="gift-plan" headerTitle={theme === 'vip' ? <GiftVipTitle lines={[title]} /> : <h1>{title}</h1>}
-    headerContent={method === 'coins' && <div className="plan-balance">
-      <CoinBalance balance={balance} onTopUp={closed ? undefined : () => go('coins')} />
-    </div>}
     action={<>
       <div className="gift-footer-actions">
         <GiftFooterBack onClick={() => go('friends')} />
@@ -560,7 +550,7 @@ export default function App() {
       content = friend ? giftWebView(<>
         {theme === 'vip' && <VipBackgroundEffects />}
         <PlanPicker friend={friend} vip={vipIds.includes(friend.id)} draft={state.draft}
-          method={method} balance={state.balance} closed={state.salesClosed} theme={theme}
+          method={method} closed={state.salesClosed} theme={theme}
           select={days => update({type: 'select-plan', days})} details={update} checkout={checkout} />
       </>) : landing();
       break;
