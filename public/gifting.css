@@ -189,7 +189,7 @@
   background:radial-gradient(ellipse,#fff9e5 0,#b5adfca8 23%,#a6b3fb2e 53%,transparent 71%);
   animation:lid-light var(--reveal-duration) ease-out both;
 }
-.artwork[data-box="crystal"] .gift-charm {
+.gift-box .gift-charm {
   position:absolute;z-index:4;width:25%;height:25%;left:46.5%;top:45%;max-width:none;transform:rotate(-6deg);
   animation:none;filter:drop-shadow(0 2px 2px #321b66bf);
 }
@@ -404,10 +404,11 @@ button.coin-balance {min-height:44px;padding-right:4px}
 .map-screen--android [data-name="toolbar"] > * {width:40px;height:40px}
 .map-screen--android .map-hex {top:212px;right:18px;height:48px}
 .map-screen--android .map-event {top:287px}
-.map-entry .map-entry-star {width:44px;height:44px;pointer-events:none}
+.map-entry .gift-box {position:relative;width:44px;height:44px;pointer-events:none}
+.map-entry .gift-box-image {width:100%;height:100%;object-fit:contain}
 .map-screen--android .map-entry {touch-action:manipulation}
-.map-screen--android .map-entry-star {transition:transform .14s cubic-bezier(.24,.8,.28,1.25)}
-.map-screen--android .map-entry[data-pressed] .map-entry-star {transform:scale(.8)}
+.map-screen--android .map-entry .gift-box {transition:transform .14s cubic-bezier(.24,.8,.28,1.25)}
+.map-screen--android .map-entry[data-pressed] .gift-box {transform:scale(.8)}
 .map-screen [data-name="_Pin_avatar"] {overflow:visible}
 .map-screen .map-pin-foil {
   position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;
@@ -448,7 +449,7 @@ button.coin-balance {min-height:44px;padding-right:4px}
 @media(prefers-reduced-motion:reduce) {
   .gift-reveal,.gift-artwork .gift-box,.gift-artwork .gift-lid,.gift-dust i,.gift-opening-light {animation:none}
   .gift-opening-light {opacity:0}
-  .map-screen--android .map-entry-star {transition:none}
+  .map-screen--android .map-entry .gift-box {transition:none}
   .gift-dust i {opacity:.35;transform:translate(var(--x),var(--y))}
 }
 

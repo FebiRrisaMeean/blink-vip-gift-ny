@@ -67,9 +67,20 @@ export function GiftReveal({seen, visit, variant, children}) {
   </div>;
 }
 
-function Artwork({variant}) {
+export function GiftBox({variant, opening = false}) {
   const crystal = variant === 'crystal';
   const source = crystal ? './assets/gift-crystal-ny.png' : `./assets/gift-${variant}.webp`;
+  return <span className="gift-box">
+    <img className="gift-box-image" src={source} alt="" />
+    {opening && <>
+      <span className="gift-opening-light" />
+      <img className="gift-lid" src={source} alt="" />
+    </>}
+    {crystal && <VipStar decorative className="gift-charm" />}
+  </span>;
+}
+
+function Artwork({variant}) {
   return <div className="artwork gift-artwork"
     data-box={variant} data-review-label="Подарочная коробка" aria-hidden="true">
     <div className="art-aura" />
@@ -77,11 +88,7 @@ function Artwork({variant}) {
       <i key={index} className={index % 6 === 0 ? 'dust-spark' : ''} style={particle} />)}</div>
     {stars.map(([left, top, size]) => <span key={left} className="spark"
       style={{left: left + '%', top: top + '%', fontSize: size, '--spark-delay': `-${left / 17}s`}}>✦</span>)}
-    <div className="gift-box">
-      <img className="gift-box-image" src={source} alt="" />
-      <div className="gift-opening-light" /><img className="gift-lid" src={source} alt="" />
-      {crystal && <VipStar decorative className="gift-charm" />}
-    </div>
+    <GiftBox variant={variant} opening />
   </div>;
 }
 
