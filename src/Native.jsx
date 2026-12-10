@@ -44,10 +44,15 @@ function Glyph({platform, name, size = 20, className = ''}) {
   }} />;
 }
 
-export function StatusBar({platform, branded = true}) {
+export function DynamicIsland() {
+  return <span className="native-logo" data-review-label="Blink" aria-hidden="true">
+    <img src="./assets/f548a.svg" alt="" />
+  </span>;
+}
+
+export function StatusBar({platform}) {
   return <div className={'native-status native-status--' + platform} aria-hidden>
     <span>4:20</span>
-    {branded && platform === 'ios' && <span className="native-logo"><img src="./assets/f548a.svg" alt="" /></span>}
     <img className="status-indicators" src="./assets/2f068.svg" alt="" />
   </div>;
 }
@@ -56,9 +61,9 @@ export function HomeIndicator() {
   return <div className="native-home" aria-hidden />;
 }
 
-export function WebView({platform, close, back, children, className = '', branded = false, status = true}) {
+export function WebView({platform, close, back, children, className = '', status = true}) {
   return <div className={`webview webview--${platform} ${className}`}>
-    {status && <StatusBar platform={platform} branded={branded} />}
+    {status && <StatusBar platform={platform} />}
     <div className="webview-page">{children}</div>
     {back && <button type="button" className="webview-control webview-back" aria-label="Назад" onClick={back}>
       <span className="webview-chevron" aria-hidden />
@@ -244,7 +249,7 @@ export function FriendPicker({platform, theme, status, ready, close, choose, vip
     </section>;
   }
 
-  return <WebView platform={platform} close={close} branded className={'gift-webview gift-theme--' + theme}>
+  return <WebView platform={platform} close={close} className={'gift-webview gift-theme--' + theme}>
     <div className={'native-screen web-picker native-picker--' + platform} data-review-state={reviewState}>
     <div className="picker-sheet">
       <header className="picker-header"><h1>кому подаришь?</h1>

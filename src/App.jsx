@@ -1,7 +1,7 @@
 import React, {useCallback, useContext, useEffect, useRef, useState} from 'react';
 import Map from './Map.jsx';
 import Annotations, {AnnotationMode} from './Annotations.jsx';
-import {Avatar, ChatList, FriendPicker, GiftMessage, GiftSender, SystemChat, VipStar, WebView, giftStyles} from './Native.jsx';
+import {Avatar, ChatList, DynamicIsland, FriendPicker, GiftMessage, GiftSender, SystemChat, VipStar, WebView, giftStyles} from './Native.jsx';
 import {GiftBenefits, GiftReveal, giftNotes} from './GiftLanding.jsx';
 import {Hexes, NewYear} from './MapDestinations.jsx';
 import {apply, currentVip, dateText, delivered, findFriend, findPlan, friends, GIFT_MESSAGE_LIMIT, initialState, plans, price, scenarios} from './model.mjs';
@@ -540,6 +540,7 @@ export default function App() {
       style={{'--phone-width': width + 'px', '--phone-height': height + 'px'}}>
       <div className="phone" ref={phone}>
         <React.Fragment key={screen + orderId}>{content}</React.Fragment>
+        {platform === 'ios' && <DynamicIsland />}
       </div>
       {(!hideControls || listButton) && <div className="demo-area">
         <div className="demo-toolbar review" data-review-ui>

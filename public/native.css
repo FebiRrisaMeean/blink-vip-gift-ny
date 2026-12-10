@@ -36,10 +36,12 @@
 .status-indicators {width:65px;max-height:15px;filter:brightness(0) invert(1)}
 .native-status--android .status-indicators {width:50px;max-height:12px}
 .native-logo {
-  position:absolute;left:50%;transform:translateX(-50%);width:81.7px;height:26px;padding:5px 8px;
-  border-radius:100px;background:linear-gradient(120deg,#c7ff20 25%,#ffa33a 55%,#ff00d4 102%);
+  position:absolute;z-index:10;left:calc(50% - 100cqw * .14 / 390);top:calc(100cqw * 11 / 390);
+  transform:translateX(-50%);width:calc(100cqw * 81.718 / 390);height:calc(100cqw * 26 / 390);
+  padding:calc(100cqw * 5 / 390) calc(100cqw * 8 / 390);
+  border-radius:100px;background:linear-gradient(120deg,#c7ff20 24.849%,#ffa33a 52.854%,#ff00d4 102.14%);
 }
-.native-logo img {width:100%;height:100%;object-fit:contain}
+.native-logo img {width:calc(100cqw * 66.6254 / 390);height:100%;max-width:none}
 .native-home {
   flex:0 0 var(--home-height);display:flex;justify-content:center;align-items:flex-end;
   pointer-events:none;padding-bottom:8px;color:inherit;
@@ -52,6 +54,7 @@
 .webview:has(.cloud) .status-indicators {filter:brightness(0)}
 .webview-page {display:flex;flex:1 1 0;flex-direction:column;min-height:0}
 .webview-page .screen-header {height:54px;padding:0 56px}
+.webview--ios .header-brand {display:none}
 .webview-page .back {width:40px;height:40px;top:6px}
 .webview-page .screen-main {scrollbar-width:none}
 .webview-page .screen-footer {padding-bottom:12px}
@@ -298,8 +301,8 @@ button.chat-list-row:hover,button.chat-list-row:focus-visible {background:#24242
 }
 .hex-screen .native-status,.hex-screen .native-home {z-index:2;pointer-events:none}
 .hex-screen .status-indicators {filter:brightness(0)}
-.hex-screen .native-logo {background:#000}
-.hex-screen .native-logo img {filter:brightness(0) invert(1)}
+.phone:has(.hex-screen) > .native-logo {background:#000}
+.phone:has(.hex-screen) > .native-logo img {filter:brightness(0) invert(1)}
 .hex-actions {
   position:absolute;z-index:3;right:16px;top:calc(var(--status-height) + 12px);
   display:flex;align-items:center;gap:8px;

@@ -101,7 +101,7 @@ function EventMain() {
 export function NewYear({platform, stage, close, finishIntro}) {
   const intro = stage !== 'main';
   return <WebView platform={platform} close={close} className={`event-view ${intro ? 'event-view--intro' : ''}`}
-    status={!intro} branded>
+    status={!intro}>
     {intro ? <main className="event-intro">
       <span className="event-play" aria-hidden>▷</span>
       <h1>каждый день —<br />новый факт о тебе<br />в 2026-м</h1>

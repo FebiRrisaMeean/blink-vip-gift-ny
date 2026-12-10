@@ -4,7 +4,6 @@ import {Avatar, VipParticles} from './Native.jsx';
 import {findFriend} from './model.mjs';
 import mapPreview from './assets/map-preview.webp';
 const assetPathPrefix = "./assets";
-const imgLogo = `${assetPathPrefix}/f548a.svg`;
 const imgImage751 = `${assetPathPrefix}/map-pin-home.webp`;
 const imgVector189Stroke = `${assetPathPrefix}/22949.svg`;
 const imgGroup2 = `${assetPathPrefix}/1160e.svg`;
@@ -26,21 +25,6 @@ const imgGlyphPeopleAround24 = `${assetPathPrefix}/36957.svg`;
 const imgGlyphFootprints24 = `${assetPathPrefix}/59a69.svg`;
 const imgGlyphLocationCursor20 = `${assetPathPrefix}/169fd.svg`;
 const imgRightSide = `${assetPathPrefix}/2f068.svg`;
-
-type LogoNotchProps = {
-  className?: string;
-  type?: "Variant4";
-};
-
-function LogoNotch({ className, type = "Variant4" }: LogoNotchProps) {
-  return (
-    <div className={className || "b30 b31 b32 b34 b35 b1 b36 b38"} data-node-id="70573:55455" style={{ backgroundImage: "linear-gradient(119.99999906090316deg, rgb(199, 255, 32) 24.849%, rgb(255, 163, 58) 52.854%, rgb(255, 0, 212) 102.14%)" }}>
-      <div className="b0 b1 b2 b3" data-node-id="70573:55456" data-name="logo">
-        <img alt="" className="b4 b5 b6 b7 b8" src={imgLogo} />
-      </div>
-    </div>
-  );
-}
 
 type HomeIndicatorProps = {
   className?: string;
@@ -382,7 +366,6 @@ export default function Component({artwork, vipIds = [], pinCourse = "east"}: {a
         <div className="b4 b26 b27 b28 b29" data-node-id="I111805:64820;2604:14899" data-name="Right Side">
           <img alt="" className="b4 b5 b6 b7 b8" src={imgRightSide} />
         </div>
-        <LogoNotch className="b15 b4 b30 b31 b32 b33 b34 b35 b36 b37 b38" />
       </div>
     </div>
   );
