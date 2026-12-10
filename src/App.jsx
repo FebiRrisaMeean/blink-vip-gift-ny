@@ -116,7 +116,7 @@ function PlanPicker({friend, vip, draft, method, select, details, checkout, clos
           <span className="plan-month">
             {method === 'rub'
               ? price(plan.rub, 'rub')
-              : <><Coin amount={Math.ceil(plan.coins * 30 / plan.days)} /><span> / мес</span></>}
+              : <Coin amount={plan.coins} />}
           </span>
           {plan.discount && <b className="plan-discount">−{plan.discount}%</b>}
         </label>
