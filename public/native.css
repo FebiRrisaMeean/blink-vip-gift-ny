@@ -49,7 +49,12 @@
 .native-home::after {content:"";width:min(134px,34%);height:5px;border-radius:8px;background:currentColor}
 .native-screen:has(.native-status--android) .native-home::after,.webview--android .native-home::after {width:108px;height:4px}
 .native-home::before {content:"";width:0}
-.webview {background:transparent}
+.webview {
+  --webview-control-size:44px;
+  --webview-control-top-gap:10px;
+  background:transparent;
+}
+.webview--android {--webview-control-top-gap:5px}
 .webview:has(.cloud) {color:#182237}
 .webview:has(.cloud) .status-indicators {filter:brightness(0)}
 .webview-page {display:flex;flex:1 1 0;flex-direction:column;min-height:0}
@@ -60,11 +65,11 @@
 .webview-page .screen-footer {padding-bottom:12px}
 .webview-page .screen-footer.landing-panel {padding-top:10px}
 .webview-control {
-  position:absolute;z-index:7;right:10px;top:calc(var(--status-height) + 10px);width:44px;height:44px;
+  position:absolute;z-index:7;right:10px;top:calc(var(--status-height) + var(--webview-control-top-gap));
+  width:var(--webview-control-size);height:var(--webview-control-size);
   display:grid;place-items:center;color:#fff;
 }
 .webview-control::before {content:"";position:absolute;width:32px;height:32px;border-radius:8px;background:#00000040}
-.webview--android .webview-control {top:calc(var(--status-height) + 5px)}
 .webview--android .webview-control::before {background:#00000026}
 .webview:has(.cloud) .webview-control::before {background:#0b183b75}
 .native-glyph {
@@ -98,7 +103,10 @@
 .native-search input::-webkit-search-cancel-button {appearance:none}
 .native-search input::placeholder {color:#ffffff80;opacity:1}
 .native-search .clear {display:grid;place-items:center;color:#bbb;width:30px;flex:none}
-.picker-header {display:flex;align-items:center;height:86px;flex:none;padding:0 62px 0 16px}
+.picker-header {
+  display:grid;grid-template-rows:calc(var(--webview-control-size) + 2 * var(--webview-control-top-gap));
+  align-items:center;justify-items:start;height:86px;flex:none;padding:0 62px 0 16px;
+}
 .picker-header h1 {font-size:28px;letter-spacing:-.02em}
 .friends-list {flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 0 8px}
 .picker-group + .picker-group {padding-top:20px}
