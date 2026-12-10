@@ -282,7 +282,9 @@
 .map-stage {width:100%;height:100%}
 .map-screen [data-name="MapLogoDark"] > *, .map-screen [data-name="tab_bar + button_group"],
 .map-screen [data-name="HomeIndicator"],.map-screen [data-name="gradient bottom"] {translate:0 var(--map-bottom-offset,0)}
-.map-screen [data-name="toolbar"] {top:calc(144px - 47px)}
+.map-screen--ios [data-name="toolbar"] {top:20px}
+.map-screen--ios .map-hex {top:229px}
+.map-screen--ios .map-event {top:279px}
 .map-screen--android [data-name="toolbar"] {
   top:calc(24px + 20px - 47px);left:auto;right:0;width:80px;padding:0;
   align-items:center;gap:16px;

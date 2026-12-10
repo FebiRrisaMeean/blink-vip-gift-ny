@@ -58,7 +58,7 @@ try {
     }));
     const expectedRail = platform === 'android'
       ? [[330,44,40,40],[330,100,40,40],[330,156,40,40],[328,212,44,48],[295,287,95,111]]
-      : [[330,144,44,44],[330,198,44,44],[330,252,44,44],[330,306,44,45],[295,356,95,111]];
+      : [[330,67,44,44],[330,121,44,44],[330,175,44,44],[330,229,44,45],[295,279,95,111]];
     assert.deepEqual(railRects, expectedRail);
     const iconImage = await entry.locator('img').getAttribute('src');
     if (platform === 'android') {
