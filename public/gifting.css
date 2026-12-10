@@ -364,10 +364,6 @@
 }
 
 
-.picker-ornament {position:absolute;top:23px;right:61px;width:37px;height:37px;pointer-events:none}
-.picker-ornament > img:first-child {width:33px;height:33px;rotate:-12deg}
-.picker-ornament .vip-star {position:absolute;right:-5px;bottom:-2px;width:19px;height:19px;rotate:14deg}
-.web-picker .picker-ornament .vip-particles {opacity:.75}
 .friend-name[data-vip]:not([data-native-vip]) > span {
   background:linear-gradient(105deg,#e7dcf9,#e4f3fe 22%,#fff9ec 36%,#e1c8ec 50%,#bdd7ef 72%,#f6ecff);
   background-size:220% 100%;background-clip:text;color:transparent;

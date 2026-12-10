@@ -251,10 +251,8 @@ export function FriendPicker({platform, theme, status, ready, close, choose, vip
 
   return <WebView platform={platform} close={close} className={'gift-webview gift-theme--' + theme}>
     <div className="native-screen web-picker" data-review-state={reviewState}>
-      <header className="picker-header"><h1>кому подаришь?</h1>
-        <span className="picker-ornament" aria-hidden="true">
-          <img src="./assets/gift-crystal-ny.png" alt="" /><VipStar decorative /><VipParticles />
-        </span>
+      <header className="picker-header">
+        <h1>кому подаришь?</h1>
       </header>
       <main className="friends-list" aria-label="Друзья" aria-busy={loading || undefined}>
         {loading ? <PickerSkeleton /> : error ? <PickerEmpty error /> : <>
