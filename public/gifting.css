@@ -360,29 +360,43 @@
 .gift-plan .plan-month {font-size:14px;font-weight:600;display:flex;align-items:center;gap:3px;white-space:nowrap;color:var(--gift-secondary)}
 .coin-price {display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
 .coin-price img {width:16px;height:16px}
-.coin-balance {
-  display:inline-flex;width:max-content;min-height:40px;align-items:center;gap:8px;
-  padding:4px 8px;border-radius:16px;background:#ffffff1a;color:var(--gift-text);
-  font:600 18px/24px Montserrat,Inter,sans-serif;font-variant-numeric:tabular-nums;
+.gift-webview:has(.coin-catalog),.gift-webview:has(.coin-catalog) .native-home {background:#121213}
+.coin-catalog-shell {
+  display:grid;grid-template-rows:minmax(0,1fr);place-items:center;flex:1 1 0;min-height:0;padding:16px;
+  padding-top:calc(var(--webview-control-top-gap) + var(--webview-control-size));
 }
-.coin-balance img {width:28px;height:28px}
-.gift-webview .screen-header.coin-shop {
-  height:calc(var(--webview-control-size) + 2 * var(--webview-control-top-gap));padding:0 56px;
+.coin-catalog {
+  display:flex;flex-direction:column;width:min(100%,588px);height:603px;max-height:100%;
+  overflow:hidden;border:1px solid #fff3;border-radius:20px;background:#1b1b1b;color:#fff;
 }
-.screen-header.coin-shop h1 {font-size:clamp(22px,6.5cqw,25px)}
-.screen-header.coin-shop .back {top:50%;translate:0 -50%}
-.screen-main.coin-shop {padding-bottom:12px}
-.coin-shop-hint {margin-top:10px;color:var(--gift-secondary);font-size:14px;line-height:1.4}
-.coin-packs {display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.coin-catalog-header {position:relative;z-index:1;flex:none;padding:14px 52px 16px 15px}
+.coin-catalog-heading {display:flex;align-items:center;gap:8px}
+.coin-catalog-heading h1 {min-width:0;font:600 26px/32px Montserrat,sans-serif;letter-spacing:normal;overflow-wrap:normal}
+.coin-catalog-about,.coin-catalog-close {display:grid;place-items:center;flex:none}
+.coin-catalog-about {width:16px;height:24px}
+.coin-catalog-close {position:absolute;top:9px;right:5px;width:40px;height:40px}
+.coin-catalog-subtitle,.coin-catalog-info {font:400 15px/20px 'Roboto Regular',Arial,sans-serif}
+.coin-catalog-subtitle {margin-top:4px;color:#808080}
+.coin-catalog-info {
+  display:none;position:absolute;top:46px;right:15px;width:280px;max-width:calc(100% - 30px);
+  padding:8px 12px;border:1px solid #494949;border-radius:12px;background:#1b1b1b;
+}
+.coin-catalog-about:is(:hover,:focus) + .coin-catalog-info {display:block}
+.coin-packs {
+  display:grid;grid-auto-rows:max-content;gap:8px;margin:0;padding:0 15px 15px;list-style:none;
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+}
 .coin-pack {
-  display:grid;width:100%;min-height:72px;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;
-  padding:10px 14px;border-radius:22px;background:#17171a;color:#fff;text-align:left;
+  display:flex;align-items:center;gap:12px;min-height:80px;padding:0 clamp(8px,3cqw,22px) 0 8px;
+  border-radius:28px;background:#ffffff08;
 }
-.coin-pack img {width:48px;height:48px}
-.coin-pack b {font:650 20px/1.15 Montserrat,Inter,sans-serif}
-.coin-pack small {display:block;margin-top:3px;color:#c5c5ca;font-size:12px}
-.coin-pack strong {
-  padding:9px 12px;border-radius:12px;background:#fff;color:#161616;font-size:14px;white-space:nowrap;
+.coin-pack img {flex:none;width:80px;height:80px}
+.coin-pack-amount {display:grid;gap:4px;font:600 20px/1.119 Montserrat,sans-serif;white-space:nowrap}
+.coin-pack-amount small {color:#fff8;font:500 13px/1.2 -apple-system,BlinkMacSystemFont,'Roboto Regular',system-ui,sans-serif}
+.coin-pack-price {
+  display:grid;place-items:center;flex:none;min-width:90px;height:36px;margin-left:auto;
+  padding:0 12px;border-radius:12px;background:linear-gradient(210deg,#aa94ed 12.73%,#66faff 92.44%);
+  box-shadow:0 6px 4px #0004;color:#000;font:700 15px/1 Montserrat,sans-serif;white-space:nowrap;
 }
 .gift-plan .plan-discount {
   position:absolute;top:-8px;right:11px;rotate:4deg;background:#b4fb69;color:#151b0f;

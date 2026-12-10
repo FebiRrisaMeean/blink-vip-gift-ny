@@ -96,24 +96,40 @@ function Coin({amount}) {
   </span>;
 }
 
-function CoinTopUp({balance, missing, back, purchase}) {
-  return <Panel variant="coin-shop" headerTitle={<h1>блинкоины</h1>} back={back}>
-    <div className="coin-balance" role="group" aria-label={'Баланс ' + productPrice(balance, 'coins')}
-      data-review-label="Баланс Блинкоинов">
-      <img src="./assets/market-coin.png" width="28" height="28" alt="" />{monthPrice.format(balance)}
-    </div>
-    {missing > 0 && <p className="coin-shop-hint">для подарка нужно ещё {productPrice(missing, 'coins')}</p>}
-    <ul className="coin-packs" aria-label="Паки Блинкоинов">
-      {coinPacks.map(pack => <li key={pack.coins}>
-        <button type="button" className="coin-pack" onClick={() => purchase(pack.coins)}
-          aria-label={price(pack.coins, 'coins') + ' за ' + price(pack.rubles, 'rub')}>
-          <img src="./assets/market-coin.png" width="48" height="48" alt="" />
-          <span><b>{monthPrice.format(pack.coins)}</b>{pack.bonus && <small>{pack.bonus}% бонус</small>}</span>
-          <strong>{price(pack.rubles, 'rub')}</strong>
+function CoinTopUp({back, purchase}) {
+  return <div className="coin-catalog-shell">
+    <section className="coin-catalog" aria-labelledby="coin-catalog-title">
+      <header className="coin-catalog-header">
+        <div className="coin-catalog-heading">
+          <h1 id="coin-catalog-title">купить блинкоины</h1>
+          <button type="button" className="coin-catalog-about" aria-label="для чего эти монетки?"
+            aria-describedby="coin-catalog-info" onClick={event => event.currentTarget.focus()}>
+            <img src="./assets/market-coins-about.svg" width="16" height="16" alt="" />
+          </button>
+          <p id="coin-catalog-info" className="coin-catalog-info" role="tooltip">
+            блинкоины нужны, чтобы покупать цифровые плюшки в Blink. помни: они живут только тут, вернуть или обналичить их нельзя
+          </p>
+        </div>
+        <p className="coin-catalog-subtitle">монеты для покупки предметов</p>
+        <button type="button" className="coin-catalog-close" aria-label="Закрыть каталог" onClick={back}>
+          <img src="./assets/market-coins-close.svg" width="20" height="20" alt="" />
         </button>
-      </li>)}
-    </ul>
-  </Panel>;
+      </header>
+      <ul className="coin-packs" aria-label="Паки Блинкоинов">
+        {coinPacks.map(pack => <li key={pack.coins} className="coin-pack">
+          <img src="./assets/market-coins-pack.png" width="80" height="80" alt="" />
+          <div className="coin-pack-amount">
+            {monthPrice.format(pack.coins)}
+            {pack.bonus && <small>{pack.bonus}% бонус</small>}
+          </div>
+          <button type="button" className="coin-pack-price" onClick={() => purchase(pack.coins)}
+            aria-label={price(pack.coins, 'coins') + ' за ' + price(pack.rubles, 'rub')}>
+            {price(pack.rubles, 'rub')}
+          </button>
+        </li>)}
+      </ul>
+    </section>
+  </div>;
 }
 
 function PlanPicker({friend, vip, draft, method, select, details, checkout, closed, theme}) {
@@ -585,9 +601,7 @@ export default function App() {
       </>) : landing();
       break;
     case 'coins': {
-      const amount = coinCheckout?.amount ?? 0;
-      content = giftWebView(<CoinTopUp balance={state.balance} missing={Math.max(0, amount - state.balance)}
-        back={() => backFromCoins(coinCheckout?.id)} purchase={openPackPayment} />);
+      content = giftWebView(<CoinTopUp back={() => backFromCoins(coinCheckout?.id)} purchase={openPackPayment} />);
       break;
     }
     case 'pack-payment': {

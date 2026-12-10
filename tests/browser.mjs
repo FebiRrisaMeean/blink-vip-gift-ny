@@ -297,7 +297,7 @@ try {
     await giftComment.fill('с новым годом');
     await anonymousGift.click();
     await payCoins.click();
-    await heading('блинкоины');
+    await heading('купить блинкоины');
     const coinOrder = page.url();
     assert.equal(await page.getByRole('alert').count(), 0);
     assert.equal(await page.locator('.coin-pack').count(), 7);
@@ -349,7 +349,7 @@ try {
       if (scenario === 'rub') await checkout();
       else {
         await payCoins.click();
-        await heading('блинкоины');
+        await heading('купить блинкоины');
       }
       const unpaidCheckout = page.url();
       const secondCheckout = await context.newPage();
