@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Сценарии новогоднего дарения Blink VIP в утверждённом варианте iOS">
   <title>Дарение Blink VIP · Карта сценариев</title>
-  <link rel="stylesheet" href="./overview.css">
-  <script src="./overview.js" defer></script>
+  <link rel="stylesheet" href="./overview.css?v=review">
+  <script src="./overview.js?v=review" type="module"></script>
 </head>
 <body>
   <header class="hero shell">
@@ -20,9 +20,15 @@
   <div class="toolbar">
     <div class="toolbar-inner shell">
       <nav aria-label="Сценарии"><a href="#start">Карта и чаты</a><a href="#choose">Друг и срок</a><a href="#rub">Рубли</a><a href="#coins">Блинкоины</a><a href="#receive">Получение</a><a href="#after">Возврат</a></nav>
+      <button type="button" class="review-button notes-toggle" hidden>Замечания</button>
     </div>
   </div>
   <main class="shell">
+    <section class="drafts" aria-label="Черновики экранов">
+      <button type="button" class="new-draft"><span aria-hidden="true">+</span> Новый экран</button>
+      <div id="draft-list"></div>
+      <p id="review-status" class="review-status" role="status"></p>
+    </section>
     <aside class="reading">
       <p>Нажми на кадр, чтобы увеличить. Ошибки оплаты, пополнение и возврат можно воспроизвести по ссылкам «Открыть демо с управлением» в соответствующем разделе</p>
     </aside>
@@ -727,8 +733,56 @@
   </footer>
   <dialog id="zoom" aria-labelledby="zoom-title">
     <div class="zoom-heading"><h2 id="zoom-title"></h2><button type="button" class="zoom-close" aria-label="Закрыть кадр">×</button></div>
-    <img alt="">
+    <div class="zoom-preview"><img alt=""></div>
+    <button type="button" class="review-button zoom-note" hidden>Отметить центр кадра</button>
     <p></p>
+  </dialog>
+  <dialog id="notes" class="review-dialog" aria-labelledby="notes-title">
+    <header class="zoom-heading">
+      <h2 id="notes-title">Замечания</h2>
+      <button type="button" class="zoom-close" aria-label="Закрыть список" data-close>×</button>
+    </header>
+    <ul id="note-list" class="note-list"></ul>
+    <p id="notes-empty">Замечаний пока нет. Укажи место на кадре</p>
+    <button type="button" class="review-button" id="copy-notes">Скопировать замечания</button>
+    <p class="copy-status" role="status"></p>
+    <textarea class="copy-fallback" aria-label="Текст замечаний для ручного копирования" readonly hidden></textarea>
+  </dialog>
+  <dialog id="note-editor" class="review-dialog" aria-labelledby="note-title">
+    <header class="zoom-heading">
+      <h2 id="note-title">Замечание</h2>
+      <button type="button" class="zoom-close" aria-label="Закрыть замечание" data-close>×</button>
+    </header>
+    <form>
+      <p id="note-location" class="review-meta"></p>
+      <label for="note-text">Текст замечания</label>
+      <textarea id="note-text" rows="5" required></textarea>
+      <div class="review-actions">
+        <button type="submit" class="review-button action-primary">Сохранить</button>
+        <button type="button" class="review-button" data-close>Отмена</button>
+      </div>
+      <p class="storage-status" role="status"></p>
+    </form>
+  </dialog>
+  <dialog id="draft-editor" class="review-dialog" aria-labelledby="draft-title">
+    <header class="zoom-heading">
+      <h2 id="draft-title">Черновик экрана</h2>
+      <button type="button" class="zoom-close" aria-label="Закрыть черновик" data-close>×</button>
+    </header>
+    <form>
+      <label for="draft-name">Название экрана</label>
+      <input id="draft-name" autocomplete="off" required>
+      <label for="draft-prompt">Промпт</label>
+      <textarea id="draft-prompt" rows="7"></textarea>
+      <div class="review-actions">
+        <button type="submit" class="review-button action-primary">Сохранить</button>
+        <button type="button" class="review-button" id="copy-prompt">Скопировать промпт</button>
+        <button type="button" class="review-button" id="delete-draft">Удалить черновик</button>
+      </div>
+      <p class="copy-status" role="status"></p>
+      <textarea class="copy-fallback" aria-label="Промпт для ручного копирования" readonly hidden></textarea>
+      <p class="storage-status" role="status"></p>
+    </form>
   </dialog>
 </body>
 </html>

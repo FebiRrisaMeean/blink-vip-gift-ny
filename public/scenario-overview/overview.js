@@ -1,3 +1,6 @@
+import './drafts.js';
+import {initReview} from './review.js';
+
 const cards = [...document.querySelectorAll('[data-frame]')];
 const sectionLinks = [...document.querySelectorAll('a[href^="#"]')];
 const dialog = document.querySelector('#zoom');
@@ -10,17 +13,23 @@ for (const link of sectionLinks) {
   link.href = new URL(link.hash, location.href).href;
 }
 
+const review = initReview(cards, dialog);
 for (const card of cards) {
-  card.querySelector('button').addEventListener('click', () => {
+  card.querySelector('.frame-image').addEventListener('click', event => {
     const original = card.querySelector('img');
+    if (review.active && event.detail > 0) {
+      if (event.target === original) review.place(card, original, event);
+      return;
+    }
     dialogTitle.textContent = card.querySelector('h3').textContent;
     dialogImage.src = original.src;
     dialogImage.alt = original.alt;
     dialogCaption.textContent = card.querySelector('.frame-caption p').textContent;
+    review.showZoom(card);
     dialog.showModal();
   });
 }
-dialog.querySelector('button').addEventListener('click', () => dialog.close());
+dialog.querySelector('.zoom-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
   if (event.target !== dialog) return;
   const {left, right, top, bottom} = dialog.getBoundingClientRect();
@@ -28,6 +37,10 @@ dialog.addEventListener('click', event => {
     dialog.close();
   }
 });
+
+for (const button of document.querySelectorAll('[data-close]')) {
+  button.addEventListener('click', () => button.closest('dialog').close());
+}
 
 function openLinkedDetails() {
   const target = document.getElementById(location.hash.slice(1));

@@ -192,3 +192,142 @@ a { color: var(--accent); }
   .frame-route { font-size: 11px; overflow-wrap: anywhere; }
   .extra { padding-inline: 8px; }
 }
+
+[hidden] { display: none !important; }
+.toolbar-inner { gap: 8px; }
+.review-button {
+  min-height: 36px;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: 14px;
+  cursor: pointer;
+}
+.review-button:hover { border-color: var(--accent); }
+.review-button:disabled { opacity: .55; cursor: default; }
+.notes-toggle {
+  flex: none;
+  margin-inline-start: auto;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.drafts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+  margin-block: 24px;
+}
+.new-draft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 60px;
+  padding: 10px 16px;
+  border: 1px dashed var(--accent);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 650;
+  cursor: pointer;
+}
+.new-draft:hover { background: var(--surface-raised); }
+.new-draft span { font-size: 23px; line-height: 1; }
+#draft-list { display: contents; }
+.draft-tile {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.draft-tile:hover { border-color: var(--accent); }
+.frame-preview, .zoom-preview { position: relative; }
+.zoom-preview { display: flow-root; }
+.review-active .frame-image { cursor: default; }
+.review-active .frame-image img, .review-active #zoom img { cursor: crosshair; }
+.review-active #zoom img { max-height: calc(100dvh - 188px); }
+.zoom-note { margin-block-end: 8px; }
+.note-markers { position: absolute; pointer-events: none; }
+.note-marker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 2px solid var(--accent-ink);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 2px 8px #0009;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.note-marker:hover { background: #eee7ff; z-index: 1; }
+.review-dialog {
+  width: min(520px, 100% - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 12px 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.review-dialog::backdrop { background: rgb(7 7 14 / .76); }
+.review-dialog form { display: grid; gap: 7px; }
+.review-dialog input, .review-dialog textarea {
+  width: 100%;
+  min-width: 0;
+  margin-block-end: 6px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--background);
+  color: var(--ink);
+  font: inherit;
+}
+.review-dialog textarea { resize: vertical; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.action-primary { background: var(--accent); color: var(--accent-ink); font-weight: 650; }
+.review-meta, #notes-empty, .copy-status, .storage-status, .review-status {
+  color: var(--quiet);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#notes-empty { margin-block: 6px 12px; }
+.copy-status:not(:empty), .storage-status:not(:empty) { margin-block: 4px; }
+.review-status { grid-column: 1 / -1; }
+.review-status:empty { display: none; }
+.copy-fallback { margin-block-start: 4px; min-height: 92px; }
+.note-list {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.note-list:empty { display: none; }
+.note-list li {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.note-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.note-list .review-actions { margin-block-start: 5px; }
+
+@media (max-width: 470px) {
+  .toolbar nav { margin-inline-end: 0; }
+  .notes-toggle { padding-inline: 8px; }
+}
