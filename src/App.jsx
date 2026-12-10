@@ -6,10 +6,16 @@ import {GiftBenefits, GiftReveal, GiftVipTitle, giftNotes} from './GiftLanding.j
 import {Hexes, NewYear} from './MapDestinations.jsx';
 import {apply, coinPacks, currentVip, dateText, delivered, findFriend, findPlan, friends, GIFT_MESSAGE_LIMIT, initialState, plans, price, scenarios} from './model.mjs';
 
-const storageKey = 'blink-vip-gift-ny-v1';
 const params = new URLSearchParams(location.search);
-const hideControls = params.get('view') === 'product';
-const defaultPlatform = navigator.userAgent.includes('Android') ? 'android' : 'ios';
+const sharedView = params.get('view') === 'share';
+const hideControls = sharedView || params.get('view') === 'product';
+const storageKey = sharedView ? 'blink-vip-gift-ny-share-v1' : 'blink-vip-gift-ny-v1';
+const prefsKey = 'blink-vip-gift-ny-view';
+const presetVersion = 2;
+const defaultView = {
+  platform: 'ios', theme: 'vip', giftStyle: 'crystal', phoneSize: 'auto',
+  giftNote: 'term', friendList: 'ready', giftChatDetails: false,
+};
 const themes = {ny: 'новый год', vip: 'Blink VIP'};
 const sizes = {'390x844': [390, 844], '360x780': [360, 780], '360x640': [360, 640]};
 const monthPrice = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 0});
@@ -21,6 +27,20 @@ function readState() {
   } catch {
     return initialState();
   }
+}
+
+function readViewPrefs() {
+  if (sharedView) return defaultView;
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(prefsKey)); } catch {}
+  const current = saved?.presetVersion === presetVersion ? saved : {...saved, ...defaultView};
+  return {
+    ...current,
+    presetVersion,
+    platform: ['ios', 'android'].includes(params.get('platform')) ? params.get('platform') : current.platform,
+    giftStyle: Object.hasOwn(giftStyles, params.get('box')) ? params.get('box') : current.giftStyle,
+    theme: Object.hasOwn(themes, params.get('theme')) ? params.get('theme') : current.theme,
+  };
 }
 
 function readRoute() {
@@ -398,8 +418,7 @@ function DemoControls({state, order, latestMessage, update, open, close, platfor
         <button type="button" onClick={async () => {
           await update({type: 'reset'});
           setConfirmReset(false);
-          preferences({platform: null, giftStyle: null, friendList: 'ready', eventSeen: false, giftChatDetails: true,
-            theme: null, phoneSize: null, giftNote: null, pinCourse: 'east', birthdayDismissed: false});
+          preferences({...defaultView, eventSeen: false, pinCourse: 'east', birthdayDismissed: false});
           jump('map');
         }}>Очистить демо</button></div>}
     </div>
@@ -413,22 +432,14 @@ export default function App() {
   const seenReveals = useRef(new Set());
   const phone = useRef(null);
   const storage = useRef(null);
-  const prefsKey = 'blink-vip-gift-ny-view';
-  const [viewPrefs, setViewPrefs] = useState(() => {
-    let saved;
-    try { saved = JSON.parse(localStorage.getItem(prefsKey)); } catch {}
-    return {
-      ...saved,
-      platform: ['ios', 'android'].includes(params.get('platform')) ? params.get('platform') : saved?.platform,
-      giftStyle: Object.hasOwn(giftStyles, params.get('box')) ? params.get('box') : saved?.giftStyle,
-      theme: Object.hasOwn(themes, params.get('theme')) ? params.get('theme') : saved?.theme,
-    };
-  });
+  const [viewPrefs, setViewPrefs] = useState(readViewPrefs);
   const [mapOffset, setMapOffset] = useState({x: 0, y: 0});
 
   function preferences(changes) {
     const next = {...viewPrefs, ...changes};
-    try { localStorage.setItem(prefsKey, JSON.stringify(next)); } catch {}
+    if (!sharedView) {
+      try { localStorage.setItem(prefsKey, JSON.stringify(next)); } catch {}
+    }
     setViewPrefs(next);
   }
 
@@ -491,14 +502,14 @@ export default function App() {
   const unread = inbox.filter(message => !state.readMessages?.[message.id]).length;
   const dialogFriend = dialog[0]?.friendId;
   const dialogUnread = dialog.some(message => !state.readMessages?.[message.id]);
-  const platform = viewPrefs.platform ?? defaultPlatform;
+  const platform = viewPrefs.platform ?? defaultView.platform;
   const pinCourse = viewPrefs.pinCourse ?? 'east';
-  const friendList = viewPrefs.friendList ?? 'ready';
-  const giftChatDetails = viewPrefs.giftChatDetails ?? true;
-  const giftStyle = viewPrefs.giftStyle ?? 'crystal';
-  const theme = Object.hasOwn(themes, viewPrefs.theme) ? viewPrefs.theme : 'ny';
-  const phoneSize = Object.hasOwn(sizes, viewPrefs.phoneSize) ? viewPrefs.phoneSize : 'auto';
-  const giftNote = Object.hasOwn(giftNotes, viewPrefs.giftNote) ? viewPrefs.giftNote : 'term';
+  const friendList = viewPrefs.friendList ?? defaultView.friendList;
+  const giftChatDetails = viewPrefs.giftChatDetails ?? defaultView.giftChatDetails;
+  const giftStyle = viewPrefs.giftStyle ?? defaultView.giftStyle;
+  const theme = Object.hasOwn(themes, viewPrefs.theme) ? viewPrefs.theme : defaultView.theme;
+  const phoneSize = Object.hasOwn(sizes, viewPrefs.phoneSize) ? viewPrefs.phoneSize : defaultView.phoneSize;
+  const giftNote = Object.hasOwn(giftNotes, viewPrefs.giftNote) ? viewPrefs.giftNote : defaultView.giftNote;
   const [width, height] = sizes[phoneSize] ?? sizes['390x844'];
   const vipIds = friends.filter(person => currentVip(state, person.id)).map(person => person.id);
   const closeToMap = () => go('map');
@@ -665,7 +676,7 @@ export default function App() {
         launch={() => go('landing')} chat={() => go('chats')} vipIds={vipIds} pinCourse={pinCourse} />;
   }
 
-  return <Annotations phone={phone} screen={screen} stateLabel={reviewState}>{listButton =>
+  const renderLayout = listButton => (
     <div className={'layout' + (hideControls ? ' product-only' : '')} data-phone-size={phoneSize}
       style={{'--phone-width': width + 'px', '--phone-height': height + 'px'}}>
       <div className="phone" ref={phone}>
@@ -687,5 +698,8 @@ export default function App() {
         </>}
       </div>}
     </div>
-  }</Annotations>;
+  );
+
+  return sharedView ? renderLayout(null) :
+    <Annotations phone={phone} screen={screen} stateLabel={reviewState}>{renderLayout}</Annotations>;
 }
