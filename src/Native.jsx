@@ -113,11 +113,12 @@ export function VipStar({className = '', decorative = false, animated = false}) 
   return <img className={classes} src={still} width="18" height="18" alt={alt} />;
 }
 
-function FriendName({friend, vip, platform}) {
-  const nativeVip = vip && platform === 'ios';
-  return <strong className="friend-name" data-vip={vip || undefined} data-native-vip={nativeVip || undefined}>
-    {nativeVip ? <VipNickname name={friend.name} /> : <span>{friend.name}</span>}
-    {nativeVip ? <span className="vip-row-badge"><VipStar animated /></span> : vip && <VipStar animated />}
+function FriendName({friend, vip, platform, outlinedVip = platform === 'ios'}) {
+  const hasVipNickname = vip && outlinedVip;
+  const hasNativeBadge = vip && platform === 'ios';
+  return <strong className="friend-name" data-vip={vip || undefined} data-native-vip={hasVipNickname || undefined}>
+    {hasVipNickname ? <VipNickname name={friend.name} /> : <span>{friend.name}</span>}
+    {hasNativeBadge ? <span className="vip-row-badge"><VipStar animated /></span> : vip && <VipStar animated />}
   </strong>;
 }
 
@@ -241,7 +242,7 @@ export function FriendPicker({platform, theme, status, ready, close, choose, vip
       <h2><strong>{label}</strong></h2>
       {people.map(friend => <button className="picker-row" key={friend.id} type="button" data-review-label={friend.name} onClick={() => choose(friend.id)}>
         <FriendAvatar friend={friend} vip={vipIds.includes(friend.id)} platform="android" />
-        <span className="picker-row-copy"><FriendName friend={friend} vip={vipIds.includes(friend.id)} platform="android" />
+        <span className="picker-row-copy"><FriendName friend={friend} vip={vipIds.includes(friend.id)} platform="android" outlinedVip />
           <small className={isOnline(friend.id) ? 'is-online' : ''}>{friendPresence(friend.id)}</small>
         </span>
       </button>)}

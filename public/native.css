@@ -385,7 +385,7 @@ button.chat-list-row:hover,button.chat-list-row:focus-visible {background:#24242
 }
 
 /* iOS list nickname and the compact 46 pt avatar decoration. */
-.chat-list-row .friend-name[data-native-vip] {
+.chat-list-row .friend-name[data-native-vip],.picker-row .friend-name[data-native-vip] {
   font:600 16px/20px "Montserrat iOS",Montserrat,Inter,sans-serif;
 }
 .vip-nickname {position:relative;display:inline-block;font:inherit}
