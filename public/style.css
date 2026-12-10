@@ -194,8 +194,11 @@ h1 {font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:29px;lette
 .map-screen .synthetic-pin--lavender {font-size:13px}
 .map-screen .map-me {width:24px;height:24px;border-radius:50%;font-size:12px}
 .map-entry {
-  position:absolute;top:308px;left:10px;width:56px;height:56px;z-index:6;display:grid;place-items:center;border-radius:50%;
-  background:#182744;box-shadow:inset 0 0 0 1px #a8c2ef,0 2px 8px #14223c55;
+  position:absolute;top:308px;left:10px;width:56px;height:56px;z-index:6;display:grid;place-items:center;
+}
+.map-entry::before {
+  content:"";position:absolute;inset:-11px;pointer-events:none;
+  background:url("./assets/map-entry-quest-glow.png") center / contain no-repeat;
 }
 
 .demo-area {
