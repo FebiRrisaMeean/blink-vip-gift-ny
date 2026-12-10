@@ -354,7 +354,7 @@ try {
       const unpaidCheckout = page.url();
       const secondCheckout = await context.newPage();
       await secondCheckout.goto(unpaidCheckout);
-      await heading(scenario === 'rub' ? 'оплата подарка' : 'блинкоины', secondCheckout);
+      await heading(scenario === 'rub' ? 'оплата подарка' : 'купить блинкоины', secondCheckout);
       await toggle();
       await demo.getByRole('button', {name: 'Завершить продажи'}).click();
       await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
