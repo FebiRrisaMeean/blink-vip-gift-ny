@@ -121,6 +121,7 @@
   min-height:62px;padding:8px 16px;text-align:left;background:#000;
 }
 .picker-row:hover,.picker-row:focus-visible {background:#1b1b1b}
+.native-picker--ios .picker-row {min-height:64px}
 .picker-row-copy,.chat-row-copy {display:grid;gap:2px;min-width:0}
 .picker-row strong,.chat-list-row strong {font-size:15px;line-height:1.25;font-family:Montserrat,Inter,sans-serif;font-weight:600;overflow-wrap:anywhere}
 .picker-row small,.chat-list-row small {font-size:13px;color:#a2a2a6;line-height:1.3}
@@ -190,6 +191,10 @@
   width:100%;min-height:62px;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;
   align-items:center;padding:7px 16px;text-align:left;
 }
+.native-chats--ios .chat-list-row {
+  min-height:70px;grid-template-columns:64px minmax(0,1fr) auto;column-gap:8px;padding-left:10px;
+}
+.native-chats--ios .chat-list-row > :is(.friend-avatar,.blink-avatar) {justify-self:center}
 button.chat-list-row:hover,button.chat-list-row:focus-visible {background:#242424}
 .chat-list-row small {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .blink-avatar {width:46px;height:46px;border-radius:16px;flex:none;object-fit:cover}
@@ -253,13 +258,14 @@ button.chat-list-row:hover,button.chat-list-row:focus-visible {background:#24242
 .chat-bubble h2 {font-size:16px;font-weight:750;line-height:1.35}
 .chat-bubble h2 + p {margin-top:5px}
 .chat-bubble time {display:block;text-align:right;padding-top:4px;font-size:10px;color:#b3b3b3}
-.chat-gift {width:fit-content;max-width:min(302px,100%)}
-.chat-gift .chat-bubble {width:auto;background:#000;border:1px solid #242424}
+.chat-gift {width:fit-content;max-width:min(80cqw,100%)}
+.chat-gift .chat-bubble {width:auto;max-width:100%;background:#000;border:1px solid #242424}
 .chat-gift .message-button {
   display:flex;align-items:center;justify-content:center;min-height:36px;padding-inline:10px;background:#fff;
-  color:#000;margin-top:8px;border-radius:12px;font-size:14px;font-weight:700;
+  color:#000;margin-top:8px;border-radius:12px;font:700 12px/1.2 Montserrat,Inter,sans-serif;text-transform:uppercase;
 }
-.message-button-arrow {width:16px;height:16px;background:currentColor;mask:url('./assets/glyph_arrow_right_up_16-ios.png') center/contain no-repeat}
+.message-button-arrow {flex:none;width:16px;height:16px;background:currentColor;mask:url('./assets/glyph_arrow_right_up_16-ios.png') center/contain no-repeat}
+.message-button-label {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chat-gift .message-button:hover {background:#ededed}
 
 .map-screen--android [data-name="StatusBar"],.map-screen--android [data-name="HomeIndicator"] {display:none}
@@ -409,3 +415,24 @@ button.chat-list-row:hover,button.chat-list-row:focus-visible {background:#24242
   .webview {--home-height:22px}
   .webview-page .screen-header {height:46px}
 }
+
+/* iOS list nickname and the compact 46 pt avatar decoration. */
+:is(.picker-row,.chat-list-row) .friend-name[data-native-vip] {font-size:16px;line-height:20px}
+.vip-nickname {position:relative;display:inline-block;font:inherit}
+.vip-nickname-reserve {display:block;visibility:visible;color:transparent;overflow:hidden;white-space:nowrap}
+.vip-nickname svg {
+  position:absolute;top:0;left:-4px;width:calc(100% + 8px);height:20px;overflow:visible;
+  clip-path:inset(-4px 0);font:inherit;pointer-events:none;
+}
+.native-chats--ios .vip-row-badge {--vip-badge-size:16px}
+.native-picker--ios .vip-row-badge {--vip-badge-size:20px}
+.vip-row-badge {position:relative;flex:none;width:var(--vip-badge-size);height:var(--vip-badge-size)}
+.vip-row-badge picture.vip-star {
+  position:absolute;top:50%;left:50%;width:calc(var(--vip-badge-size) + 8px);
+  height:calc(var(--vip-badge-size) + 8px);max-width:none;transform:translate(-50%,-50%) rotate(15deg);
+}
+.vip-avatar-sparkles {
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;
+}
+.friend-avatar:has(.vip-avatar-sparkles) > .avatar {position:relative;z-index:1}
+.friend-avatar:has(.vip-avatar-sparkles)::after {z-index:2}

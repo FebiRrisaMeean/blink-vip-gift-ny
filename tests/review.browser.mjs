@@ -115,11 +115,12 @@ try {
     const mapGlyphs = await inactive();
     assert.deepEqual(mapGlyphs, [['149,149,149'],['149,149,149'],['149,149,149']]);
     assert.equal(await phone.locator('.map-pin-foil').count(), 3);
-    const trail = phone.locator('.map-trail-glints i').first();
-    const transform = await trail.evaluate(node => getComputedStyle(node).transform);
+    const trail = phone.locator('.map-tail[data-frame]');
+    await trail.waitFor();
+    const atlasFrame = await trail.getAttribute('data-frame');
+    assert.equal(await trail.evaluate(node => getComputedStyle(node).getPropertyValue('--tail-heading')), '90deg');
     await frame('map-a');
-    await page.waitForTimeout(250);
-    assert.notEqual(await trail.evaluate(node => getComputedStyle(node).transform), transform);
+    await page.waitForFunction(previous => document.querySelector('.map-tail').dataset.frame !== previous, atlasFrame);
     await frame('map-b');
 
     for (const name of ['Гексы','Новогодняя ситуативка']) {
@@ -305,6 +306,10 @@ try {
     }
     await page.waitForFunction(() => document.querySelector('.benefits').dataset.index === '3');
     assert.equal(await phone.locator('.benefits-pause').count(), 0);
+    assert.equal(await phone.locator('.benefits-dot').count(), 5);
+    await page.clock.runFor(3100);
+    assert.equal(await carousel.getAttribute('data-index'),'4');
+    await phone.locator('[data-side="0"][data-slide="seasonal"] video').waitFor();
     await page.clock.runFor(3100);
     assert.equal(await carousel.getAttribute('data-index'),'0');
     assert.deepEqual(errors, []);

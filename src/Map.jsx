@@ -5,7 +5,7 @@ import hexPlus from '../public/assets/hex-plus.svg';
 import eventIcon from '../public/assets/map-event.webp';
 import {HomeIndicator, StatusBar, TabBar} from './Native.jsx';
 
-export default function Map({launch, chat, salesClosed, unread, offset, setOffset, platform, vipIds}) {
+export default function Map({launch, chat, salesClosed, unread, offset, setOffset, platform, vipIds, pinCourse}) {
   const host = useRef(null);
   const [{scale, frameHeight}, setFrame] = useState({scale: 1, frameHeight: 844});
   const [giftPointer, setGiftPointer] = useState(null);
@@ -85,7 +85,7 @@ export default function Map({launch, chat, salesClosed, unread, offset, setOffse
         <div className="interactive-map" tabIndex={0} aria-label="Карта, перетащите для перемещения"
           style={{'--map-x': offset.x + 'px', '--map-y': offset.y + 'px'}}
           onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end} onKeyDown={key}>
-          <BaseMap vipIds={vipIds} />
+          <BaseMap vipIds={vipIds} pinCourse={pinCourse} />
         </div>
         {!salesClosed && <button className="map-entry" type="button" onClick={launch} aria-label="Подарить Blink VIP"
           data-pressed={giftPointer !== null || undefined}

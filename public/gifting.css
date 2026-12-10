@@ -172,6 +172,12 @@
 }
 .benefit-card:is([data-side="2"],[data-side="-2"]),.benefits-track[data-dragging="true"] .benefit-card {transition:none}
 .benefit-art {position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:fill}
+.benefit-card[data-slide="seasonal"] .benefit-art {object-fit:cover}
+.benefit-card[data-slide="seasonal"]::before {
+  content:"";position:absolute;inset:auto 0 0;height:140px;pointer-events:none;opacity:.28;
+  background:linear-gradient(0deg,#000,transparent),linear-gradient(0deg,#000,transparent),linear-gradient(0deg,#000,transparent);
+}
+.benefit-card[data-slide="seasonal"] .benefit-copy {text-shadow:0 1px 4px #000,0 1px 12px #000}
 .benefit-copy {position:absolute;inset:auto 15px 8%;text-align:center}
 .benefit-card[data-copy-top="true"] .benefit-copy {inset:8% 15px auto}
 .benefit-copy h2 {font:700 clamp(19px,6cqw,24px)/1.2 Montserrat,Inter,sans-serif}
@@ -240,7 +246,7 @@
 .native-chats .tab-icon img,.map-screen .tab-icon img {filter:brightness(0) invert(.585)}
 .native-chats .selected .tab-icon img,.map-screen .selected .tab-icon img {filter:brightness(0) invert(1)}
 .native-chats .tab-icon.avatar-icon img,.map-screen .tab-icon.avatar-icon img {filter:none;object-fit:cover}
-.native-chats .chat-row-copy .vip-star,.picker-row-copy .vip-star {width:17px;height:17px}
+.native-chats--android .chat-row-copy .vip-star,.native-picker--android .picker-row-copy .vip-star {width:17px;height:17px}
 
 .gift-plan .screen-heading {margin:10px 0 19px}
 .gift-plan .screen-heading h1 {font-size:clamp(26px,8cqw,31px);color:var(--gift-text)}
@@ -293,7 +299,7 @@
   box-shadow:inset 0 0 0 1.5px #ded4ff,inset 0 0 5px 1px #c1e8ff80;
 }
 .map-screen .map-moving-pin {
-  left:71px;top:352px;width:52px;height:52px;animation:map-moving-pin 2.8s ease-in-out infinite;
+  left:71px;top:352px;width:52px;height:52px;
 }
 .map-moving-pin [data-name="_Pin_base"] > [data-name="back"] {
   inset:0;width:52px;height:52px;border-radius:20px;background:#fff;
@@ -305,24 +311,11 @@
   mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);
   mask-composite:exclude;
 }
-.map-moving-pin .map-motion-trail {left:-44px;top:7px}
-@keyframes map-moving-pin {
-  50% {transform:translate(5px,-2px)}
+.map-tail {
+  position:absolute;left:50%;top:50%;pointer-events:none;
+  transform:translate(-50%,-3%) rotate(var(--tail-heading));transform-origin:50% 3%;
 }
-.map-trail-filter {position:absolute;pointer-events:none}
-.map-motion-trail [data-name="Trail"] {filter:url(#map-trail-ripple)}
-.map-trail-glints {position:absolute;inset:0;pointer-events:none}
-.map-trail-glints i {
-  position:absolute;left:82%;top:36%;width:2px;height:2px;border-radius:50%;
-  background:#fff9e8;box-shadow:0 0 4px #fff7db;
-  --trail-y:calc((var(--trail-index) - 3)*4px);
-  animation:trail-glints 900ms calc(-137ms * var(--trail-index)) linear infinite;
-}
-@keyframes trail-glints {
-  from {opacity:0;transform:translate(0,calc(var(--trail-y) * .22)) scale(.6)}
-  28% {opacity:.85}
-  to {opacity:0;transform:translate(-62px,calc(7px + var(--trail-y))) scale(.25)}
-}
+.map-moving-pin[data-course="west"] .map-pin-direction {scale:-1 1}
 .map-hex[aria-disabled="true"],.map-event[aria-disabled="true"] {cursor:default}
 .map-hex[aria-disabled="true"]:hover img,.map-event[aria-disabled="true"]:hover img {filter:none}
 
@@ -340,10 +333,7 @@
   .benefit-card {inset-inline:17px}
 }
 @media(prefers-reduced-motion:reduce) {
-  .gift-reveal,.gift-artwork .gift-box,.gift-artwork .gift-lid,.gift-dust i,.gift-opening-light,
-  .map-trail-glints i {animation:none}
-  .map-motion-trail [data-name="Trail"] {filter:none}
-  .map-trail-glints {display:none}
+  .gift-reveal,.gift-artwork .gift-box,.gift-artwork .gift-lid,.gift-dust i,.gift-opening-light {animation:none}
   .gift-opening-light {opacity:0}
   .map-screen--android .map-entry img {transition:none}
   .gift-dust i {opacity:.35;transform:translate(var(--x),var(--y))}
@@ -355,7 +345,7 @@
 .picker-ornament > img:first-child {width:33px;height:33px;rotate:-12deg}
 .picker-ornament .vip-star {position:absolute;right:-5px;bottom:-2px;width:19px;height:19px;rotate:14deg}
 .web-picker .picker-ornament .vip-particles {opacity:.75}
-.friend-name[data-vip] > span {
+.friend-name[data-vip]:not([data-native-vip]) > span {
   background:linear-gradient(105deg,#e7dcf9,#e4f3fe 22%,#fff9ec 36%,#e1c8ec 50%,#bdd7ef 72%,#f6ecff);
   background-size:220% 100%;background-clip:text;color:transparent;
   animation:vip-name-shimmer 5s ease-in-out infinite alternate;
@@ -436,5 +426,5 @@
   .gift-plan .plans {gap:10px}
 }
 @media (prefers-reduced-motion:reduce) {
-  .vip-particles i,.friend-name[data-vip] > span,.map-screen .map-moving-pin {animation:none}
+  .vip-particles i,.friend-name[data-vip]:not([data-native-vip]) > span {animation:none}
 }

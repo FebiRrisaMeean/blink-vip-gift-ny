@@ -1,6 +1,7 @@
 import React, {useContext, useEffect, useRef, useState} from 'react';
 import {AnnotationMode} from './Annotations.jsx';
 import {VipStar} from './Native.jsx';
+import {useReducedMotion} from './useReducedMotion.js';
 
 const stars = [
   [16, 22, 22], [21, 72, 9], [78, 14, 15], [90, 55, 8], [10, 54, 10],
@@ -30,6 +31,7 @@ const benefits = [
   {id: 'nickname', title: 'выделяйся', body: 'с блестящим именем и значком тебя будет видно издалека', copyTop: true},
   {id: 'font', title: 'пиши со стилем', body: 'эксклюзивный шрифт сообщений'},
   {id: 'stickers', title: 'забирай лимитки', body: 'уникальные товары маркета каждый месяц без доплаты', copyTop: true},
+  {id: 'seasonal', title: 'сезонная карта', body: 'меняет оформление каждый сезон'},
 ];
 const cycle = 3000;
 
@@ -71,6 +73,7 @@ function Artwork({variant}) {
 
 export function GiftBenefits() {
   const review = useContext(AnnotationMode);
+  const reduced = useReducedMotion();
   const [position, setPosition] = useState(0);
   const [held, setHeld] = useState(false);
   const [drag, setDrag] = useState(0);
@@ -140,7 +143,10 @@ export function GiftBenefits() {
           const side = offset > benefits.length / 2 ? offset - benefits.length : offset;
           return <article key={id} className="benefit-card" style={{'--offset': side}}
             aria-hidden={side !== 0} data-review-label={title} data-slide={id} data-side={side} data-copy-top={copyTop}>
-            <img className="benefit-art" src={`./assets/benefit-${id}.webp`} alt="" draggable={false} />
+            {id === 'seasonal' && side === 0 && !reduced
+              ? <video className="benefit-art" src="./assets/benefit-seasonal.mp4" poster="./assets/benefit-seasonal.webp"
+                  aria-hidden="true" muted autoPlay loop playsInline draggable={false} />
+              : <img className="benefit-art" src={`./assets/benefit-${id}.webp`} alt="" draggable={false} />}
             <div className="benefit-copy"><h2>{title}</h2><p>{body}</p></div>
           </article>;
         })}

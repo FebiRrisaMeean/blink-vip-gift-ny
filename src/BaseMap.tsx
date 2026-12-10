@@ -1,4 +1,5 @@
 import React from 'react';
+import MapTail from './MapTail.jsx';
 import {Avatar, VipParticles} from './Native.jsx';
 import {findFriend} from './model.mjs';
 import mapPreview from './assets/map-preview.webp';
@@ -8,7 +9,6 @@ const imgImage751 = `${assetPathPrefix}/map-pin-home.webp`;
 const imgVector189Stroke = `${assetPathPrefix}/22949.svg`;
 const imgGroup2 = `${assetPathPrefix}/1160e.svg`;
 const imgGroup3 = `${assetPathPrefix}/a896f.svg`;
-const imgTrail = `${assetPathPrefix}/3e052.png`;
 const imgVector = `${assetPathPrefix}/2b6a7.svg`;
 const imgGlyphNavFriends24 = `${assetPathPrefix}/5f2ba.svg`;
 const imgGlyphMessage24 = `${assetPathPrefix}/abe54.svg`;
@@ -126,37 +126,6 @@ function PinLeftIcon({ className, property1 = "direction", size = "16" }: PinLef
   );
 }
 
-type PinTrailProps = {
-  className?: string;
-  size?: "S";
-};
-
-function PinTrail({ className, size = "S" }: PinTrailProps) {
-  return (
-    <div className={(className || "b618 b1 b621") + " map-motion-trail"} data-node-id="104231:70578">
-      <svg className="map-trail-filter" width="0" height="0" aria-hidden="true">
-        <filter id="map-trail-ripple" x="-15%" y="-15%" width="130%" height="130%">
-          <feTurbulence type="fractalNoise" baseFrequency=".032 .073" numOctaves="2" seed="5"
-            result="ripple">
-            <animate attributeName="baseFrequency" values=".032 .073;.039 .051;.032 .073" dur="1.1s" repeatCount="indefinite"/>
-          </feTurbulence>
-          <feDisplacementMap in="SourceGraphic" in2="ripple" scale="10" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
-      <div className="b4 b31 b6 b32 b52" data-node-id="104231:15768" style={{ containerType: "size" }}>
-        <div className="b276 b56 b543 b544 b545">
-          <div className="b1 b8" data-name="Trail">
-            <img alt="" className="b4 b6 b7 b116 b117 b8" src={imgTrail} />
-          </div>
-        </div>
-      </div>
-      <span className="map-trail-glints" aria-hidden="true">
-        {[0,1,2,3,4,5,6].map(index => <i key={index} style={{'--trail-index': index} as React.CSSProperties} />)}
-      </span>
-    </div>
-  );
-}
-
 function Glyph({ className }: { className?: string }) {
   return (
     <div className={className || "b69 b1 b40"} data-node-id="92426:65219" data-name="glyph">
@@ -270,7 +239,7 @@ function PinAvatar({id, vip}: {id: string; vip: boolean}) {
   </>;
 }
 
-export default function Component({artwork, vipIds = []}: {artwork?: string; vipIds?: string[]}) {
+export default function Component({artwork, vipIds = [], pinCourse = "east"}: {artwork?: string; vipIds?: string[]; pinCourse?: string}) {
   return (
     <div className="b42 b69 b1 b547 b8" data-node-id="111805:64774" data-name="карта">
       <div className="b47 b4 b42 b286 b39 b69 b49 b82" data-node-id="111805:64775" data-name="MapView - BlinkMaps">
@@ -377,15 +346,15 @@ export default function Component({artwork, vipIds = []}: {artwork?: string; vip
           <PinAvatar id="sonya" vip={vipIds.includes('sonya')} />
         </div>
       </div>
-      <div className="b4 b616 b494 b617 map-moving-pin" data-node-id="112414:18665" data-name="Pin" data-review-label="Пин М">
-        <PinTrail className="b4 b618 b619 b620 b621" />
+      <div className="b4 b616 b494 b617 map-moving-pin" data-node-id="112414:18665" data-name="Pin" data-review-label="Пин М" data-course={pinCourse}>
+        <MapTail speed={pinCourse === "still" ? 0 : 41} speedAge={0} heading={pinCourse === "west" ? 270 : 90} />
         <div className="b4 b6 b199" data-node-id="I112414:18665;104231:70654;104142:70443" data-name="_Pin_base">
           <div className="b4 b42 b39 b199 b606 b494 b41" data-node-id="I112414:18665;104231:70654;104142:70443;107289:2050" data-name="back" />
           <div className="b15 b47 b4 b45 b256 b114 b49" data-node-id="I112414:18665;104231:70654;104142:70443;104041:17695" data-name="_Pin_avatar">
             <PinAvatar id="misha" vip={vipIds.includes('misha')} />
           </div>
         </div>
-        <PinLeftIcon className="b4 b630 b48 b586" />
+        {pinCourse !== "still" && <PinLeftIcon className="b4 b630 b48 b586 map-pin-direction" />}
       </div>
       <div className="b4 b631 b632 b633" data-node-id="112414:18666" data-name="Pin" data-review-label="Пин Л">
         <div className="b4 b6 b634" data-node-id="I112414:18666;104375:26058;104375:16127" data-name="_Pin_base">

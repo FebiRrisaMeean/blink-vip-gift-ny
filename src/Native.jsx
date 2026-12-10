@@ -1,5 +1,6 @@
 import React, {useEffect, useId, useLayoutEffect, useRef, useState} from 'react';
 import {findFriend, friends, friendPresence, giftSender, isOnline} from './model.mjs';
+import {VipAvatarSparkles, VipNickname} from './VipRow.jsx';
 
 export const giftStyles = {
   fuchsia: 'Фуксия и золото',
@@ -107,9 +108,11 @@ export function VipStar({className = '', decorative = false, animated = false}) 
   return <img className={classes} src={still} width="18" height="18" alt={alt} />;
 }
 
-function FriendName({friend, vip}) {
-  return <strong className="friend-name" data-vip={vip || undefined}>
-    <span>{friend.name}</span>{vip && <VipStar animated />}
+function FriendName({friend, vip, platform}) {
+  const nativeVip = vip && platform === 'ios';
+  return <strong className="friend-name" data-vip={vip || undefined} data-native-vip={nativeVip || undefined}>
+    {nativeVip ? <VipNickname name={friend.name} /> : <span>{friend.name}</span>}
+    {nativeVip ? <span className="vip-row-badge"><VipStar animated /></span> : vip && <VipStar animated />}
   </strong>;
 }
 
@@ -134,10 +137,10 @@ export function VipParticles() {
   </span>;
 }
 
-function FriendAvatar({friend, vip}) {
+function FriendAvatar({friend, vip, platform}) {
   return <span className="friend-avatar" data-online={isOnline(friend.id) || undefined}>
     <Avatar friend={friend} />
-    {vip && <VipParticles />}
+    {vip && (platform === 'ios' ? <VipAvatarSparkles /> : <VipParticles />)}
   </span>;
 }
 
@@ -233,7 +236,8 @@ export function FriendPicker({platform, theme, status, ready, close, choose, vip
     return <section className={top ? 'picker-group picker-group--top' : 'picker-group'}>
       <h2><strong>{label}</strong>{!top && platform === 'ios' && <span>{people.length}</span>}</h2>
       {people.map(friend => <button className="picker-row" key={friend.id} type="button" data-review-label={friend.name} onClick={() => choose(friend.id)}>
-        <FriendAvatar friend={friend} vip={vipIds.includes(friend.id)} /><span className="picker-row-copy"><FriendName friend={friend} vip={vipIds.includes(friend.id)} />
+        <FriendAvatar friend={friend} vip={vipIds.includes(friend.id)} platform={platform} />
+        <span className="picker-row-copy"><FriendName friend={friend} vip={vipIds.includes(friend.id)} platform={platform} />
           <small className={isOnline(friend.id) ? 'is-online' : ''}>{friendPresence(friend.id)}</small>
         </span>
       </button>)}
@@ -266,10 +270,10 @@ export function FriendPicker({platform, theme, status, ready, close, choose, vip
 }
 
 const chatContext = [
-  [101, 'sonya', 'спасибо!', 'вчера', 2],
-  [102, 'misha', 'скинул фото', 'вчера', 3, true],
-  [103, 'lera', 'увидимся завтра', '18.12', 1],
-  [104, 'dasha', 'ответ на чекин', '17.12'],
+  [102, 'sonya', 'спасибо!', 'вчера'],
+  [101, 'misha', 'скинул фото', 'вчера', 3, true],
+  [104, 'lera', 'увидимся завтра', '18.12', 1],
+  [103, 'dasha', 'ответ на чекин', '17.12'],
   [105, 'tim', 'ты: договорились', '16.12'],
   [106, 'alina', 'голосовое сообщение', '15.12'],
   [107, 'nik', 'отправил стикер', '14.12'],
@@ -315,8 +319,9 @@ export function ChatList({platform, latest, unread, onMap, openChat, vipIds, bir
       </button>}
       {rows.map(([chatId, id, detail, time, count, muted]) => {
         const friend = findFriend(id);
-        return <div className="chat-list-row" key={id} data-review-label={friend.name}><FriendAvatar friend={friend} vip={vipIds.includes(id)} />
-          <span className="chat-row-copy"><FriendName friend={friend} vip={vipIds.includes(id)} /><small>{detail} · {time}</small></span>
+        return <div className="chat-list-row" key={id} data-review-label={friend.name}>
+          <FriendAvatar friend={friend} vip={vipIds.includes(id)} platform={platform} />
+          <span className="chat-row-copy"><FriendName friend={friend} vip={vipIds.includes(id)} platform={platform} /><small>{detail} · {time}</small></span>
           {count && <UnreadCounter platform={platform} count={count} muted={muted} chatId={chatId} />}
         </div>;
       })}
@@ -363,7 +368,7 @@ export function SystemChat({platform, orders, selectedId, close, link}) {
           </div>
           {order.status !== 'refunded' && <a className="message-button" href={link(order.id)}>
             <span className="message-button-arrow" aria-hidden="true" />
-            открыть подарок
+            <span className="message-button-label">открыть подарок</span>
           </a>}
         </article>)}
       </div>

@@ -236,7 +236,7 @@ function Recipient({order, vip, activate, onBack}) {
 }
 
 function DemoControls({state, order, latestMessage, update, open, close, platform, giftStyle, friendList,
-  theme, phoneSize, giftNote, preferences}) {
+  theme, phoneSize, giftNote, pinCourse, preferences}) {
   const [confirmRefund, setConfirmRefund] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const usable = delivered(order);
@@ -310,6 +310,16 @@ function DemoControls({state, order, latestMessage, update, open, close, platfor
         <option value="loading">Загрузка</option><option value="error">Ошибка загрузки</option>
       </select>
     </label>
+    <label className="demo-select">Движение пина М
+      <select value={pinCourse} onChange={event => {
+        preferences({pinCourse: event.target.value});
+        jump('map');
+      }}>
+        <option value="east">на восток · 41 км/ч</option>
+        <option value="west">на запад · 41 км/ч</option>
+        <option value="still">без движения</option>
+      </select>
+    </label>
     {order && <dl className="demo-order">
       <div><dt>Заказ</dt><dd>№ {order.id.slice(0, 8)}</dd></div>
       <div><dt>Списаний</dt><dd>{order.charges}</dd></div>
@@ -334,7 +344,7 @@ function DemoControls({state, order, latestMessage, update, open, close, platfor
           await update({type: 'reset'});
           setConfirmReset(false);
           preferences({platform: null, giftStyle: null, friendList: 'ready', eventSeen: false,
-            theme: null, phoneSize: null, giftNote: null, birthdayDismissed: false});
+            theme: null, phoneSize: null, giftNote: null, pinCourse: 'east', birthdayDismissed: false});
           jump('map');
         }}>Очистить демо</button></div>}
     </div>
@@ -422,6 +432,7 @@ export default function App() {
   const dialogFriend = dialog[0]?.friendId;
   const dialogUnread = dialog.some(message => !state.readMessages?.[message.id]);
   const platform = viewPrefs.platform ?? defaultPlatform;
+  const pinCourse = viewPrefs.pinCourse ?? 'east';
   const friendList = viewPrefs.friendList ?? 'ready';
   const giftStyle = viewPrefs.giftStyle ?? 'crystal';
   const theme = Object.hasOwn(themes, viewPrefs.theme) ? viewPrefs.theme : 'ny';
@@ -523,7 +534,7 @@ export default function App() {
       break;
     default:
       content = <Map platform={platform} unread={unread} offset={mapOffset} setOffset={setMapOffset} salesClosed={state.salesClosed}
-        launch={() => go('landing')} chat={() => go('chats')} vipIds={vipIds} />;
+        launch={() => go('landing')} chat={() => go('chats')} vipIds={vipIds} pinCourse={pinCourse} />;
   }
 
   return <Annotations phone={phone} screen={screen} stateLabel={reviewState}>{listButton =>
@@ -542,7 +553,7 @@ export default function App() {
           {controlsOpen && <button className="demo-scrim" type="button" aria-label="Закрыть сценарии" onClick={() => setControlsOpen(false)} />}
           <DemoControls state={state} order={order ?? active} latestMessage={latestMessage} update={update}
             platform={platform} giftStyle={giftStyle} friendList={friendList} preferences={preferences}
-            theme={theme} phoneSize={phoneSize} giftNote={giftNote}
+            theme={theme} phoneSize={phoneSize} giftNote={giftNote} pinCourse={pinCourse}
             open={controlsOpen} close={() => setControlsOpen(false)} />
         </>}
       </div>}

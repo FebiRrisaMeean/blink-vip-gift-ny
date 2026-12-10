@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {apply, dateText, initialState, plans, price} from '../src/model.mjs';
+import {tailFrameAt, tailPlacement} from '../src/map-tail.mjs';
 
 function trial(scenario = 'rub', days = 90, friendId = 'sonya') {
   let state = initialState();
@@ -137,4 +138,18 @@ test('editing an unpaid gift preserves its id and snapshots delivery details at 
   demo.event('pay').event('select-message', {message:'другой заказ'}).tick().tick();
   assert.equal(demo.order.message,message);
   assert.equal(demo.order.status,'sent');
+});
+
+test('the native map tail uses a two-second atlas and relative bearing', () => {
+  const sample = {speed:15, speedAge:59.999, heading:90};
+  const position = tailPlacement(sample);
+  assert(Math.abs(position.width - 63.84) < 1e-9);
+  assert(Math.abs(position.height - 95.76) < 1e-9);
+  assert.equal(position.angle, 90);
+  assert.equal(tailPlacement({...sample, heading:270}).angle, 270);
+  assert.equal(tailPlacement({...sample, mapBearing:110}).angle, 340);
+  for (const changes of [{speed:14.99},{speedAge:60},{heading:-1},{tier:'minimal'}]) {
+    assert.equal(tailPlacement({...sample, ...changes}), null);
+  }
+  assert.deepEqual([0,17,1000,1999,2000,2017].map(tailFrameAt), [0,1,60,119,0,1]);
 });

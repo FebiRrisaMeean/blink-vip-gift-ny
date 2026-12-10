@@ -117,7 +117,8 @@ async function run({platform, size, theme, payment, person, term, extend, renewa
     const sonya = phone.locator('.picker-row').filter({hasText:/соня лис/i}).first();
     await sonya.waitFor();
     assert.equal(await sonya.locator('.friend-name[data-vip="true"]').count(),1);
-    assert.equal(await sonya.locator('.vip-particles i').count(),20);
+    if (platform === 'ios') assert.equal(await sonya.locator('.vip-avatar-sparkles').getAttribute('data-tracks'),'82');
+    else assert.equal(await sonya.locator('.vip-particles i').count(),20);
     assert.equal(await phone.locator('.sheet-handle').count(),0);
     await shot('picker');
     await phone.getByRole('button',{name:new RegExp(person,'i')}).first().click();
@@ -157,14 +158,16 @@ async function run({platform, size, theme, payment, person, term, extend, renewa
     await phone.getByRole('button',{name:/чаты, есть непрочитанные/}).click();
     await phone.getByRole('heading',{name:'чаты',exact:true}).waitFor();
     const badges = phone.locator('.chat-row-unread');
-    assert.equal(await badges.count(),4);
+    assert.equal(await badges.count(),3);
     if (platform === 'ios') {
-      assert.deepEqual(await badges.evaluateAll(nodes => nodes.map(node => node.dataset.tilt)),['left','right','left','right']);
+      assert.deepEqual(await badges.evaluateAll(nodes => nodes.map(node => node.dataset.tilt)),['left','right','left']);
       assert.deepEqual(await badges.evaluateAll(nodes => nodes.map(node =>
-        Math.round(Math.asin(new DOMMatrix(getComputedStyle(node).transform).b)*180/Math.PI))),[-12,12,-12,12]);
+        Math.round(Math.asin(new DOMMatrix(getComputedStyle(node).transform).b)*180/Math.PI))),[-12,12,-12]);
     }
     const row = phone.locator('.chat-list-row').filter({hasText:/соня лис/i});
-    assert.equal(await row.locator('.vip-particles i').count(),20);
+    assert.equal(await row.locator('.chat-row-unread').count(),0);
+    if (platform === 'ios') assert.equal(await row.locator('.vip-avatar-sparkles').getAttribute('data-tracks'),'82');
+    else assert.equal(await row.locator('.vip-particles i').count(),20);
     await shot('chats-unread-a');
     await page.waitForTimeout(240);
     await shot('chats-unread-b');
@@ -182,6 +185,16 @@ async function run({platform, size, theme, payment, person, term, extend, renewa
     assert.equal(await open.evaluate(node => getComputedStyle(node).backgroundColor),'rgb(255, 255, 255)');
     assert.equal(await open.evaluate(node => getComputedStyle(node).minHeight),'36px');
     assert.equal(await open.evaluate(node => getComputedStyle(node).borderRadius),'12px');
+    const typography = await open.evaluate(node => {
+      const style = getComputedStyle(node);
+      return [style.fontFamily.split(',')[0],style.fontSize,style.fontWeight,style.textTransform,style.paddingLeft];
+    });
+    assert.deepEqual(typography,['Montserrat','12px','700','uppercase','10px']);
+    const actionRect = await open.boundingBox();
+    const bubbleRect = await bubble.locator('.chat-bubble').boundingBox();
+    assert.deepEqual([actionRect.x,actionRect.width],[bubbleRect.x,bubbleRect.width]);
+    assert.equal(actionRect.height,36);
+    assert.equal(actionRect.y - (bubbleRect.y + bubbleRect.height),8);
     assert.equal(await bubble.locator('.chat-bubble').evaluate(node => getComputedStyle(node).borderRadius),'16px');
     await shot('system-chat');
     await open.click();
