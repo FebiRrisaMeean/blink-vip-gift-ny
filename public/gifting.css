@@ -149,6 +149,18 @@
 .gift-webview .webview-control::before {background:#08051373}
 .gift-webview .native-home {background:var(--gift-footer)}
 
+.gift-webview--landing.webview--ios {isolation:isolate}
+.gift-webview--landing.webview--ios::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:auto 0 0;
+  height:calc(var(--home-height) + 90px);
+  background:linear-gradient(to top,var(--gift-footer) calc(var(--home-height) + 54px),transparent);
+  pointer-events:none;
+}
+.gift-webview--landing.webview--ios :is(.native-home,.screen-footer) {background:none}
+
 .gift-webview .landing-panel.screen-main {padding-top:clamp(20px,5cqh,44px);padding-bottom:14px}
 /* These phases are shared by the landing, order and recipient. */
 .gift-reveal {
