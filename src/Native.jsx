@@ -84,6 +84,22 @@ export function WebView({platform, close, back, children, className = '', status
   </div>;
 }
 
+export function ScrollArea({className, ...props}) {
+  function updateScrollFade(event) {
+    const scroller = event.currentTarget;
+    const maxFade = 20;
+    const fadeDistance = Math.min(scroller.scrollHeight - scroller.clientHeight, maxFade);
+    if (scroller.scrollTop <= 0 || fadeDistance <= 0) {
+      scroller.style.removeProperty('--scroll-area-mask');
+      return;
+    }
+    const fade = maxFade * Math.min(scroller.scrollTop / fadeDistance, 1);
+    scroller.style.setProperty('--scroll-area-mask', `linear-gradient(transparent, #000 ${fade}px)`);
+  }
+
+  return <main {...props} className={`scroll-area ${className}`} onScroll={updateScrollFade} />;
+}
+
 export function TabBar({current, platform, unread, onMap, onChats}) {
   const actions = {map: onMap, chats: onChats};
   const androidIcons = {map: 'ic_location_28.svg', friends: 'ic_friends_28.svg', chats: 'ic_message_24.svg', market: 'ic_market_24.svg'};
@@ -264,12 +280,12 @@ export function FriendPicker({platform, theme, status, ready, close, choose, vip
       <header className="picker-header">
         <h1>кому подаришь?</h1>
       </header>
-      <main className="friends-list" aria-label="Друзья" aria-busy={loading || undefined}>
+      <ScrollArea className="friends-list" aria-label="Друзья" aria-busy={loading || undefined}>
         {loading ? <PickerSkeleton /> : error ? <PickerEmpty error /> : <>
           {best.length > 0 && section('лучшие друзья', best, true)}
           {results.length > 0 ? section('все друзья', results) : <PickerEmpty />}
         </>}
-      </main>
+      </ScrollArea>
       {error && <footer className="picker-footer">
         <button className="picker-retry" type="button" onClick={ready}>повторить</button>
       </footer>}
@@ -312,7 +328,7 @@ export function ChatList({platform, latest, unread, onMap, openChat, vipIds, bir
   return <div className={`native-screen native-chats native-chats--${platform}`}>
     <StatusBar platform={platform} />
     <header className="chats-header"><h1>чаты</h1><Glyph platform={platform} name="compose" size={24} /></header>
-    <main className="native-chat-list" aria-label="Список чатов">
+    <ScrollArea className="native-chat-list" aria-label="Список чатов">
       {birthdayVisible && !search && <div className="chat-birthday" data-review-label="Баннер дня рождения">
         <Avatar friend={findFriend('sonya')} />
         <div><strong>у сони день рождения!</strong><span>сегодня</span></div>
@@ -337,7 +353,7 @@ export function ChatList({platform, latest, unread, onMap, openChat, vipIds, bir
         </div>;
       })}
       {!blinkMatches && !rows.length && <p className="empty">ничего не нашли</p>}
-    </main>
+    </ScrollArea>
     <footer className="chats-footer"><Search platform={platform} query={query} setQuery={setQuery} placeholder="поиск по чатам" /></footer>
     <TabBar current="chats" platform={platform} unread={unread} onMap={onMap} />
     <HomeIndicator />
@@ -363,7 +379,7 @@ export function SystemChat({platform, orders, selectedId, close, link}) {
         <h1>блинк <img className="chat-verified" src="./assets/blink-service-badge.svg" alt="Проверенный чат" /></h1>
       </div>
     </header>
-    <main className="dialog-history" ref={history} aria-label="История чата">
+    <ScrollArea className="dialog-history" ref={history} aria-label="История чата">
       <div className="dialog-messages">
         <time dateTime="2026-12-20">20 декабря</time>
         <article className="chat-bubble"><p>привет! здесь появляются важные сообщения от блинка</p><time>09:00</time></article>
@@ -383,7 +399,7 @@ export function SystemChat({platform, orders, selectedId, close, link}) {
           </a>}
         </article>)}
       </div>
-    </main>
+    </ScrollArea>
     <HomeIndicator />
   </div>;
 }

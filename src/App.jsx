@@ -1,7 +1,7 @@
 import React, {useCallback, useContext, useEffect, useRef, useState} from 'react';
 import Map from './Map.jsx';
 import Annotations, {AnnotationMode} from './Annotations.jsx';
-import {Avatar, ChatList, DynamicIsland, FriendPicker, GiftMessage, GiftSender, SystemChat, VipBackgroundEffects, VipStar, WebView, giftStyles} from './Native.jsx';
+import {Avatar, ChatList, DynamicIsland, FriendPicker, GiftMessage, GiftSender, ScrollArea, SystemChat, VipBackgroundEffects, VipStar, WebView, giftStyles} from './Native.jsx';
 import {GiftBenefits, GiftReveal, GiftVipTitle, giftNotes} from './GiftLanding.jsx';
 import {Hexes, NewYear} from './MapDestinations.jsx';
 import {apply, currentVip, dateText, delivered, findFriend, findPlan, friends, GIFT_MESSAGE_LIMIT, initialState, plans, price, scenarios} from './model.mjs';
@@ -37,19 +37,19 @@ function Button({children, onClick, kind = '', disabled = false, reviewLabel}) {
     disabled={disabled && !reviewDisabled} aria-disabled={reviewDisabled || undefined} data-review-label={reviewLabel}>{children}</button>;
 }
 
-function Panel({children, title, subtitle, back, action, variant = '', headerTitle, onScroll}) {
+function Panel({children, title, subtitle, back, action, variant = '', headerTitle}) {
   return <>
     <header className={'screen-header ' + variant}>
       {back && <button type="button" onClick={back} className="back" aria-label="Назад">‹</button>}
       {headerTitle ?? <img className="header-brand" src="./assets/f548a.svg" alt="Blink" />}
     </header>
-    <main className={'screen-main ' + variant} onScroll={onScroll}>
+    <ScrollArea className={'screen-main ' + variant}>
       {title && <div className="screen-heading">
         <h1>{title}</h1>
         {subtitle && <p>{subtitle}</p>}
       </div>}
       {children}
-    </main>
+    </ScrollArea>
     {action && <footer className={'screen-footer ' + variant}>{action}</footer>}
   </>;
 }
@@ -101,14 +101,7 @@ function PlanPicker({friend, vip, draft, method, select, details, checkout, clos
   const anonymous = draft.anonymous ?? false;
   const message = draft.message ?? '';
   const title = 'выбери Blink VIP';
-  function updateScrollFade(event) {
-    const scroller = event.currentTarget;
-    const fade = Math.max(0, Math.min(scroller.scrollTop, 20));
-    scroller.style.setProperty('--plan-scroll-fade', `${fade}px`);
-  }
-
   return <Panel variant="gift-plan" headerTitle={theme === 'vip' ? <GiftVipTitle lines={[title]} /> : <h1>{title}</h1>}
-    onScroll={updateScrollFade}
     action={<>
       <div className="gift-footer-actions">
         <button type="button" className="gift-footer-back" aria-label="Назад" onClick={() => go('friends')}>

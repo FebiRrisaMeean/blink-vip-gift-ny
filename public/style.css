@@ -63,6 +63,11 @@ img {display:block;max-width:100%}
   flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
   padding:14px 20px 24px;
 }
+.scroll-area {
+  scroll-padding-block-start:20px;
+  -webkit-mask-image:var(--scroll-area-mask, none);
+  mask-image:var(--scroll-area-mask, none);
+}
 .screen-heading {margin:3px 0 24px}
 h1 {font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:29px;letter-spacing:-.055em;line-height:1.08;overflow-wrap:break-word}
 .screen-heading p {color:var(--muted);line-height:1.45;margin-top:9px;font-size:15px}

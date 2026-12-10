@@ -305,10 +305,7 @@
 }
 .screen-header.gift-plan h1 {font-size:clamp(26px,8cqw,31px);color:var(--gift-text)}
 .screen-header.gift-plan .landing-vip-title {font-size:clamp(20px,7.5cqw,30px)}
-.gift-webview .screen-main.gift-plan {
-  display:flex;flex-direction:column;padding-block:0 6px;scroll-padding-top:20px;
-  mask-image:linear-gradient(transparent,#000 var(--plan-scroll-fade, 0px));
-}
+.gift-webview .screen-main.gift-plan {display:flex;flex-direction:column;padding-block:0 6px}
 .screen-main.gift-plan > * {flex-shrink:0}
 .gift-footer-actions {
   display:grid;grid-template-columns:var(--webview-control-size) minmax(0,1fr);align-items:center;gap:8px;

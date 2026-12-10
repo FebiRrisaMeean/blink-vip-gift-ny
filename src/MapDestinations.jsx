@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Cross, HomeIndicator, StatusBar, WebView} from './Native.jsx';
+import {Cross, HomeIndicator, ScrollArea, StatusBar, WebView} from './Native.jsx';
 
 const hexCells = Array.from({length: 13}, (_, row) =>
   Array.from({length: 7}, (_, column) => ({
@@ -64,7 +64,7 @@ const eventTasks = [
 ];
 
 function EventMain() {
-  return <main className="event-main">
+  return <ScrollArea className="event-main">
     <div className="event-display" role="img" aria-label="Новогодняя хваталка и коробка с призами" />
     <div className="event-header-glyphs" aria-hidden>
       <img src="./assets/event-question.svg" width="16" height="16" alt="" />
@@ -95,18 +95,18 @@ function EventMain() {
       {Array.from({length: 17}, (_, index) => index + 15).map(day =>
         <time className="event-day" dateTime={`2026-12-${day}`} key={day}>{day}</time>)}
     </div>
-  </main>;
+  </ScrollArea>;
 }
 
 export function NewYear({platform, stage, close, finishIntro}) {
   const intro = stage !== 'main';
   return <WebView platform={platform} close={close} className={`event-view ${intro ? 'event-view--intro' : ''}`}
     status={!intro}>
-    {intro ? <main className="event-intro">
+    {intro ? <ScrollArea className="event-intro">
       <span className="event-play" aria-hidden>▷</span>
       <h1>каждый день —<br />новый факт о тебе<br />в 2026-м</h1>
       <p>открывай свои воспоминания за уходящий год, выполняй задания и собирай жетоны — а потом лови в хваталке подарки и билетики на розыгрыш главных призов</p>
       <button type="button" onClick={finishIntro} aria-label="пропустить">Пропустить</button>
-    </main> : <EventMain />}
+    </ScrollArea> : <EventMain />}
   </WebView>;
 }
