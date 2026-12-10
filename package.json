@@ -10,7 +10,8 @@
     "test:browser": "node tests/browser.mjs",
     "test:annotations": "node tests/annotations.browser.mjs",
     "test:gift": "node tests/gift-pass.browser.mjs",
-    "test:review": "node tests/review.browser.mjs"
+    "test:review": "node tests/review.browser.mjs",
+    "test:coin-sheet": "node tests/coin-sheet.browser.mjs"
   },
   "dependencies": {"react": "19.2.0", "react-dom": "19.2.0"},
   "devDependencies": {"esbuild": "0.25.12", "playwright": "1.61.1"}

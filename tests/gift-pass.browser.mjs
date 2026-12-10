@@ -160,7 +160,10 @@ async function run({platform, size, theme, payment, person, term, extend, renewa
     assert.equal(await text.inputValue(),empty ? '' : letter);
     assert.equal(await toggle.getAttribute('aria-checked'),String(Boolean(anonymous)));
     await shot('plan-message');
-    if (payment === 'coins') await phone.getByRole('button',{name:/^оплатить/}).click();
+    if (payment === 'coins') {
+      await phone.getByRole('button',{name:/^оплатить/}).click();
+      await phone.getByRole('dialog').getByRole('button',{name:'подтвердить оплату'}).click();
+    }
     else {
       await phone.getByRole('button',{name:/^к оплате/}).click();
       await phone.getByRole('button',{name:/^подтвердить оплату/}).click();
@@ -193,6 +196,7 @@ async function run({platform, size, theme, payment, person, term, extend, renewa
     assert.equal(await phone.locator('.gift-theme--'+(theme === 'vip' ? 'ny' : 'vip')).count(),1);
     await demo.getByLabel('Оформление').selectOption(theme);
 
+    await demo.getByLabel('Подарок в чате').selectOption('full');
     await demo.getByRole('button',{name:'Чат получателя',exact:true}).click();
     const bubble = phone.locator('.chat-gift[data-selected="true"]');
     await checkSender(bubble);

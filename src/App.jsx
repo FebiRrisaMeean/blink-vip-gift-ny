@@ -1,15 +1,20 @@
 import React, {useCallback, useContext, useEffect, useRef, useState} from 'react';
 import Map from './Map.jsx';
+import {CoinConfirmation} from './CoinConfirmation.jsx';
 import Annotations, {AnnotationMode} from './Annotations.jsx';
 import {Avatar, ChatList, DynamicIsland, FriendPicker, GiftFooterBack, GiftMessage, GiftSender, ScrollArea, SystemChat, VipBackgroundEffects, VipStar, WebView, giftStyles} from './Native.jsx';
 import {GiftBenefits, GiftReveal, GiftVipTitle, giftNotes} from './GiftLanding.jsx';
 import {Hexes, NewYear} from './MapDestinations.jsx';
-import {apply, coinPacks, currentVip, dateText, delivered, findFriend, findPlan, friends, GIFT_MESSAGE_LIMIT, giftPaymentMethod, initialState, plans, price, scenarios} from './model.mjs';
+import {apply, currentVip, dateText, delivered, findFriend, findPlan, friends, GIFT_MESSAGE_LIMIT, giftPaymentMethod, initialState, plans, price, scenarios} from './model.mjs';
 
 const params = new URLSearchParams(location.search);
 const sharedView = params.get('view') === 'share';
 const hideControls = sharedView || params.get('view') === 'product';
-const storageKey = sharedView ? 'blink-vip-gift-ny-share-v1' : 'blink-vip-gift-ny-v1';
+const shareScenario = sharedView && Object.hasOwn(scenarios, params.get('scenario')) ? params.get('scenario') : 'rub';
+const storageKey = sharedView
+  ? 'blink-vip-gift-ny-share-v1' + (shareScenario === 'rub' ? '' : '-' + shareScenario)
+  : 'blink-vip-gift-ny-v1';
+const nativeReturnKey = storageKey + '-native-return';
 const prefsKey = 'blink-vip-gift-ny-view';
 const presetVersion = 2;
 const defaultView = {
@@ -19,14 +24,25 @@ const defaultView = {
 const themes = {ny: 'новый год', vip: 'Blink VIP'};
 const sizes = {'390x844': [390, 844], '360x780': [360, 780], '360x640': [360, 640]};
 const monthPrice = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 0});
-const productPrice = (amount, method) => price(amount, method).toLowerCase();
 
 function readState() {
   try {
-    return JSON.parse(localStorage.getItem(storageKey)) ?? initialState();
-  } catch {
-    return initialState();
-  }
+    const state = JSON.parse(localStorage.getItem(storageKey));
+    if (state?.scenario === 'lowFailure') return {...state, scenario: 'low'};
+    if (Object.hasOwn(scenarios, state?.scenario)) return state;
+  } catch {}
+  return initialState(shareScenario);
+}
+
+function nativeReturnOrder() {
+  try { return localStorage.getItem(nativeReturnKey); } catch { return null; }
+}
+
+function saveNativeReturn(id) {
+  try {
+    if (id) localStorage.setItem(nativeReturnKey, id);
+    else localStorage.removeItem(nativeReturnKey);
+  } catch {}
 }
 
 function readViewPrefs() {
@@ -116,37 +132,6 @@ function Coin({amount}) {
   </span>;
 }
 
-function CoinTopUp({purchase}) {
-  return <section className="coin-catalog" aria-labelledby="coin-catalog-title">
-    <header className="coin-catalog-header">
-      <div className="coin-catalog-heading">
-        <h1 id="coin-catalog-title">купить блинкоины</h1>
-        <button type="button" className="coin-catalog-about" aria-label="для чего эти монетки?"
-          aria-describedby="coin-catalog-info" onClick={event => event.currentTarget.focus()}>
-          <img src="./assets/market-coins-about.svg" width="16" height="16" alt="" />
-        </button>
-        <p id="coin-catalog-info" className="coin-catalog-info" role="tooltip">
-          блинкоины нужны, чтобы покупать цифровые плюшки в Blink. помни: они живут только тут, вернуть или обналичить их нельзя
-        </p>
-      </div>
-      <p className="coin-catalog-subtitle">монеты для покупки предметов</p>
-    </header>
-    <ul className="coin-packs" aria-label="Паки Блинкоинов">
-      {coinPacks.map(pack => <li key={pack.coins} className="coin-pack">
-        <img src="./assets/market-coins-pack.png" width="80" height="80" alt="" />
-        <div className="coin-pack-amount">
-          {monthPrice.format(pack.coins)}
-          {pack.bonus && <small>{pack.bonus}% бонус</small>}
-        </div>
-        <button type="button" className="coin-pack-price" onClick={() => purchase(pack.coins)}
-          aria-label={price(pack.coins, 'coins') + ' за ' + price(pack.rubles, 'rub')}>
-          {price(pack.rubles, 'rub')}
-        </button>
-      </li>)}
-    </ul>
-  </section>;
-}
-
 function PlanPicker({friend, vip, draft, method, select, details, checkout, closed, theme}) {
   const selected = findPlan(draft.days);
   const anonymous = draft.anonymous ?? false;
@@ -212,10 +197,10 @@ function ClosedCheckout({order}) {
   </Panel>;
 }
 
-function Checkout({order, pack, pay, back, closeFailure}) {
-  const amount = price(pack?.rubles ?? order.amount, 'rub');
+function Checkout({order, pay, closeFailure}) {
+  const amount = price(order.amount, 'rub');
   const waiting = order?.status === 'pending';
-  return <Panel title={pack ? 'покупка блинкоинов' : 'оплата подарка'} back={closeFailure ?? back} variant="cloud"
+  return <Panel title="оплата подарка" back={closeFailure} variant="cloud"
     action={closeFailure ? <Button onClick={closeFailure}>закрыть</Button> : <>
       <Button onClick={pay} disabled={waiting} kind="price-button" reviewLabel="Подтвердить оплату">
         подтвердить оплату <span>{amount}</span>
@@ -224,7 +209,7 @@ function Checkout({order, pack, pay, back, closeFailure}) {
     </>}>
     <div className="cloud-card">
       <div className="cloud-brand"><span aria-hidden>◒</span> CloudPayments</div>
-      {pack ? <strong>{productPrice(pack.coins, 'coins')}</strong> : <Summary friend={findFriend(order.friendId)} days={order.days} />}
+      <Summary friend={findFriend(order.friendId)} days={order.days} />
       <div className="cloud-total" data-review-label="Разовый платёж"><span>разовый платёж</span><b>{amount}</b></div>
       <p>демо-оплата. подтверждение не спишет деньги</p>
     </div>
@@ -233,14 +218,11 @@ function Checkout({order, pack, pay, back, closeFailure}) {
   </Panel>;
 }
 
-function PaymentOutcome({order, pack, retry, done}) {
-  return <Panel variant="festive" action={retry
-    ? <Button onClick={retry}>попробовать ещё раз</Button>
-    : <Button onClick={done}>готово</Button>}>
-    <div className="outcome" role={retry ? 'alert' : 'status'}>
-      <h1>{retry ? 'оплата не прошла' : 'баланс пополнен'}</h1>
-      {order && <Summary friend={findFriend(order.friendId)} days={order.days} />}
-      {pack && <p>{productPrice(pack.coins, 'coins')} · {price(pack.rubles, 'rub')}</p>}
+function PaymentOutcome({order, retry}) {
+  return <Panel variant="festive" action={<Button onClick={retry}>попробовать ещё раз</Button>}>
+    <div className="outcome" role="alert">
+      <h1>оплата не прошла</h1>
+      <Summary friend={findFriend(order.friendId)} days={order.days} />
     </div>
   </Panel>;
 }
@@ -397,6 +379,13 @@ function DemoControls({state, order, latestMessage, update, open, close, platfor
         <option value="still">без движения</option>
       </select>
     </label>
+    {giftPaymentMethod(state.scenario) === 'coins' && <label className="demo-select">Демо-баланс
+      <select value={state.balance} onChange={event => update({type: 'set-demo-balance', balance: Number(event.target.value)})}>
+        {[...new Set([0, 10, findPlan(state.draft.days).coins, 240, state.balance])].map(balance =>
+          <option key={balance} value={balance}>{balance === findPlan(state.draft.days).coins
+            ? balance + ' · ровно цена' : balance}</option>)}
+      </select>
+    </label>}
     {order && <dl className="demo-order">
       <div><dt>Заказ</dt><dd>№ {order.id.slice(0, 8)}</dd></div>
       <div><dt>Списаний</dt><dd>{order.charges}</dd></div>
@@ -447,8 +436,11 @@ export default function App() {
   const update = useCallback(async (event) => {
     const save = () => {
       const persisted = storage.current ?? readState();
-      const next = apply(persisted, event);
-      if (event.type === 'reset' || event.type === 'scenario') seenReveals.current.clear();
+      const next = apply(persisted, event.type === 'reset' ? {...event, scenario: shareScenario} : event);
+      if (event.type === 'reset' || event.type === 'scenario') {
+        seenReveals.current.clear();
+        saveNativeReturn(null);
+      }
       if (next !== persisted) {
         try {
           localStorage.setItem(storageKey, JSON.stringify(next));
@@ -466,13 +458,22 @@ export default function App() {
   useEffect(() => {
     const navigation = () => setRoute(readRoute());
     const refresh = event => {
-      if (!event.key || event.key === storageKey) setState(readState());
+      if (!storage.current && (!event.key || event.key === storageKey)) setState(readState());
+    };
+    const restoreVisible = event => {
+      if (!document.hidden) refresh(event);
     };
     window.addEventListener('hashchange', navigation);
     window.addEventListener('storage', refresh);
+    window.addEventListener('focus', refresh);
+    window.addEventListener('pageshow', refresh);
+    document.addEventListener('visibilitychange', restoreVisible);
     return () => {
       window.removeEventListener('hashchange', navigation);
       window.removeEventListener('storage', refresh);
+      window.removeEventListener('focus', refresh);
+      window.removeEventListener('pageshow', refresh);
+      document.removeEventListener('visibilitychange', restoreVisible);
     };
   }, []);
 
@@ -483,19 +484,18 @@ export default function App() {
   }, [state.orders, update]);
 
   const {screen: routeScreen, orderId: routeId} = route;
-  const packPayment = state.packPayments?.[routeId];
-  const pack = packPayment && coinPacks.find(candidate => candidate.coins === packPayment.coins);
-  const packGift = packPayment?.giftId ? state.orders[packPayment.giftId] : null;
-  const completedPackGift = (routeScreen === 'pack-payment' || routeScreen === 'payment-failed') && packGift
-    && (packPayment.status === 'paid' || packGift.status !== 'unpaid') ? packGift.id : null;
-  const orderId = completedPackGift ?? routeId;
+  // Old pack links can still be in a saved review or browser history.
+  const removedPackOrder = ['pack-payment', 'payment-failed'].includes(routeScreen)
+    ? state.packPayments?.[routeId]?.giftId : null;
+  const orderId = removedPackOrder ?? routeId;
   const active = state.orders[state.activeId];
   const order = Object.hasOwn(state.orders, orderId) ? state.orders[orderId] : null;
-  const coinCheckout = (completedPackGift || routeScreen === 'order') && order?.method === 'coins' && order.status === 'unpaid' && !state.salesClosed
-    ? order : null;
-  const screen = coinCheckout ? 'coins' : completedPackGift ? 'order' : routeScreen;
-  const friend = findFriend(state.draft.friendId);
-  const method = giftPaymentMethod(state.scenario);
+  const coinCheckout = (routeScreen === 'order' || removedPackOrder) && !state.salesClosed
+    && order?.method === 'coins' && ['unpaid', 'pending'].includes(order.status) ? order : null;
+  const screen = coinCheckout ? 'plan' : removedPackOrder ? 'order' : routeScreen;
+  const draft = coinCheckout ?? state.draft;
+  const friend = findFriend(draft.friendId);
+  const method = coinCheckout ? 'coins' : giftPaymentMethod(state.scenario);
   const messages = Object.values(state.orders).filter(delivered);
   const latestMessage = messages.at(-1);
   const inbox = messages.filter(message => message.friendId === latestMessage?.friendId);
@@ -518,7 +518,7 @@ export default function App() {
   const webview = (children, close = closeToMap, back) =>
     <WebView platform={platform} close={close} back={back}>{children}</WebView>;
   const giftThemeClass = `gift-webview gift-theme--${theme}`;
-  const giftWebView = (children, close = closeToMap, landingStyle = false) => <WebView platform={platform} close={close}
+  const giftWebView = (children, close = closeToMap, landingStyle = false, overlay) => <WebView platform={platform} close={close} overlay={overlay}
     className={giftThemeClass + (landingStyle ? ' gift-webview--landing' : '')}>
     {landingStyle && theme === 'vip' && <VipBackgroundEffects />}
     {children}
@@ -528,40 +528,45 @@ export default function App() {
     if (screen === 'chat' && dialogUnread) update({type: 'read-messages', friendId: dialogFriend});
   }, [screen, dialogFriend, dialogUnread, update]);
 
-  const backFromCoins = useCallback(async id => {
-    const source = id ? 'order' : 'coins';
-    const stillHere = () => readRoute().screen === source && (!id || readRoute().orderId === id);
-    if (!stillHere()) return;
-    if (id) await update({type: 'resume-coins', id});
-    if (stillHere()) go('plan');
-  }, [update]);
+  async function closeCoinConfirmation() {
+    const from = location.hash;
+    saveNativeReturn(null);
+    await update({type: 'resume-coins', id: coinCheckout.id});
+    if (location.hash === from) location.replace('#/plan');
+  }
 
-  useEffect(() => {
-    const currentRoute = readRoute();
-    if (completedPackGift && currentRoute.orderId === routeId && currentRoute.screen === routeScreen) {
-      location.replace(goLink('order', completedPackGift));
+  // A fresh WebView can reopen the unpaid order when the donor returns from the native market.
+  async function launchGift() {
+    const id = nativeReturnOrder();
+    if (id) {
+      const next = await update({type: 'resume-coins', id});
+      const resumed = next.orders[id];
+      if (!next.salesClosed && next.activeId === id && resumed?.method === 'coins' && resumed.status === 'unpaid') {
+        setState(next);
+        go('order', id);
+        return;
+      }
+      saveNativeReturn(null);
     }
-  }, [completedPackGift, routeId, routeScreen]);
+    go('landing');
+  }
 
   async function checkout() {
     const next = await update({type: 'checkout', id: crypto.randomUUID()});
     if (!next.salesClosed && next.activeId && readRoute().screen === 'plan') go('order', next.activeId);
   }
 
-  async function openPackPayment(coins) {
-    const from = location.hash;
-    const id = crypto.randomUUID();
-    const next = await update({type: 'open-pack-payment', id, coins, giftId: coinCheckout?.id});
-    if (next.packPayments?.[id] && location.hash === from) go('pack-payment', id);
+  async function confirmCoins() {
+    const next = await update({type: 'pay', id: coinCheckout.id});
+    if (next.orders[coinCheckout.id]?.status === 'pending') saveNativeReturn(null);
   }
 
   async function retryPayment() {
     const from = location.hash;
     await update({type: 'retry-payment', id: orderId});
-    if (location.hash === from) location.replace(goLink(packPayment ? 'pack-payment' : 'order', orderId));
+    if (location.hash === from) location.replace(goLink('order', orderId));
   }
 
-  const backToPacks = () => packGift ? go('order', packGift.id) : go('coins');
   const closeFailedPayment = () => location.replace(goLink('payment-failed', orderId));
 
   const reveal = (visit, children, variant = giftStyle) =>
@@ -574,9 +579,10 @@ export default function App() {
     map: state.salesClosed ? 'Продажи завершены' : 'Продажи открыты',
     landing: [giftStyles[giftStyle], themes[theme], giftNotes[giftNote][0]].join(' · '),
     friends: themes[theme],
-    plan: `Выбор срока · ${themes[theme]} · ${method === 'rub' ? 'рубли' : 'коины'}`,
-    coins: coinCheckout ? 'Пополнение для подарка' : 'Пополнение баланса',
-    'pack-payment': packPayment?.status === 'failed' ? 'Ошибка пополнения' : 'Оплата пака',
+    plan: coinCheckout ? (coinCheckout.status === 'pending' ? 'Подтверждаем оплату'
+      : coinCheckout.error === 'payment' ? 'Ошибка оплаты коинами'
+      : state.balance < coinCheckout.amount ? 'Не хватает блинкоинов' : 'Подтверждение оплаты коинами')
+      : `Выбор срока · ${themes[theme]} · ${method === 'rub' ? 'рубли' : 'коины'}`,
     'payment-failed': 'Ошибка оплаты в Blink',
     order: order?.status === 'unpaid'
       ? state.salesClosed ? 'Продажи завершены' : order.error ? 'Ошибка оплаты' : 'Ожидает оплаты'
@@ -603,33 +609,21 @@ export default function App() {
     case 'plan':
       content = friend ? giftWebView(<>
         {theme === 'vip' && <VipBackgroundEffects />}
-        <PlanPicker friend={friend} vip={vipIds.includes(friend.id)} draft={state.draft}
+        <PlanPicker friend={friend} vip={vipIds.includes(friend.id)} draft={draft}
           method={method} closed={state.salesClosed} theme={theme}
           select={days => update({type: 'select-plan', days})} details={update} checkout={checkout} />
-      </>) : landing();
+      </>, closeToMap, false, coinCheckout && <CoinConfirmation key={coinCheckout.id} order={coinCheckout}
+        balance={state.balance} onConfirm={confirmCoins} onClose={closeCoinConfirmation}
+        onTopUp={saveNativeReturn} />) : landing();
       break;
     case 'coins':
-      content = <WebView platform={platform} close={closeToMap} back={() => backFromCoins(coinCheckout?.id)}
-        className={giftThemeClass}>
-        <CoinTopUp purchase={openPackPayment} />
-      </WebView>;
+    case 'pack-payment':
+      content = landing();
       break;
-    case 'pack-payment': {
-      if (!pack) content = landing();
-      else if (packGift && state.salesClosed) content = webview(<ClosedCheckout order={packGift} />);
-      else if (packPayment.status === 'paid') content = giftWebView(<PaymentOutcome pack={pack} done={backToPacks} />, backToPacks);
-      else {
-        const closeFailure = packPayment.status === 'failed' ? closeFailedPayment : undefined;
-        content = webview(<Checkout pack={pack} back={backToPacks} closeFailure={closeFailure}
-          pay={() => update({type: 'pay-pack', id: packPayment.id})} />, closeFailure ?? backToPacks);
-      }
-      break;
-    }
     case 'payment-failed':
-      if ((packGift || order) && state.salesClosed) content = webview(<ClosedCheckout order={packGift ?? order} />);
-      else if (packPayment?.status === 'failed' || order?.error === 'payment') {
-        content = giftWebView(<PaymentOutcome order={order} pack={pack} retry={retryPayment} />);
-      } else content = landing();
+      if (order && state.salesClosed) content = webview(<ClosedCheckout order={order} />);
+      else if (order?.error === 'payment') content = giftWebView(<PaymentOutcome order={order} retry={retryPayment} />);
+      else content = landing();
       break;
     case 'rules':
       content = webview(<Panel title="условия дарения" back={() => order ? go('order', order.id) : go(orderId === 'plan' ? 'plan' : 'landing')}><Rules /></Panel>);
@@ -676,14 +670,14 @@ export default function App() {
       break;
     default:
       content = <Map platform={platform} unread={unread} offset={mapOffset} setOffset={setMapOffset} salesClosed={state.salesClosed}
-        launch={() => go('landing')} chat={() => go('chats')} vipIds={vipIds} pinCourse={pinCourse} />;
+        launch={launchGift} chat={() => go('chats')} vipIds={vipIds} pinCourse={pinCourse} />;
   }
 
   const renderLayout = listButton => (
     <div className={'layout' + (hideControls ? ' product-only' : '')} data-phone-size={phoneSize}
       style={{'--phone-width': width + 'px', '--phone-height': height + 'px'}}>
       <div className="phone" ref={phone}>
-        <React.Fragment key={screen + orderId}>{content}</React.Fragment>
+        <React.Fragment key={screen === 'plan' ? screen : screen + orderId}>{content}</React.Fragment>
         {platform === 'ios' && <DynamicIsland />}
       </div>
       {(!hideControls || listButton) && <div className="demo-area">
@@ -694,7 +688,7 @@ export default function App() {
         </div>
         {!hideControls && <>
           {controlsOpen && <button className="demo-scrim" type="button" aria-label="Закрыть сценарии" onClick={() => setControlsOpen(false)} />}
-          <DemoControls state={state} order={order ?? packGift ?? active} latestMessage={latestMessage} update={update}
+          <DemoControls state={state} order={order ?? active} latestMessage={latestMessage} update={update}
             platform={platform} giftStyle={giftStyle} friendList={friendList} giftChatDetails={giftChatDetails} preferences={preferences}
             theme={theme} phoneSize={phoneSize} giftNote={giftNote} pinCourse={pinCourse}
             open={controlsOpen} close={() => setControlsOpen(false)} />

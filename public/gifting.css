@@ -389,40 +389,47 @@
 .gift-plan .plan-month {font-size:14px;font-weight:600;display:flex;align-items:center;gap:3px;white-space:nowrap;color:var(--gift-secondary)}
 .coin-price {display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
 .coin-price img {width:16px;height:16px}
-.gift-webview:has(.coin-catalog),.gift-webview:has(.coin-catalog) .native-home {background:#1b1b1b}
-.coin-catalog {
-  display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow:hidden;color:#fff;
+.coin-sheet-layer {
+  position:absolute;z-index:9;inset:0;display:flex;align-items:flex-end;background:#0008;
 }
-.coin-catalog-header {
-  position:relative;z-index:1;flex:none;
-  padding:calc(var(--webview-control-top-gap) + var(--webview-control-size) + 12px) 15px 16px;
+.phone:has(.coin-sheet-layer) > .native-logo {filter:brightness(.54)}
+.coin-sheet {
+  position:relative;width:100%;max-height:calc(100% - var(--status-height));overflow:auto;overscroll-behavior:contain;
+  border-radius:28px 28px 0 0;background:linear-gradient(155deg,#25345b,#151e36 75%);
+  padding:18px 20px calc(var(--home-height) + 14px);box-shadow:0 -12px 36px #0005;color:#fff;
 }
-.coin-catalog-heading {display:flex;align-items:center;gap:8px}
-.coin-catalog-heading h1 {min-width:0;font:600 26px/32px Montserrat,sans-serif;letter-spacing:normal;overflow-wrap:normal}
-.coin-catalog-about {display:grid;place-items:center;flex:none;width:16px;height:24px}
-.coin-catalog-subtitle,.coin-catalog-info {font:400 15px/20px 'Roboto Regular',Arial,sans-serif}
-.coin-catalog-subtitle {margin-top:4px;color:#808080}
-.coin-catalog-info {
-  display:none;position:absolute;top:100%;right:15px;width:280px;max-width:calc(100% - 30px);
-  padding:8px 12px;border:1px solid #494949;border-radius:12px;background:#1b1b1b;
+.coin-sheet-layer::after {
+  content:"";position:absolute;bottom:6px;left:50%;translate:-50% 0;
+  width:min(134px,37%);height:5px;border-radius:12px;background:#fff;pointer-events:none;
 }
-.coin-catalog-about:is(:hover,:focus) + .coin-catalog-info {display:block}
-.coin-packs {
-  display:grid;flex:1 1 0;min-height:0;grid-auto-rows:max-content;gap:8px;margin:0;padding:0 15px 15px;list-style:none;
-  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+.webview--android .coin-sheet-layer::after {width:108px;height:4px}
+.coin-sheet-top {display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px}
+.market-balance {
+  display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 6px;
+  border-radius:16px;background:#ffffff1a;font:600 20px/1 "Montserrat iOS",Montserrat,system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
 }
-.coin-pack {
-  display:flex;align-items:center;gap:12px;min-height:80px;padding:0 clamp(8px,3cqw,22px) 0 8px;
-  border-radius:28px;background:#ffffff08;
+.market-balance img {width:28px;height:28px}
+.coin-sheet-close {
+  width:44px;height:44px;display:grid;place-items:center;border-radius:10px;
+  background:#0b183b75;color:#fff;font:500 24px/1 system-ui,sans-serif;
 }
-.coin-pack img {flex:none;width:80px;height:80px}
-.coin-pack-amount {display:grid;gap:4px;font:600 20px/1.119 Montserrat,sans-serif;white-space:nowrap}
-.coin-pack-amount small {color:#fff8;font:500 13px/1.2 -apple-system,BlinkMacSystemFont,'Roboto Regular',system-ui,sans-serif}
-.coin-pack-price {
-  display:grid;place-items:center;flex:none;min-width:90px;height:36px;margin-left:auto;
-  padding:0 12px;border-radius:12px;background:linear-gradient(210deg,#aa94ed 12.73%,#66faff 92.44%);
-  box-shadow:0 6px 4px #0004;color:#000;font:700 15px/1 Montserrat,sans-serif;white-space:nowrap;
+.coin-sheet h2 {margin:14px 0 10px;font:700 26px/1.16 Montserrat,system-ui,sans-serif}
+.coin-sheet-description,.coin-sheet-message {font-size:15px;line-height:1.4;color:#e7eaff}
+.coin-sheet-message {margin:0 0 12px}
+.coin-sheet-message[role="alert"] {color:#ffb9be}
+.coin-sheet-order {
+  display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:10px;
+  margin:16px 0 12px;padding:10px;border:1px solid #d6dfff3d;border-radius:16px;background:#0e172855;
 }
+.coin-sheet-order .avatar {width:42px;height:42px;border-radius:13px}
+.coin-sheet-order div {min-width:0;overflow-wrap:anywhere}
+.coin-sheet-order div span {display:block;margin-top:3px;font-size:13px;color:#e7eaff}
+.coin-sheet-price {display:flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
+.coin-sheet-actions {display:grid;gap:4px;margin-top:16px}
+.coin-sheet-actions .button {min-height:52px;color:#11192d;background:#fff;border-radius:18px}
+.coin-sheet-actions .button:disabled {background:#ffffff29;color:#e7eaff}
+.coin-sheet-actions .subtle-link {color:#e7eaff}
 .gift-plan .plan-discount {
   position:absolute;top:-8px;right:11px;rotate:4deg;background:#b4fb69;color:#151b0f;
   padding:4px 6px;border-radius:5px;font-weight:850;font-size:13px;line-height:1;

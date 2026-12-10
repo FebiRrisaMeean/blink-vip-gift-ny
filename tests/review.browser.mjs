@@ -60,10 +60,10 @@ try {
       ? [[330,44,40,40],[330,100,40,40],[330,156,40,40],[328,212,44,48],[295,287,95,111]]
       : [[330,67,44,44],[330,121,44,44],[330,175,44,44],[330,229,44,45],[295,279,95,111]];
     assert.deepEqual(railRects, expectedRail);
-    const iconImage = await entry.locator('img').getAttribute('src');
+    const iconImage = await entry.locator('.gift-box-image').getAttribute('src');
     if (platform === 'android') {
       const waitForIconScale = expected => page.waitForFunction(scale => {
-        const matrix = new DOMMatrix(getComputedStyle(document.querySelector('.map-entry img')).transform);
+        const matrix = new DOMMatrix(getComputedStyle(document.querySelector('.map-entry .gift-box')).transform);
         return Math.abs(Math.hypot(matrix.a, matrix.b) - scale) < .02;
       }, expected);
       const box = await entry.boundingBox();
@@ -144,7 +144,7 @@ try {
     await button('карта').click();
     await entry.waitFor();
     assert.equal(await page.locator('.tab-icon.avatar-icon img').getAttribute('src'), self);
-    assert.equal(await entry.locator('img').getAttribute('src'), iconImage);
+    assert.equal(await entry.locator('.gift-box-image').getAttribute('src'), iconImage);
 
     const testedSizes = [];
     const openingClearance = {};
@@ -265,9 +265,9 @@ try {
     await entry.click();
     await button('выбрать друга').waitFor();
     assert.equal(await carousel.getAttribute('data-index'),'0');
-    await page.clock.runFor(2800);
+    await page.clock.runFor(2350);
     assert.equal(await carousel.getAttribute('data-index'),'0');
-    await page.clock.runFor(250);
+    await page.clock.runFor(750);
     assert.equal(await carousel.getAttribute('data-index'),'1');
     const cards = carousel.locator('.benefits-window');
     await cards.scrollIntoViewIfNeeded();

@@ -96,7 +96,7 @@ try {
         })), detail);
       }
 
-      await page.goto(baseUrl + '#/map');
+      await page.goto(baseUrl + '?platform=' + platform + '#/map');
       await entry.waitFor();
       assert.equal(await list.count(), 0);
       await page.keyboard.press('Control');
@@ -134,7 +134,7 @@ try {
       await checkControls(false);
       await screenshot('demo-chat');
 
-      await page.goto(baseUrl + '?view=product#/map');
+      await page.goto(baseUrl + '?view=product&platform=' + platform + '#/map');
       const response = await page.request.get(baseUrl + 'version.json');
       assert(response.ok());
       const {commit} = await response.json();
@@ -148,7 +148,7 @@ try {
       await entry.hover();
       assert.equal(await entry.getAttribute('data-review-target'), '');
       await screenshot('01-map-highlight');
-      await page.locator('.map-entry img').click();
+      await page.locator('.map-entry .gift-box-image').click();
       await heading('Новое замечание').waitFor();
       await modal.getByText('Карта / Подарить Blink VIP').waitFor();
       assert.equal(hash(), '#/map');

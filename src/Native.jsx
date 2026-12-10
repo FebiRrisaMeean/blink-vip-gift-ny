@@ -70,17 +70,18 @@ export function VipBackgroundEffects() {
   </div>;
 }
 
-export function WebView({platform, close, back, children, className = '', status = true}) {
+export function WebView({platform, close, back, children, className = '', status = true, overlay}) {
   return <div className={`webview webview--${platform} ${className}`}>
     {status && <StatusBar platform={platform} />}
-    <div className="webview-page">{children}</div>
+    <div className="webview-page" inert={Boolean(overlay)}>{children}</div>
     {back && <button type="button" className="webview-control webview-back" aria-label="Назад" onClick={back}>
       <span className="webview-chevron" aria-hidden />
     </button>}
-    <button type="button" className="webview-control webview-close" aria-label="Закрыть WebView" onClick={close}>
+    <button type="button" className="webview-control webview-close" aria-label="Закрыть WebView" inert={Boolean(overlay)} onClick={close}>
       <Glyph platform={platform} name="webClose" size={16} />
     </button>
     <HomeIndicator />
+    {overlay}
   </div>;
 }
 

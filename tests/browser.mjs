@@ -290,6 +290,9 @@ try {
     assert.equal(await openGift().count(), 0);
 
     await chooseScenario('low');
+    await toggle();
+    await demo.getByLabel('Подарок в чате').selectOption('full');
+    await demo.getByRole('button', {name:'Свернуть сценарии'}).click();
     await pick(/Миша Север/, /6 месяцев/);
     const payCoins = page.getByRole('button', {name: /^оплатить/});
     const giftComment = page.getByRole('textbox', {name: 'коммент к подарку'});
@@ -297,14 +300,16 @@ try {
     await giftComment.fill('с новым годом');
     await anonymousGift.click();
     await payCoins.click();
-    await heading('купить блинкоины');
+    await heading('Не хватает блинкоинов');
     const coinOrder = page.url();
-    assert.equal(await page.getByRole('alert').count(), 0);
-    assert.equal(await page.locator('.coin-pack').count(), 7);
+    const popup = page.getByRole('dialog',{name:'Не хватает блинкоинов'});
+    assert.equal(await popup.getByRole('link',{name:'пополнить'}).getAttribute('href'),'blink:///market/coins');
     await screenshot('11-coins-low');
-    await page.getByRole('button', {name: /^100 Блинкоинов за 850 ₽$/}).click();
-    await heading('покупка блинкоинов');
-    await page.getByRole('button', {name: /^подтвердить оплату/}).click();
+    await toggle();
+    await demo.getByLabel('Демо-баланс').selectOption('110');
+    await demo.getByRole('button',{name:'Свернуть сценарии'}).click();
+    await heading('Подтверди оплату');
+    await page.getByRole('dialog').getByRole('button',{name:'подтвердить оплату'}).click();
     await heading('подарок отправлен');
     assert.equal(page.url(), coinOrder);
     await chat();
@@ -340,6 +345,7 @@ try {
     await chooseScenario('coins');
     await pick(/Тим Вьюгин/, /1 месяц/);
     await payCoins.click();
+    await page.getByRole('dialog').getByRole('button',{name:'подтвердить оплату'}).click();
     await heading('подарок отправлен');
     assert.equal(await page.getByRole('heading', {name: 'оплата блинкоинами'}).count(), 0);
     await screenshot('14-coins-order');
@@ -349,12 +355,12 @@ try {
       if (scenario === 'rub') await checkout();
       else {
         await payCoins.click();
-        await heading('купить блинкоины');
+        await heading('Не хватает блинкоинов');
       }
       const unpaidCheckout = page.url();
       const secondCheckout = await context.newPage();
       await secondCheckout.goto(unpaidCheckout);
-      await heading(scenario === 'rub' ? 'оплата подарка' : 'купить блинкоины', secondCheckout);
+      await heading(scenario === 'rub' ? 'оплата подарка' : 'Не хватает блинкоинов', secondCheckout);
       await toggle();
       await demo.getByRole('button', {name: 'Завершить продажи'}).click();
       await demo.getByRole('button', {name: 'Свернуть сценарии'}).click();
