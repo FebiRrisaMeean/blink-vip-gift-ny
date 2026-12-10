@@ -240,10 +240,10 @@ function StickersArt({animate}) {
 }
 
 function SeasonalArt({animate}) {
-  const poster = './assets/benefit-seasonal.webp';
+  const poster = './assets/benefit-seasonal.webp?v=winter-dark';
   return <div className="benefit-seasonal">
     {animate
-      ? <video src="./assets/benefit-seasonal.mp4" poster={poster} muted autoPlay loop playsInline />
+      ? <video src="./assets/benefit-seasonal.mp4?v=winter-dark" poster={poster} muted autoPlay loop playsInline />
       : <img src={poster} alt="" draggable={false} />}
   </div>;
 }
