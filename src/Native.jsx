@@ -84,6 +84,12 @@ export function WebView({platform, close, back, children, className = '', status
   </div>;
 }
 
+export function GiftFooterBack({onClick}) {
+  return <button type="button" className="gift-footer-back" aria-label="Назад" onClick={onClick}>
+    <span className="webview-chevron" aria-hidden />
+  </button>;
+}
+
 export function ScrollArea({className, ...props}) {
   function updateScrollFade(event) {
     const scroller = event.currentTarget;
@@ -240,7 +246,7 @@ function PickerEmpty({error}) {
   </div>;
 }
 
-export function FriendPicker({platform, theme, status, ready, close, choose, vipIds}) {
+export function FriendPicker({platform, theme, status, ready, close, back, choose, vipIds}) {
   const [query, setQuery] = useState('');
   const search = queryText(query);
   const empty = status === 'empty';
@@ -251,7 +257,6 @@ export function FriendPicker({platform, theme, status, ready, close, choose, vip
   const best = search || empty ? [] : friends.slice(0, 4);
   const reviewState = {empty: 'Пустой список', loading: 'Загрузка', error: 'Ошибка загрузки'}[status]
     ?? (search && results.length === 0 ? 'Пустая выдача поиска' : 'Список друзей');
-  const showSearch = !empty && !error;
   useEffect(() => {
     function escape(event) {
       if (event.key !== 'Escape' || event.defaultPrevented) return;
@@ -286,12 +291,11 @@ export function FriendPicker({platform, theme, status, ready, close, choose, vip
           {results.length > 0 ? section('все друзья', results) : <PickerEmpty />}
         </>}
       </ScrollArea>
-      {error && <footer className="picker-footer">
-        <button className="picker-retry" type="button" onClick={ready}>повторить</button>
-      </footer>}
-      {showSearch && <footer className="picker-footer">
-        <Search platform="android" query={query} setQuery={setQuery} placeholder="поиск" />
-      </footer>}
+      <footer className="picker-footer gift-footer-actions">
+        <GiftFooterBack onClick={back} />
+        {error ? <button className="picker-retry" type="button" onClick={ready}>повторить</button>
+          : !empty && <Search platform="android" query={query} setQuery={setQuery} placeholder="поиск" />}
+      </footer>
     </div>
   </WebView>;
 }

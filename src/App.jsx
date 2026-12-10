@@ -1,7 +1,7 @@
 import React, {useCallback, useContext, useEffect, useRef, useState} from 'react';
 import Map from './Map.jsx';
 import Annotations, {AnnotationMode} from './Annotations.jsx';
-import {Avatar, ChatList, DynamicIsland, FriendPicker, GiftMessage, GiftSender, ScrollArea, SystemChat, VipBackgroundEffects, VipStar, WebView, giftStyles} from './Native.jsx';
+import {Avatar, ChatList, DynamicIsland, FriendPicker, GiftFooterBack, GiftMessage, GiftSender, ScrollArea, SystemChat, VipBackgroundEffects, VipStar, WebView, giftStyles} from './Native.jsx';
 import {GiftBenefits, GiftReveal, GiftVipTitle, giftNotes} from './GiftLanding.jsx';
 import {Hexes, NewYear} from './MapDestinations.jsx';
 import {apply, coinPacks, currentVip, dateText, delivered, findFriend, findPlan, friends, GIFT_MESSAGE_LIMIT, initialState, plans, price, scenarios} from './model.mjs';
@@ -155,9 +155,7 @@ function PlanPicker({friend, vip, draft, method, balance, select, details, check
     </div>}
     action={<>
       <div className="gift-footer-actions">
-        <button type="button" className="gift-footer-back" aria-label="Назад" onClick={() => go('friends')}>
-          <span className="webview-chevron" aria-hidden />
-        </button>
+        <GiftFooterBack onClick={() => go('friends')} />
         <Button onClick={checkout} disabled={closed} kind="price-button" reviewLabel={method === 'coins' ? 'Оплатить' : 'К оплате'}>
           {method === 'coins' ? <>оплатить <Coin amount={selected.coins} /></> : <>к оплате <span>{price(selected.rub, 'rub')}</span></>}
         </Button>
@@ -553,7 +551,7 @@ export default function App() {
       break;
     case 'friends':
       content = <FriendPicker platform={platform} theme={theme} vipIds={vipIds} status={friendList} ready={() => preferences({friendList: 'ready'})}
-        close={closeToMap} choose={async id => {
+        close={closeToMap} back={() => go('landing')} choose={async id => {
         await update({type: 'select-friend', friendId: id});
         go('plan');
       }} />;

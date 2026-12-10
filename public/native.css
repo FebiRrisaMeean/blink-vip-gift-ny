@@ -126,7 +126,7 @@
 .picker-row strong,.chat-list-row strong {font-size:15px;line-height:1.25;font-family:Montserrat,Inter,sans-serif;font-weight:600;overflow-wrap:anywhere}
 .picker-row small,.chat-list-row small {font-size:13px;color:#a2a2a6;line-height:1.3}
 .picker-row .is-online {color:#a5d9ff}
-.picker-footer {position:relative;display:grid;grid-template-columns:minmax(0,1fr);flex:none;padding:7px 16px 8px}
+.picker-footer {position:relative;flex:none;padding:7px 16px 8px}
 .picker-footer .native-search {position:relative}
 .picker-retry {
   min-height:56px;border-radius:20px;background:#fff;color:#111;
