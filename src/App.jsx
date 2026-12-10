@@ -4,7 +4,7 @@ import Annotations, {AnnotationMode} from './Annotations.jsx';
 import {Avatar, ChatList, DynamicIsland, FriendPicker, GiftFooterBack, GiftMessage, GiftSender, ScrollArea, SystemChat, VipBackgroundEffects, VipStar, WebView, giftStyles} from './Native.jsx';
 import {GiftBenefits, GiftReveal, GiftVipTitle, giftNotes} from './GiftLanding.jsx';
 import {Hexes, NewYear} from './MapDestinations.jsx';
-import {apply, coinPacks, currentVip, dateText, delivered, findFriend, findPlan, friends, GIFT_MESSAGE_LIMIT, initialState, plans, price, scenarios} from './model.mjs';
+import {apply, coinPacks, currentVip, dateText, delivered, findFriend, findPlan, friends, GIFT_MESSAGE_LIMIT, giftPaymentMethod, initialState, plans, price, scenarios} from './model.mjs';
 
 const params = new URLSearchParams(location.search);
 const sharedView = params.get('view') === 'share';
@@ -95,7 +95,7 @@ function Landing({closed, onChoose, giftNote, theme}) {
       <p className="landing-intro">{closed ? 'оплаченные подарки по-прежнему можно активировать'
         : <>сделай другу новогодний подарок,<br />который будет радовать и после{'\u00a0'}праздников</>}</p>
       <div className="landing-note" data-review-label="Плашка о подарке" tabIndex={0}>
-        <VipStar decorative animated className="landing-note-star" />
+        <VipStar decorative animated className="landing-note-star gift-star-motion" />
         <div><b>{note}</b><span>{detail}</span></div>
       </div>
       <GiftBenefits />
@@ -260,7 +260,8 @@ function DonorStatus({order}) {
   const done = !['pending', 'sending'].includes(order.status);
   return <Panel variant="festive" action={done && <Button onClick={() => go('map')} reviewLabel="Готово">готово</Button>}>
     <div className="outcome" role="status">
-      {done && <VipStar decorative className="outcome-star" />}
+      {done && <VipStar decorative animated={order.status === 'sent'}
+        className={order.status === 'sent' ? 'outcome-star gift-star-motion' : 'outcome-star'} />}
       <h1>{title.toLowerCase()}</h1><p>{subtitle}</p>
       <Summary friend={findFriend(order.friendId)} days={order.days} />
     </div>
@@ -494,7 +495,7 @@ export default function App() {
     ? order : null;
   const screen = coinCheckout ? 'coins' : completedPackGift ? 'order' : routeScreen;
   const friend = findFriend(state.draft.friendId);
-  const method = scenarios[state.scenario].method;
+  const method = giftPaymentMethod(state.scenario);
   const messages = Object.values(state.orders).filter(delivered);
   const latestMessage = messages.at(-1);
   const inbox = messages.filter(message => message.friendId === latestMessage?.friendId);
@@ -514,7 +515,8 @@ export default function App() {
   const vipIds = friends.filter(person => currentVip(state, person.id)).map(person => person.id);
   const closeToMap = () => go('map');
   const closeGift = () => delivered(order) ? go('chat', order.id) : go('chats');
-  const webview = (children, close = closeToMap) => <WebView platform={platform} close={close}>{children}</WebView>;
+  const webview = (children, close = closeToMap, back) =>
+    <WebView platform={platform} close={close} back={back}>{children}</WebView>;
   const giftThemeClass = `gift-webview gift-theme--${theme}`;
   const giftWebView = (children, close = closeToMap, landingStyle = false) => <WebView platform={platform} close={close}
     className={giftThemeClass + (landingStyle ? ' gift-webview--landing' : '')}>
@@ -637,8 +639,9 @@ export default function App() {
       else if (order.status === 'unpaid' && state.salesClosed) content = webview(<ClosedCheckout order={order} />);
       else if (order.status === 'unpaid' || (order.status === 'pending' && order.method === 'rub')) {
         const closeFailure = order.error === 'payment' ? closeFailedPayment : undefined;
-        content = webview(<Checkout order={order} back={() => go('plan')} closeFailure={closeFailure}
-          pay={() => update({type: 'pay', id: order.id})} />, closeFailure);
+        content = webview(<Checkout order={order} closeFailure={closeFailure}
+          pay={() => update({type: 'pay', id: order.id})} />, closeFailure,
+          closeFailure ? undefined : () => go('plan'));
       } else {
         const status = <DonorStatus order={order} />;
         content = giftWebView(order.status === 'sent' ? reveal('order/' + order.id, status) : status,

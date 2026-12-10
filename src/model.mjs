@@ -36,13 +36,15 @@ export const isOnline = id => presence[id] === 'онлайн';
 export const delivered = order => Boolean(order && !['unpaid', 'pending', 'sending'].includes(order.status));
 
 export const scenarios = {
-  rub: {label: 'Рубли · новый VIP', method: 'rub'},
-  renewal: {label: 'Рубли · продление VIP', method: 'rub', recurring: true},
-  coins: {label: 'Блинкоины', method: 'coins'},
-  low: {label: 'Блинкоины · мало на балансе', method: 'coins', low: true},
-  lowFailure: {label: 'Блинкоины · первое пополнение не прошло', method: 'coins', low: true, failPackFirst: true},
-  failure: {label: 'Рубли · первый платёж не прошёл', method: 'rub', failFirst: true},
+  rub: {label: 'CloudPayments · рубли · новый VIP', cloudPayments: true},
+  renewal: {label: 'CloudPayments · рубли · продление VIP', cloudPayments: true, recurring: true},
+  coins: {label: 'Блинкоины', cloudPayments: false},
+  low: {label: 'Блинкоины · мало на балансе', cloudPayments: false, low: true},
+  lowFailure: {label: 'Блинкоины · первое пополнение не прошло', cloudPayments: false, low: true, failPackFirst: true},
+  failure: {label: 'CloudPayments · рубли · первый платёж не прошёл', cloudPayments: true, failFirst: true},
 };
+
+export const giftPaymentMethod = scenario => scenarios[scenario].cloudPayments ? 'rub' : 'coins';
 
 export const GIFT_MESSAGE_LIMIT = 80;
 export const EMPTY_DRAFT = {friendId: '', days: 30, anonymous: false, message: ''};
@@ -121,6 +123,7 @@ export function apply(state, event, now = Date.now()) {
   const packPayments = state.packPayments ?? {};
   const packPayment = Object.hasOwn(packPayments, event.id) ? packPayments[event.id] : null;
   const settings = scenarios[state.scenario];
+  const method = giftPaymentMethod(state.scenario);
 
   switch (event.type) {
     case 'reset':
@@ -183,11 +186,11 @@ export function apply(state, event, now = Date.now()) {
     case 'resume-coins': {
       if (order?.method !== 'coins' || order.status !== 'unpaid' || state.salesClosed) return state;
       const {friendId, days, anonymous, message} = state.draft;
-      if (state.activeId === order.id && settings.method === 'coins' && friendId === order.friendId && days === order.days
+      if (state.activeId === order.id && method === 'coins' && friendId === order.friendId && days === order.days
           && (anonymous ?? false) === (order.anonymous ?? false) && (message ?? '').trim() === (order.message ?? '')) return state;
       return {
         ...state,
-        scenario: settings.method === 'coins' ? state.scenario : 'coins',
+        scenario: method === 'coins' ? state.scenario : 'coins',
         activeId: order.id,
         draft: {friendId: order.friendId, days: order.days, anonymous: order.anonymous ?? false, message: order.message ?? ''},
       };
@@ -200,8 +203,8 @@ export function apply(state, event, now = Date.now()) {
       const current = state.orders[state.activeId];
       const anonymous = state.draft.anonymous === true;
       const message = state.draft.message?.trim() ?? '';
-      const autoPay = event.type === 'checkout' && settings.method === 'coins';
-      const sameGift = current?.friendId === friendId && current.days === days && current.method === settings.method;
+      const autoPay = event.type === 'checkout' && method === 'coins';
+      const sameGift = current?.friendId === friendId && current.days === days && current.method === method;
       const sameDetails = sameGift && anonymous === (current.anonymous ?? false) && message === (current.message ?? '');
       if (sameGift && current.status === 'unpaid') {
         const gift = sameDetails ? current : {...current, anonymous, message};
@@ -212,7 +215,7 @@ export function apply(state, event, now = Date.now()) {
       const existingVip = currentVip(state, friendId) ?? (settings.recurring ? EXISTING_VIP : null);
       const next = {...state, activeId: event.id};
       const gift = {
-        id: event.id, friendId, days, method: settings.method, amount: plan[settings.method],
+        id: event.id, friendId, days, method, amount: plan[method],
         anonymous, message, senderId: friendId === 'sonya' ? 'misha' : 'sonya',
         failFirst: Boolean(settings.failFirst), existingVip, status: 'unpaid',
         attempts: 0, charges: 0, error: null, nextAt: null,

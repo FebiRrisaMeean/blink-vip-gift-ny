@@ -162,6 +162,7 @@
 .gift-webview--landing.webview--ios :is(.native-home,.screen-footer) {background:none}
 
 .gift-webview .landing-panel.screen-main {padding-top:clamp(20px,5cqh,44px);padding-bottom:14px}
+.gift-theme--vip .landing-panel.screen-main {padding-top:clamp(12px,3cqh,28px)}
 /* These phases are shared by the landing, order and recipient. */
 .gift-reveal {
   display:grid;place-items:center;flex:1 1 0;min-height:0;overflow:hidden;
@@ -274,7 +275,10 @@
   border:1px solid var(--gift-stroke);color:var(--gift-text);border-radius:16px;
 }
 .landing-note .landing-note-star {
-  width:33px;height:33px;flex:none;animation:star-tilt 3s ease-in-out infinite;
+  width:33px;height:33px;flex:none;
+}
+.vip-star.gift-star-motion {
+  animation:star-tilt 3s ease-in-out infinite;
   filter:drop-shadow(0 0 4px #b4a1fb8e);
 }
 .landing-note-star img {width:100%;height:100%}
@@ -350,6 +354,10 @@
   border-radius:16px;background:var(--gift-surface);color:var(--gift-text);
 }
 .gift-footer-back:hover {background:var(--gift-selected)}
+.webview--ios .web-picker .gift-footer-back {
+  background:#1c1c1c;border:1.5px solid #424242;color:#b5b5b5;border-radius:12px;
+}
+.webview--ios .web-picker .gift-footer-back:is(:hover,:focus-visible) {background:#292929;color:#fff}
 .gift-plan .plan-recipient {
   color:var(--gift-text);
   border:1px solid #dce0ff40;
@@ -587,5 +595,6 @@
   .gift-webview .outcome-star {width:54px;height:54px;margin-bottom:10px}
 }
 @media (prefers-reduced-motion:reduce) {
+  .vip-star.gift-star-motion {animation:none}
   .vip-particles i,.friend-name[data-vip]:not([data-native-vip]) > span {animation:none}
 }

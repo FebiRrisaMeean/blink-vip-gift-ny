@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {apply, dateText, initialState, plans, price} from '../src/model.mjs';
+import {apply, dateText, initialState, plans, price, scenarios} from '../src/model.mjs';
 import {tailFrameAt, tailPlacement} from '../src/map-tail.mjs';
 
 function trial(scenario = 'rub', days = 90, friendId = 'sonya') {
@@ -32,6 +32,14 @@ test('four paid terms and localized prices', () => {
   assert.equal(price(1, 'coins'), '1 Блинкоин');
   assert.equal(price(12, 'coins'), '12 Блинкоинов');
   assert.equal(dateText('2027-04-12'), '12 апреля 2027');
+});
+
+test('new gifts use rubles only in CloudPayments scenarios', () => {
+  for (const [scenario, {cloudPayments}] of Object.entries(scenarios)) {
+    const {order} = trial(scenario);
+    assert.equal(order.method, cloudPayments ? 'rub' : 'coins', scenario);
+    assert.equal(order.amount, cloudPayments ? 499 : 65, scenario);
+  }
 });
 
 test('failed payment retries one order and charges once', () => {
