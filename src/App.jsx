@@ -98,6 +98,8 @@ function Coin({amount}) {
 
 function PlanPicker({friend, vip, draft, method, select, details, checkout, closed, theme}) {
   const selected = findPlan(draft.days);
+  const anonymous = draft.anonymous ?? false;
+  const message = draft.message ?? '';
   const title = 'выбери Blink VIP';
   return <Panel variant="gift-plan" headerTitle={theme === 'vip' ? <GiftVipTitle lines={[title]} /> : <h1>{title}</h1>}
     action={<>
@@ -134,16 +136,22 @@ function PlanPicker({friend, vip, draft, method, select, details, checkout, clos
     <p className="plan-extension">если у друга уже есть Blink VIP, подарок продлит подписку</p>
     <fieldset className="gift-details" disabled={closed}>
       <legend className="sr-only">настройки подарка</legend>
-      <label className="gift-anonymous">
-        <input type="checkbox" checked={draft.anonymous ?? false}
-          onChange={event => details({type: 'select-anonymous', checked: event.target.checked})} />
+      <button type="button" className="gift-anonymous" role="switch" aria-checked={anonymous}
+        onClick={() => details({type: 'select-anonymous', checked: !anonymous})}>
         анонимно
-      </label>
-      <label className="gift-message-field">
-        <span>послание <small>необязательно</small></span>
-        <textarea rows={2} maxLength={GIFT_MESSAGE_LIMIT} value={draft.message ?? ''}
-          onChange={event => details({type: 'select-message', message: event.target.value})} />
-      </label>
+        <span className="gift-anonymous-switch" aria-hidden="true" />
+      </button>
+      <div className="gift-message-field">
+        <div className="gift-message-label">
+          <label htmlFor="gift-message">послание <small>необязательно</small></label>
+          <small id="gift-message-count">{message.length}/{GIFT_MESSAGE_LIMIT}</small>
+        </div>
+        <div className="gift-message-input" data-message={message}>
+          <textarea id="gift-message" aria-describedby="gift-message-count" rows={2}
+            maxLength={GIFT_MESSAGE_LIMIT} value={message}
+            onChange={event => details({type: 'select-message', message: event.target.value})} />
+        </div>
+      </div>
     </fieldset>
   </Panel>;
 }

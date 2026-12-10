@@ -138,10 +138,10 @@ async function run({platform, size, theme, payment, person, term, extend, renewa
     await phone.getByRole('radio',{name:term,exact:true}).check();
     await shot('plan');
     const text = phone.locator('textarea[maxlength="80"]');
-    const check = phone.getByRole('checkbox',{name:'анонимно',exact:true});
+    const toggle = phone.getByRole('switch',{name:'анонимно',exact:true});
     assert.equal(await text.inputValue(),'');
-    assert.equal(await check.isChecked(),false);
-    if (anonymous) await check.check();
+    assert.equal(await toggle.getAttribute('aria-checked'),'false');
+    if (anonymous) await toggle.click();
     await text.focus();
     await page.keyboard.insertText('а'.repeat(78));
     await page.keyboard.insertText('🙂');
@@ -158,7 +158,7 @@ async function run({platform, size, theme, payment, person, term, extend, renewa
     await phone.getByRole('link',{name:'условия дарения'}).click();
     await btn('Назад').click();
     assert.equal(await text.inputValue(),empty ? '' : letter);
-    assert.equal(await check.isChecked(),Boolean(anonymous));
+    assert.equal(await toggle.getAttribute('aria-checked'),String(Boolean(anonymous)));
     await shot('plan-message');
     await phone.getByRole('button',{name:/^к оплате/}).click();
     await phone.getByRole('button',{name:/^(?:подтвердить оплату|оплатить)/}).click();
