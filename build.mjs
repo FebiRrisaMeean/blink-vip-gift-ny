@@ -1,4 +1,4 @@
-import {cp, rm, writeFile} from 'node:fs/promises';
+import {cp, readFile, rm, writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {build} from 'esbuild';
 
@@ -17,4 +17,10 @@ await build({
   define: {__BLINK_REVISION__: JSON.stringify(revision)},
   loader: {'.png': 'dataurl', '.webp': 'dataurl', '.svg': 'dataurl'}, outfile: 'dist/app.js',
 });
+const index = await readFile('public/index.html', 'utf8');
+const versionedIndex = index.replace(
+  /((?:href|src)="\.\/[^"?]+\.(?:css|js))"/g,
+  `$1?v=${encodeURIComponent(revision)}"`,
+);
+await writeFile('dist/index.html', versionedIndex);
 await writeFile('dist/version.json', JSON.stringify({commit: revision}, null, 2) + '\n');
